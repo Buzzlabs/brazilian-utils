@@ -1,8 +1,7 @@
-{:paths ["src" "resources" "test"]
+{:paths ["src" "resources"]
 
  :deps
  {org.clojure/clojure       {:mvn/version "1.11.1"}
-  org.clojure/clojurescript {:mvn/version "1.11.60"}
   metosin/malli             {:mvn/version "0.15.0"}
   clj-http/clj-http         {:mvn/version "3.12.3"}
   cheshire/cheshire         {:mvn/version "5.11.0"}}
@@ -19,7 +18,8 @@
   ;; Development
   :dev
   {:extra-deps
-   {com.bhauman/figwheel-main {:mvn/version "0.2.17"}
+   {org.clojure/clojurescript {:mvn/version "1.11.60"}
+    com.bhauman/figwheel-main {:mvn/version "0.2.17"}
     cider/piggieback          {:mvn/version "0.5.3"}
     nrepl/nrepl               {:mvn/version "0.9.1"}}
    :extra-paths ["test"]}
@@ -27,7 +27,8 @@
   ;; ClojureScript compilation
   :cljs
   {:extra-deps
-   {thheller/shadow-cljs {:mvn/version "2.28.6"}}
+   {org.clojure/clojurescript {:mvn/version "1.11.60"}
+    thheller/shadow-cljs      {:mvn/version "2.28.6"}}
    :main-opts ["-m" "shadow.cljs.cli"]}
 
   ;; Code formatting
@@ -52,4 +53,5 @@
   {:extra-deps {slipset/deps-deploy {:mvn/version "0.2.2"}}
    :exec-fn deps-deploy.deps-deploy/deploy
    :exec-args {:installer :remote
-               :artifact "target/brazilian-utils.jar"}}}}
+               :artifact "target/brazilian-utils.jar"
+               :pom-file "target/classes/META-INF/maven/br.com.buzzlabs/brazilian-utils/pom.xml"}}}}

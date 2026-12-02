@@ -83,8 +83,4 @@ Verifique que a dependência foi instalada corretamente e o namespace foi import
 
 ### Suporte a ClojureScript com ViaCEP
 
-Se usar integração com ViaCEP em ClojureScript, instale também:
-
-```clojure
-{:deps {cljs-http/cljs-http {:mvn/version "0.1.46"}}}
-```
+A integração com ViaCEP em ClojureScript usa `js/fetch` nativo, então não precisa de nenhuma dependência extra. Em Node.js, use a versão 18 ou mais recente (que já traz `fetch` global).
