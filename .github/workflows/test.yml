@@ -8,81 +8,100 @@ on:
 
 jobs:
   test:
+    name: test (JDK ${{ matrix.java-version }})
     runs-on: ubuntu-latest
-    
     strategy:
       matrix:
         java-version: [11, 17, 21]
-    
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up JDK
-      uses: actions/setup-java@v4
-      with:
-        java-version: ${{ matrix.java-version }}
-        distribution: 'temurin'
-    
-    - name: Cache clojure dependencies
-      uses: actions/cache@v3
-      with:
-        path: ~/.m2/repository
-        key: ${{ runner.os }}-clojure-${{ hashFiles('**/deps.edn') }}
-        restore-keys: |
-          ${{ runner.os }}-clojure-
-    
-    - name: Install Clojure tools
-      uses: DeLaGuardo/setup-clojure@12.5
-      with:
-        cli: latest
-    
-    - name: Run tests (Clojure)
-      run: clojure -M:test
-    
-    - name: Lint code
-      run: clojure -M:lint
-      continue-on-error: true
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: ${{ matrix.java-version }}
+          distribution: temurin
+
+      - uses: DeLaGuardo/setup-clojure@13.7.0
+        with:
+          cli: latest
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gitlibs
+          key: ${{ runner.os }}-clojure-${{ hashFiles('deps.edn') }}
+          restore-keys: ${{ runner.os }}-clojure-
+
+      - name: Run tests (Clojure)
+        run: clojure -M:test
 
   clojurescript:
     runs-on: ubuntu-latest
-    
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up JDK
-      uses: actions/setup-java@v4
-      with:
-        java-version: 17
-        distribution: 'temurin'
-    
-    - name: Cache clojure dependencies
-      uses: actions/cache@v3
-      with:
-        path: ~/.m2/repository
-        key: ${{ runner.os }}-clojure-${{ hashFiles('**/deps.edn') }}
-        restore-keys: |
-          ${{ runner.os }}-clojure-
-    
-    - name: Install Clojure tools
-      uses: DeLaGuardo/setup-clojure@12.5
-      with:
-        cli: latest
-    
-    - name: Install Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
-    
-    - name: Cache shadow-cljs
-      uses: actions/cache@v3
-      with:
-        path: |
-          .shadow-cljs
-          node_modules
-        key: ${{ runner.os }}-shadow-cljs-${{ hashFiles('**/shadow-cljs.edn') }}
-        restore-keys: |
-          ${{ runner.os }}-shadow-cljs-
-    
-    - name: Run ClojureScript tests
-      # Compile the :test build once; :autorun true runs the node tests and exits
-      run: clojure -M:cljs compile test
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: 17
+          distribution: temurin
+
+      - uses: DeLaGuardo/setup-clojure@13.7.0
+        with:
+          cli: latest
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gitlibs
+          key: ${{ runner.os }}-cljs-${{ hashFiles('deps.edn', 'shadow-cljs.edn') }}
+          restore-keys: ${{ runner.os }}-cljs-
+
+      - name: Run tests (ClojureScript / Node.js)
+        # :autorun true runs the node tests after compiling and fails the step on test failures
+        run: clojure -M:cljs compile test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: 17
+          distribution: temurin
+
+      - uses: DeLaGuardo/setup-clojure@13.7.0
+        with:
+          cli: latest
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gitlibs
+          key: ${{ runner.os }}-build-${{ hashFiles('deps.edn') }}
+          restore-keys: ${{ runner.os }}-build-
+
+      - name: Build jar
+        run: clojure -T:build jar
+
+      - name: Check jar contents and POM dependencies
+        run: |
+          POM=target/classes/META-INF/maven/br.com.buzzlabs/brazilian-utils/pom.xml
+          test -f target/brazilian-utils.jar
+          test -f "$POM"
+          if grep -q "<artifactId>clojurescript</artifactId>" "$POM"; then
+            echo "::error::clojurescript must not be a runtime dependency"; exit 1
+          fi
+          if unzip -l target/brazilian-utils.jar | grep -q "_test.clj"; then
+            echo "::error::test namespaces must not be packaged"; exit 1
+          fi
+          unzip -l target/brazilian-utils.jar | grep -q "cities.edn"

@@ -3,7 +3,10 @@
    [clojure.tools.build.api :as b]))
 
 (def lib 'br.com.buzzlabs/brazilian-utils)
-(def version (format "0.1.%s" (b/git-count-revs nil)))
+;; In CI the version comes from the git tag (v0.2.0 -> "0.2.0") via the VERSION env var.
+;; Locally it falls back to a dev version based on the commit count.
+(def version (or (System/getenv "VERSION")
+                 (format "0.1.%s-SNAPSHOT" (b/git-count-revs nil))))
 (def class-dir "target/classes")
 (def jar-file "target/brazilian-utils.jar")
 
