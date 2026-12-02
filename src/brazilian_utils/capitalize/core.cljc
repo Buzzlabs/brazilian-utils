@@ -68,8 +68,8 @@
     (capitalize \"doc da empresa ab\" {:upper-case-words [\"DOC\" \"AB\"]}) ;; => \"DOC da Empresa AB\""
   ([text]
    (capitalize text {}))
-  ([text {:keys [lower-case-words upper-case-words] 
-          :or {lower-case-words prepositions 
+  ([text {:keys [lower-case-words upper-case-words]
+          :or {lower-case-words prepositions
                upper-case-words acronyms}}]
    (let [normalized-text (-> text str/trim (str/replace #"\s+" " "))]
      (if (empty? normalized-text)
@@ -77,7 +77,7 @@
        (let [words (str/split normalized-text #" ")
              lower-case-set (set (map str/lower-case lower-case-words))
              upper-case-set (set (map str/lower-case upper-case-words))
-             capitalized-words (map-indexed 
-                                 #(process-word %2 %1 lower-case-set upper-case-set)
-                                 words)]
+             capitalized-words (map-indexed
+                                #(process-word %2 %1 lower-case-set upper-case-set)
+                                words)]
          (str/join " " capitalized-words))))))

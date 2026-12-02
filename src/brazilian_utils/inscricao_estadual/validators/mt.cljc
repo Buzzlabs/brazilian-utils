@@ -37,9 +37,9 @@
     (cond
       (not= 11 (count ie))
       {:valid? false, :error "IE must have exactly 11 digits"}
-      
+
       (not (is-valid? ie-str))
       {:valid? false, :error "Invalid check digit"}
-      
+
       :else
       {:valid? true})))

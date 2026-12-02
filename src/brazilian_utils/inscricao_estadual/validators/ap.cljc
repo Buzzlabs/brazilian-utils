@@ -12,23 +12,23 @@
       (let [body (subs ie 0 8)
             body-int (helpers/parse-int body)
             check-digit (helpers/char->digit (get ie 8))
-            
+
             ; Determine p and d based on range
             [p d] (cond
                     (<= 3000001 body-int 3017000) [5 0]
                     (<= 3017001 body-int 3019022) [9 1]
                     :else [0 0])
-            
+
             ; Calculate: sum = p + weighted sum with weights 9,8,7,6,5,4,3,2
             weights [9 8 7 6 5 4 3 2]
             sum (+ p (helpers/weighted-sum body weights))
             remainder (mod sum 11)
             dig (- 11 remainder)
-            
+
             ; Adjust digit: if 10 → 0, if 11 → d
             final-dig (cond
                         (= dig 10) 0
                         (= dig 11) d
                         :else dig)]
         (= check-digit final-dig))
-      false)))
+      false)))

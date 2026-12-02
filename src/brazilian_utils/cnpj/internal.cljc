@@ -38,7 +38,7 @@
   "Computes mod-11 check digit for a CNPJ base (numeric or alphanumeric) using given weights."
   [base weights]
   (helpers/check-digit base weights {:char->val char->cnpj-value
-                                           :stringify? true}))
+                                     :stringify? true}))
 
 (defn format-numeric
   "Formats numeric CNPJ as XX.XXX.XXX/XXXX-XX. Supports partials and optional :pad."
@@ -57,10 +57,10 @@
                    {:from 8 :to 12 :sep "/"}
                    {:from 12 :to 14 :sep "-"}]]
      (string/join ""
-       (map (fn [{:keys [from to sep]}]
-              (when (< from n)
-                (str sep (subs padded from (min to n)))))
-            segments)))))
+                  (map (fn [{:keys [from to sep]}]
+                         (when (< from n)
+                           (str sep (subs padded from (min to n)))))
+                       segments)))))
 
 (defn format-alfanumeric
   "Formats input as XX.XXX.XXX/XXXX-XX. Works for numeric and alphanumeric, supports partials.
@@ -84,10 +84,10 @@
                        {:from 8 :to 12 :sep "/"}
                        {:from 12 :to 14 :sep "-"}]]
          (string/join ""
-           (map (fn [{:keys [from to sep]}]
-                  (when (< from n)
-                    (str sep (subs padded from (min to n)))))
-                segments)))))))
+                      (map (fn [{:keys [from to sep]}]
+                             (when (< from n)
+                               (str sep (subs padded from (min to n)))))
+                           segments)))))))
 
 (defn valid-checksum*
   "Validates both CNPJ check digits for 14-character cleaned input."

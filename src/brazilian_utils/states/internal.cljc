@@ -3,13 +3,13 @@
 
 ;; Returns all valid UF keywords in alphabetical order.
 (defn all-ufs
-	[]
-	(vec (sort (keys data/states-map))))
+  []
+  (vec (sort (keys data/states-map))))
 
 ;; Returns all state names in alphabetical order.
 (defn all-state-names
-	[]
-	(->> data/states-map
-			 vals
-			 (map :name)
-			 sort))
+  []
+  (->> data/states-map
+       vals
+       (map :name)
+       sort))

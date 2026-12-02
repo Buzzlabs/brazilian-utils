@@ -17,7 +17,7 @@
                 sum (helpers/weighted-sum body weights)
                 remainder (mod sum 11)
                 dig (- 11 remainder)
-                
+
                 ; Special GO rule
                 final-dig (if (>= dig 10)
                             (if (and (= dig 11) (<= 10103105 body-int 10119997))

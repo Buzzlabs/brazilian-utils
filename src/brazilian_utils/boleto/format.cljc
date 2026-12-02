@@ -28,7 +28,7 @@
   (let [normalized (helpers/only-numbers boleto)
         digits (cond
                  (= 47 (count normalized)) (str (subs normalized 0 38)
-                                              (subs normalized 39))
+                                                (subs normalized 39))
                  :else normalized)
         digits (if (> (count digits) 46) (subs digits 0 46) digits)
         [p1a p1b p2a p2b p3a p3b dv geral]

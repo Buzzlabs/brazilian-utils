@@ -30,7 +30,7 @@
 (deftest is-valid?-test-email-format-issues
   (testing "returns false for email format issues"
     (is (false? (email/is-valid? "john.doe.teste.com.br")))  ; without at symbol
-    
+
     ;; Email too long - 64 chars recipient + @ + repeated domain to exceed 318 chars
     (let [too-long-email (str (apply str (repeat 64 "a")) "@" (apply str (repeat 28 "test.co.uk")))]
       (is (false? (email/is-valid? too-long-email))))))
@@ -38,11 +38,11 @@
 (deftest is-valid?-test-recipient-issues
   (testing "returns false for recipient name issues"
     (is (false? (email/is-valid? "@teste.com.br")))           ; length equal to 0
-    
+
     ;; More than 64 characters
     (let [email-65-char-recipient (str (apply str (repeat 65 "a")) "@teste.com.br")]
       (is (false? (email/is-valid? email-65-char-recipient))))
-    
+
     (is (false? (email/is-valid? "(johndoe)@test.com.br")))   ; invalid character
     (is (false? (email/is-valid? "john..doe@teste.com.br")))  ; 2 special characters consecutively
     (is (false? (email/is-valid? ".john.doe@teste.com.br")))  ; start with unallowed special characters
@@ -51,11 +51,11 @@
 (deftest is-valid?-test-domain-issues
   (testing "returns false for domain name issues"
     (is (false? (email/is-valid? "johndoe@")))                ; length equal to 0
-    
+
     ;; More than 253 characters - creating a domain with 254+ chars
     (let [domain-254-length (str "ab" (apply str (repeat 21 "teste.com.br")))]
       (is (false? (email/is-valid? (str "johndoe@" domain-254-length)))))
-    
+
     (is (false? (email/is-valid? "johndoe@téste.com.br")))    ; contains accentuation
     (is (false? (email/is-valid? "johndoe@test.com.")))))     ; hasn't top level domain
 
@@ -74,19 +74,19 @@
       (is (vector? result))
       (is (seq result))
       (is (every? string? result)))
-    
+
     ;; Test nil
     (let [result (email/validation-errors nil)]
       (is (vector? result))
       (is (seq result))
       (is (every? string? result)))
-    
+
     ;; Test format error
     (let [result (email/validation-errors "john.doe.teste.com.br")]
       (is (vector? result))
       (is (seq result))
       (is (every? string? result)))
-    
+
     ;; Test length limits
     (let [long-recipient (apply str (repeat 65 "a"))
           result (email/validation-errors (str long-recipient "@example.com"))]

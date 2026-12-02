@@ -17,7 +17,7 @@
    if result is 10 or 11, digit becomes 0."
   [base]
   (let [d (helpers/check-digit base check-digit-weights {:stringify? true})
-        d-val (helpers/parse-int d)]  
+        d-val (helpers/parse-int d)]
     (if (>= d-val 10) "0" d)))
 
 (defn valid-checksum*

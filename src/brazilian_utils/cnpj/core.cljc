@@ -121,6 +121,6 @@
                            (validation/is-alfanumeric? cleaned)
                            (validation/is-numeric? cleaned)))]
       (boolean
-        (and shape-ok?
-             (not (helpers/repeated-digits? cleaned i/cnpj-length))
-             (i/valid-checksum* cleaned))))))
+       (and shape-ok?
+            (not (helpers/repeated-digits? cleaned i/cnpj-length))
+            (i/valid-checksum* cleaned))))))

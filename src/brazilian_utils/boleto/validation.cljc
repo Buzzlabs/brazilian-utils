@@ -26,7 +26,7 @@
        (not (every? #(= % \0) (subs digits 1)))
        ;; Validates each of the 4 blocks individually
        (let [dv-fn (i/resolve-arrecadacao-dv digits)]
-         (every? #(i/valid-arrecadacao-block? % dv-fn) 
+         (every? #(i/valid-arrecadacao-block? % dv-fn)
                  (i/arrecadacao-blocks digits)))))
 
 ;; ============================================================================
@@ -123,4 +123,4 @@
       :bancario    (valid-bancario? digits)
       :arrecadacao (valid-arrecadacao? digits)
       false)
-    false))
+    false))

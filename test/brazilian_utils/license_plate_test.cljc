@@ -7,34 +7,34 @@
 ;; ============================================================================
 
 (deftest is-valid?-test
-  
+
   (testing "should return false"
-    
+
     (testing "when it is an empty string"
       (is (false? (license-plate/is-valid? ""))))
-    
+
     (testing "when it is null"
       (is (false? (license-plate/is-valid? nil))))
-    
+
     (testing "when it is undefined (doesn't apply to Clojure, testing nil covers this)"
       (is (false? (license-plate/is-valid? nil))))
-    
+
     (testing "when it is a boolean"
       (is (false? (license-plate/is-valid? true)))
       (is (false? (license-plate/is-valid? false))))
-    
+
     (testing "when it is an object"
       (is (false? (license-plate/is-valid? {}))))
-    
+
     (testing "when it is an array"
       (is (false? (license-plate/is-valid? []))))
-    
+
     (testing "when brazilian license plate format is invalid"
       (is (false? (license-plate/is-valid? "abc12345")))
       (is (false? (license-plate/is-valid? "5abc1234")))
       (is (false? (license-plate/is-valid? "abcd1234")))
       (is (false? (license-plate/is-valid? "abcd234"))))
-    
+
     (testing "when Mercosul plate has invalid letters (I, O, Q not allowed in 5th position)"
       (is (false? (license-plate/is-valid? "ABC1I23")))
       (is (false? (license-plate/is-valid? "ABC1O23")))
@@ -42,19 +42,19 @@
       (is (false? (license-plate/is-valid? "abc1i23")))
       (is (false? (license-plate/is-valid? "abc1o23")))
       (is (false? (license-plate/is-valid? "abc1q23")))))
-  
+
   (testing "should return true"
-    
+
     (testing "when brazilian license plate format is valid"
       (is (true? (license-plate/is-valid? "abc1234")))
       (is (true? (license-plate/is-valid? "ABC1234")))
       (is (true? (license-plate/is-valid? "abc-1234")))
       (is (true? (license-plate/is-valid? "ABC-1234"))))
-    
+
     (testing "when mercosul license plate format is valid"
       (is (true? (license-plate/is-valid? "abc1d23")))
       (is (true? (license-plate/is-valid? "ABC1D23")))
-      
+
       ;; Test all valid letters (A-H, J-N, P, R-Z) - excluding I, O, Q
       (is (true? (license-plate/is-valid? "ABC1A23")))
       (is (true? (license-plate/is-valid? "ABC1B23")))
@@ -64,7 +64,7 @@
       (is (true? (license-plate/is-valid? "ABC1K23")))
       (is (true? (license-plate/is-valid? "ABC1P23")))
       (is (true? (license-plate/is-valid? "ABC1Z23")))
-      
+
       ;; Explicitly confirm I, O, Q do not work
       (is (false? (license-plate/is-valid? "ABC1I23")))
       (is (false? (license-plate/is-valid? "ABC1O23")))
@@ -75,17 +75,17 @@
 ;; ============================================================================
 
 (deftest get-format-test
-  
+
   (testing "should return \"LLLNNNN\" for traditional format"
     (is (= "LLLNNNN" (license-plate/get-format "ABC1234")))
     (is (= "LLLNNNN" (license-plate/get-format "abc1234")))
     (is (= "LLLNNNN" (license-plate/get-format "ABC-1234")))
     (is (= "LLLNNNN" (license-plate/get-format "abc-1234"))))
-  
+
   (testing "should return \"LLLNLNN\" for Mercosul format"
     (is (= "LLLNLNN" (license-plate/get-format "ABC1D23")))
     (is (= "LLLNLNN" (license-plate/get-format "abc1d23"))))
-  
+
   (testing "should return nil for invalid formats"
     (is (nil? (license-plate/get-format "")))
     (is (nil? (license-plate/get-format nil)))
@@ -100,7 +100,7 @@
 ;; ============================================================================
 
 (deftest convert-to-mercosul-test
-  
+
   (testing "should convert traditional to Mercosul format correctly"
     ;; The conversion uses the second digit and converts to letter
     ;; Second digit index: ABC[1234] -> second digit is 2 -> ASCII 65+2 = 67 = 'C'
@@ -108,7 +108,7 @@
     (is (= "ABC1C34" (license-plate/convert-to-mercosul "abc1234")))
     (is (= "ABC1C34" (license-plate/convert-to-mercosul "ABC-1234")))
     (is (= "ABC1C34" (license-plate/convert-to-mercosul "abc-1234")))
-    
+
     ;; Test with different second digits (0-9)
     ;; DEF[1056]: second digit = 0 -> 65+0 = 65 = 'A'
     (is (= "DEF1A56" (license-plate/convert-to-mercosul "DEF1056")))
@@ -128,7 +128,7 @@
     (is (= "YZA1I90" (license-plate/convert-to-mercosul "YZA1890")))
     ;; BCD[1912]: second digit = 9 -> 65+9 = 74 = 'J'
     (is (= "BCD1J12" (license-plate/convert-to-mercosul "BCD1912"))))
-  
+
   (testing "should return nil for invalid inputs"
     (is (nil? (license-plate/convert-to-mercosul "")))
     (is (nil? (license-plate/convert-to-mercosul nil)))
@@ -137,7 +137,7 @@
     (is (nil? (license-plate/convert-to-mercosul "AB1234"))) ;; 2 letters
     (is (nil? (license-plate/convert-to-mercosul "ABC123"))) ;; 3 digits
     (is (nil? (license-plate/convert-to-mercosul "ABC12345")))) ;; 5 digits
-  
+
   (testing "should return nil when plate is already Mercosul format"
     (is (nil? (license-plate/convert-to-mercosul "ABC1D23")))
     (is (nil? (license-plate/convert-to-mercosul "abc1d23")))

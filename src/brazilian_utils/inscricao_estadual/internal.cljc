@@ -89,20 +89,20 @@
     (cond
       (not expected-len)
       {:valid? false, :error (str "Unknown state: " (name uf))}
-      
+
       (vector? expected-len)
       (if (contains? (set expected-len) actual-len)
         {:valid? true}
         {:valid? false
-         :error (str "Invalid length: expected " 
+         :error (str "Invalid length: expected "
                      (str/join " or " expected-len)
                      " digits, got " actual-len)})
-      
+
       :else
       (if (= expected-len actual-len)
         {:valid? true}
         {:valid? false
-         :error (str "Invalid length: expected " expected-len 
+         :error (str "Invalid length: expected " expected-len
                      " digits, got " actual-len)}))))
 
 ;; ============================================================================
@@ -150,4 +150,4 @@
 (defn valid-length?
   "Checks if IE has valid length for the given state."
   [uf ie-str]
-  (valid-ie-length? uf ie-str))
+  (valid-ie-length? uf ie-str))

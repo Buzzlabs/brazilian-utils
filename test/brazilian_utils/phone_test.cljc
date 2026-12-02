@@ -15,12 +15,12 @@
     (is (false? (phone/is-valid? "")))
     (is (false? (phone/is-valid-mobile? "")))
     (is (false? (phone/is-valid-landline? "")))
-    
+
     ;; Null/nil
     (is (false? (phone/is-valid? nil)))
     (is (false? (phone/is-valid-mobile? nil)))
     (is (false? (phone/is-valid-landline? nil)))
-    
+
     ;; Booleans
     (is (false? (phone/is-valid? true)))
     (is (false? (phone/is-valid? false)))
@@ -28,12 +28,12 @@
     (is (false? (phone/is-valid-landline? true)))
     (is (false? (phone/is-valid-mobile? false)))
     (is (false? (phone/is-valid-landline? true)))
-    
+
     ;; Objects and arrays
     (is (false? (phone/is-valid? {})))
     (is (false? (phone/is-valid-mobile? {})))
     (is (false? (phone/is-valid-landline? {})))
-    
+
     (is (false? (phone/is-valid? [])))
     (is (false? (phone/is-valid-mobile? [])))
     (is (false? (phone/is-valid-landline? [])))))
@@ -43,15 +43,15 @@
     ;; Mobile phone with mask and invalid area code
     (is (false? (phone/is-valid? "(00) 3 0000-0000")))
     (is (false? (phone/is-valid-mobile? "(00) 3 0000-0000")))
-    
+
     ;; Landline with mask and invalid area code  
     (is (false? (phone/is-valid? "(11) 9000-0000")))
     (is (false? (phone/is-valid-landline? "(11) 9000-0000")))
-    
+
     ;; Mobile phone invalid with mask (wrong first digit)
     (is (false? (phone/is-valid? "(11) 3 0000-0000")))
     (is (false? (phone/is-valid-mobile? "(11) 3 0000-0000")))
-    
+
     ;; Landline invalid with mask (wrong first digit)
     (is (false? (phone/is-valid? "(11) 9000-0000")))
     (is (false? (phone/is-valid-landline? "(11) 9000-0000")))))
@@ -62,7 +62,7 @@
     (is (false? (phone/is-valid? "11")))
     (is (false? (phone/is-valid-mobile? "11")))
     (is (false? (phone/is-valid-landline? "11")))
-    
+
     ;; Too long (more than max length) 
     (is (false? (phone/is-valid? "11300000001130000000")))
     (is (false? (phone/is-valid-mobile? "11300000001130000000")))
@@ -91,11 +91,11 @@
     ;; Mobile with mask
     (is (true? (phone/is-valid? "(11) 9 0000-0000")))
     (is (true? (phone/is-valid-mobile? "(11) 9 0000-0000")))
-    
+
     ;; Mobile without mask
     (is (true? (phone/is-valid? "11900000000")))
     (is (true? (phone/is-valid-mobile? "11900000000")))
-    
+
     ;; Test different valid first digits for mobile (6,7,8,9)
     (is (true? (phone/is-valid-mobile? "11600000000")))
     (is (true? (phone/is-valid-mobile? "11700000000")))
@@ -107,11 +107,11 @@
     ;; Landline with mask
     (is (true? (phone/is-valid? "(11) 3000-0000")))
     (is (true? (phone/is-valid-landline? "(11) 3000-0000")))
-    
+
     ;; Landline without mask
     (is (true? (phone/is-valid? "1130000000")))
     (is (true? (phone/is-valid-landline? "1130000000")))
-    
+
     ;; Test different valid first digits for landline (2,3,4,5)
     (is (true? (phone/is-valid-landline? "1120000000")))
     (is (true? (phone/is-valid-landline? "1130000000")))
@@ -135,19 +135,19 @@
       (is (vector? result))
       (is (seq result))
       (is (every? string? result)))
-    
+
     ;; Test nil
     (let [result (phone/validation-errors nil)]
       (is (vector? result))
       (is (seq result))
       (is (every? string? result)))
-    
+
     ;; Test format error
     (let [result (phone/validation-errors "123")]
       (is (vector? result))
       (is (seq result))
       (is (every? string? result)))
-    
+
     ;; Test invalid area code
     (let [result (phone/validation-errors "00900000000")]
       (is (vector? result))
@@ -156,4 +156,4 @@
 
   (testing "error messages are informative strings"
     (let [result (phone/validation-errors "")]
-      (is (every? #(and (string? %) (seq %)) result)))))
+      (is (every? #(and (string? %) (seq %)) result)))))

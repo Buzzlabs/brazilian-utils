@@ -177,11 +177,11 @@
     (is (validation/is-formatted? "12.345.678/0001-95"))
     (is (validation/is-formatted? "11.444.777/0001-61"))
     (is (validation/is-formatted? "00.000.000/0001-91")))
-  
+
   (testing "should return false for unformatted CNPJs"
     (is (not (validation/is-formatted? "12345678000195")))
     (is (not (validation/is-formatted? "11444777000161"))))
-  
+
   (testing "should return false for partially formatted CNPJs"
     (is (not (validation/is-formatted? "12.345.678/0001-9")))
     (is (not (validation/is-formatted? "12.345.678/001-95")))
@@ -189,25 +189,25 @@
     (is (not (validation/is-formatted? "12.345.67/0001-95")))
     (is (not (validation/is-formatted? "12.345.678/0001")))
     (is (not (validation/is-formatted? "12.345.678-0001-95"))))
-  
+
   (testing "should return false for CNPJs with letters (alphanumeric)"
     (is (not (validation/is-formatted? "AB.CDE.FGH/IJKL-35")))
     (is (not (validation/is-formatted? "1A.345.678/0001-95")))
     (is (not (validation/is-formatted? "12.3B5.678/0001-95"))))
-  
+
   (testing "should return false for invalid inputs"
     (is (not (validation/is-formatted? nil)))
     (is (not (validation/is-formatted? "")))
     (is (not (validation/is-formatted? "invalid")))
     (is (not (validation/is-formatted? "12.345.678/0001-95-extra")))
-    (is (not (validation/is-formatted? "  12.345.678/0001-95  ")))))
-  
+    (is (not (validation/is-formatted? "  12.345.678/0001-95  "))))
+
   (testing "should return false for wrong format patterns"
     (is (not (validation/is-formatted? "123.45.678/0001-95")))
     (is (not (validation/is-formatted? "12.3456.78/0001-95")))
     (is (not (validation/is-formatted? "12.345.678\\0001-95")))
     (is (not (validation/is-formatted? "12/345/678.0001-95")))
-    (is (not (validation/is-formatted? "12.345.678/0001_95"))))
+    (is (not (validation/is-formatted? "12.345.678/0001_95")))))
 
 ;; ============================================================================
 ;; Test CNPJ Alfanumérico
@@ -300,10 +300,10 @@
   (testing "mascarado válido (numérico)"
     (is (validation/is-formatted? "12.345.678/0001-95")))
   (testing "mascarado válido (alfanumérico)"
-    (is (validation/is-formatted-alfanumeric? "12.ABC.345/01DE-35"))
+    (is (validation/is-formatted-alfanumeric? "12.ABC.345/01DE-35")))
   (testing "sem máscara (aproximação do isValidFormat do JS)"
     (is (boolean (re-matches #"^\d{14}$" "12345678000195")))
-    (is (boolean (re-matches #"^[0-9A-Z]{14}$" "12ABC34501DE35"))))))
+    (is (boolean (re-matches #"^[0-9A-Z]{14}$" "12ABC34501DE35")))))
 
 (deftest test-is-numeric-cnpj
   (testing "numeric CNPJs"

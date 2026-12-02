@@ -56,13 +56,13 @@
 (defn- valid-mobile-length?
   "Check if phone has valid mobile length (11 digits)"
   [phone-digits]
-  (and (string? phone-digits) 
+  (and (string? phone-digits)
        (= (count phone-digits) phone-max-length)))
 
 (defn- valid-landline-length?
   "Check if phone has valid landline length (10 digits)"
   [phone-digits]
-  (and (string? phone-digits) 
+  (and (string? phone-digits)
        (= (count phone-digits) phone-min-length)))
 
 (defn- valid-length?
@@ -105,7 +105,7 @@
     (fn [s] (some? (parse-phone-digits s)))]
    [:fn
     {:error/message (str "Phone number must have between " phone-min-length " and " phone-max-length " digits")}
-    (fn [s] 
+    (fn [s]
       (when-let [digits (parse-phone-digits s)]
         (valid-length? digits)))]
    [:fn
@@ -131,7 +131,7 @@
     (fn [s] (some? (parse-phone-digits s)))]
    [:fn
     {:error/message (str "Mobile phone number must have exactly " phone-max-length " digits")}
-    (fn [s] 
+    (fn [s]
       (when-let [digits (parse-phone-digits s)]
         (valid-mobile-length? digits)))]
    [:fn
@@ -157,7 +157,7 @@
     (fn [s] (some? (parse-phone-digits s)))]
    [:fn
     {:error/message (str "Landline phone number must have exactly " phone-min-length " digits")}
-    (fn [s] 
+    (fn [s]
       (when-let [digits (parse-phone-digits s)]
         (valid-landline-length? digits)))]
    [:fn
@@ -205,4 +205,4 @@
   [phone]
   (if (is-valid-landline-phone? phone)
     []
-    (me/humanize (m/explain LandlinePhone phone))))
+    (me/humanize (m/explain LandlinePhone phone))))
