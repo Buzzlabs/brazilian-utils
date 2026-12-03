@@ -156,4 +156,4 @@
 
   (testing "error messages are informative strings"
     (let [result (phone/validation-errors "")]
-      (is (every? #(and (string? %) (seq %)) result)))))
+      (is (every? #(and (string? %) (seq %)) result)))))

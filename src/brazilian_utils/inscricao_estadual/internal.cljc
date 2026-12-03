@@ -150,4 +150,4 @@
 (defn valid-length?
   "Checks if IE has valid length for the given state."
   [uf ie-str]
-  (valid-ie-length? uf ie-str))
+  (valid-ie-length? uf ie-str))

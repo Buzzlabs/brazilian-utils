@@ -123,4 +123,4 @@
       :bancario    (valid-bancario? digits)
       :arrecadacao (valid-arrecadacao? digits)
       false)
-    false))
+    false))

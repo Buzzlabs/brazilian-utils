@@ -67,4 +67,4 @@
    {:UF [\"City Name 1\" \"City Name 2\" ...]
     ...}"
   (-> (load-edn-resource "cities.edn")
-      (normalize-cities-by-state)))
+      (normalize-cities-by-state)))

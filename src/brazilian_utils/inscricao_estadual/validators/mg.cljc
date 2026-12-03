@@ -38,4 +38,4 @@
           second (calc-second-digit (str (subs ie 0 11) first))
           d1 (helpers/char->digit (get ie pos1))
           d2 (helpers/char->digit (get ie pos2))]
-      (and (= first d1) (= second d2)))))
+      (and (= first d1) (= second d2)))))

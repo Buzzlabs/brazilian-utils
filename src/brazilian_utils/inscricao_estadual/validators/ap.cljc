@@ -31,4 +31,4 @@
                         (= dig 11) d
                         :else dig)]
         (= check-digit final-dig))
-      false)))
+      false)))

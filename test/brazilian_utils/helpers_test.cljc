@@ -93,4 +93,4 @@
     (is (= 2 (helpers/char->digit \2)))
     (is (= 4 (helpers/char->digit \4)))
     (is (= 6 (helpers/char->digit \6)))
-    (is (= 8 (helpers/char->digit \8)))))
+    (is (= 8 (helpers/char->digit \8)))))

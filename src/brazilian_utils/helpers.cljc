@@ -360,4 +360,4 @@
      (mod-large-number \"98765432109876543210\" 11)  ;; => 5"
   [num-str divisor]
   #?(:clj (mod (bigint num-str) divisor)
-     :cljs (js/Number (mod (js/BigInt num-str) (js/BigInt divisor)))))
+     :cljs (js/Number (mod (js/BigInt num-str) (js/BigInt divisor)))))
