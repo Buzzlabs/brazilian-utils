@@ -7,8 +7,8 @@
   #?(:cljs (:require-macros [brazilian-utils.data :refer [load-edn-resource]])))
 
 #?(:clj
-  (defmacro load-edn-resource
-    "Macro that reads an .edn file at compile time.
+   (defmacro load-edn-resource
+     "Macro that reads an .edn file at compile time.
 
     In CLJ/CLJS, the macro runs during compilation on the JVM,
     allowing file system access via io/resource. The data is

@@ -105,7 +105,7 @@
    
    Example:
    (check-digit \"12000000\" [9 8 7 6 5 4 3 2]) ;; => 8
-   (check-digit \"11004249\" [1 3 4 5 6 7 8 10]) ;; => 0"  
+   (check-digit \"11004249\" [1 3 4 5 6 7 8 10]) ;; => 0"
   ([digits weights]
    (check-digit digits weights {}))
   ([digits weights {:keys [char->val threshold stringify?]
@@ -291,7 +291,7 @@
        (every? #(= (get s %) separator-char) separator-positions)
        (let [sep-set (set separator-positions)
              digit-positions (remove #(contains? sep-set %) (range length))]
-         (every? (fn [pos] 
+         (every? (fn [pos]
                    (let [c (get s pos)]
                      (and c (re-matches #"\d" (str c)))))
                  digit-positions))))
@@ -311,7 +311,7 @@
     (split-and-rejoin \"20240115\" [4 6] \"-\") ;; \"2024-01-15\"
     (split-and-rejoin \"15012024\" [2 4] \"/\") ;; \"15/01/2024\""
   [s split-positions new-separator]
-  (when (and (string? s) 
+  (when (and (string? s)
              (<= (last split-positions) (count s)))
     (let [positions (concat [0] split-positions [(count s)])
           parts (map (fn [[start end]] (subs s start end))

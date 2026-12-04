@@ -59,8 +59,8 @@
                  (map #(if (> % 9) (- % 9) %))
                  (reduce +))
         remainder (mod sum 10)]
-    (if (zero? remainder) 
-      0 
+    (if (zero? remainder)
+      0
       (- 10 remainder))))
 
 (defn dv-mod11-arrec

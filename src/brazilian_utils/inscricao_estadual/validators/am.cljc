@@ -12,7 +12,7 @@
             check-digit (helpers/char->digit (get ie 8))
             weights [9 8 7 6 5 4 3 2]
             sum (helpers/weighted-sum body weights)
-            
+
             ; Special AM rule
             dig (if (< sum 11)
                   (- 11 sum)

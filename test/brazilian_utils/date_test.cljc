@@ -66,13 +66,13 @@
             (let [first-holiday (first (:body result))]
               (is (contains? first-holiday :date))
               (is (contains? first-holiday :name))))))))
-  
+
   (testing "accepts both int and string years"
     (let [result-int (date/get-holidays 2024)
           result-str (date/get-holidays "2024")]
       (is (map? result-int))
       (is (map? result-str))))
-  
+
   (testing "handles different years"
     (doseq [year [2022 2023 2024 2025 2026]]
       (let [result (date/get-holidays year)]
@@ -87,29 +87,29 @@
     (doseq [holiday fixed-holidays-2024]
       (let [result (date/is-holiday? (:date holiday))]
         (is (true? result) (str "Expected " (:date holiday) " (" (:name holiday) ") to be a holiday")))))
-  
+
   (testing "identifies moveable holidays in 2024"
     (doseq [holiday moveable-holidays-2024]
       (let [result (date/is-holiday? (:date holiday))]
         (is (true? result) (str "Expected " (:date holiday) " (" (:name holiday) ") to be a holiday")))))
-  
+
   (testing "identifies fixed holidays in 2025"
     (doseq [holiday fixed-holidays-2025]
       (let [result (date/is-holiday? (:date holiday))]
         (is (true? result) (str "Expected " (:date holiday) " (" (:name holiday) ") to be a holiday")))))
-  
+
   (testing "rejects non-holidays in 2024"
     (doseq [non-holiday non-holidays-2024]
       (let [result (date/is-holiday? (:date non-holiday))]
         (is (false? result) (str "Expected " (:date non-holiday) " to NOT be a holiday (" (:reason non-holiday) ")")))))
-  
+
   (testing "handles invalid input"
     (is (false? (date/is-holiday? nil)))
     (is (false? (date/is-holiday? "")))
     (is (false? (date/is-holiday? 123)))
     (is (false? (date/is-holiday? [])))
     (is (false? (date/is-holiday? {}))))
-  
+
   (testing "handles different date formats gracefully"
     ;; Invalid format but should not crash
     (is (false? (date/is-holiday? "2024/01/01")))
@@ -117,13 +117,13 @@
     (is (false? (date/is-holiday? "2024-1-1")))  ;; missing leading zeros
     (is (false? (date/is-holiday? "24-01-01")))  ;; 2-digit year
     (is (false? (date/is-holiday? "not-a-date"))))
-  
+
   (testing "accepts Brazilian date format DD/MM/YYYY"
     ;; Test with Brazilian format
     (is (true? (date/is-holiday? "25/12/2024")))  ;; Christmas
     (is (true? (date/is-holiday? "01/01/2024")))  ;; New Year
     (is (false? (date/is-holiday? "15/01/2024")))) ;; Not a holiday
-  
+
   (testing "handles edge cases"
     ;; Very short strings
     (is (false? (date/is-holiday? "2024")))
@@ -145,7 +145,7 @@
           (is (string? name) (str "Expected string for " (:date holiday)))
           ;; Network error acceptable
           (is true)))))
-  
+
   (testing "returns correct names for moveable holidays in 2024"
     (doseq [holiday moveable-holidays-2024]
       (let [name (date/get-holiday-name (:date holiday))]
@@ -153,7 +153,7 @@
           (is (string? name) (str "Expected string for " (:date holiday)))
           ;; Network error acceptable
           (is true)))))
-  
+
   (testing "returns correct names for fixed holidays in 2025"
     (doseq [holiday fixed-holidays-2025]
       (let [name (date/get-holiday-name (:date holiday))]
@@ -161,26 +161,26 @@
           (is (string? name) (str "Expected string for " (:date holiday)))
           ;; Network error acceptable
           (is true)))))
-  
+
   (testing "returns nil for non-holidays in 2024"
     (doseq [non-holiday non-holidays-2024]
       (let [name (date/get-holiday-name (:date non-holiday))]
         (is (nil? name) (str "Expected nil for non-holiday " (:date non-holiday))))))
-  
+
   (testing "handles invalid input"
     (is (nil? (date/get-holiday-name nil)))
     (is (nil? (date/get-holiday-name "")))
     (is (nil? (date/get-holiday-name 123)))
     (is (nil? (date/get-holiday-name [])))
     (is (nil? (date/get-holiday-name {}))))
-  
+
   (testing "handles malformed dates"
     (is (nil? (date/get-holiday-name "2024/12/25")))
     (is (nil? (date/get-holiday-name "25-12-2024")))
     (is (nil? (date/get-holiday-name "not-a-date")))
     (is (nil? (date/get-holiday-name "2024")))
     (is (nil? (date/get-holiday-name "2024-01-01-extra"))))
-  
+
   (testing "accepts Brazilian date format DD/MM/YYYY"
     ;; Test with Brazilian format
     (let [christmas (date/get-holiday-name "25/12/2024")
@@ -201,14 +201,14 @@
     (is (true? (date/valid-date-format? "2024-01-15")))
     (is (true? (date/valid-date-format? "2024-12-25")))
     (is (true? (date/valid-date-format? "2025-06-30"))))
-  
+
   (testing "rejects invalid ISO formats"
     (is (false? (date/valid-date-format? "2024/01/15")))
     (is (false? (date/valid-date-format? "15-01-2024")))
     (is (false? (date/valid-date-format? "2024-1-15")))
     (is (false? (date/valid-date-format? "24-01-15")))
     (is (false? (date/valid-date-format? "abcd-ef-gh"))))
-  
+
   (testing "rejects non-strings"
     (is (false? (date/valid-date-format? nil)))
     (is (false? (date/valid-date-format? 123)))
@@ -220,14 +220,14 @@
     (is (true? (date/valid-brazilian-date-format? "15/01/2024")))
     (is (true? (date/valid-brazilian-date-format? "25/12/2024")))
     (is (true? (date/valid-brazilian-date-format? "30/06/2025"))))
-  
+
   (testing "rejects invalid Brazilian formats"
     (is (false? (date/valid-brazilian-date-format? "2024-01-15")))
     (is (false? (date/valid-brazilian-date-format? "15-01-2024")))
     (is (false? (date/valid-brazilian-date-format? "1/1/2024")))
     (is (false? (date/valid-brazilian-date-format? "15/1/2024")))
     (is (false? (date/valid-brazilian-date-format? "ab/cd/efgh"))))
-  
+
   (testing "rejects non-strings"
     (is (false? (date/valid-brazilian-date-format? nil)))
     (is (false? (date/valid-brazilian-date-format? 123)))
@@ -243,7 +243,7 @@
     (is (= "2024-12-25" (date/brazilian->iso-date "25/12/2024")))
     (is (= "2024-01-01" (date/brazilian->iso-date "01/01/2024")))
     (is (= "2025-06-15" (date/brazilian->iso-date "15/06/2025"))))
-  
+
   (testing "returns nil for invalid formats"
     (is (nil? (date/brazilian->iso-date "2024-12-25")))
     (is (nil? (date/brazilian->iso-date "25-12-2024")))
@@ -255,7 +255,7 @@
     (is (= "25/12/2024" (date/iso->brazilian-date "2024-12-25")))
     (is (= "01/01/2024" (date/iso->brazilian-date "2024-01-01")))
     (is (= "15/06/2025" (date/iso->brazilian-date "2025-06-15"))))
-  
+
   (testing "returns nil for invalid formats"
     (is (nil? (date/iso->brazilian-date "25/12/2024")))
     (is (nil? (date/iso->brazilian-date "25-12-2024")))
@@ -266,12 +266,12 @@
   (testing "normalizes ISO format to ISO"
     (is (= "2024-12-25" (date/normalize-date "2024-12-25")))
     (is (= "2024-01-01" (date/normalize-date "2024-01-01"))))
-  
+
   (testing "normalizes Brazilian format to ISO"
     (is (= "2024-12-25" (date/normalize-date "25/12/2024")))
     (is (= "2024-01-01" (date/normalize-date "01/01/2024")))
     (is (= "2025-06-15" (date/normalize-date "15/06/2025"))))
-  
+
   (testing "returns nil for invalid formats"
     (is (nil? (date/normalize-date "2024/12/25")))
     (is (nil? (date/normalize-date "25-12-2024")))

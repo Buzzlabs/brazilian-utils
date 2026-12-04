@@ -41,8 +41,8 @@
       (if (old-format? ie)
         (calc-old-format ie)
         (calc-new-format ie))
-      
+
       (= 9 (count ie))
       (calc-new-format ie)
-      
+
       :else false)))

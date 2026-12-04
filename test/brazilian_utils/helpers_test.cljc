@@ -38,19 +38,19 @@
     (is (true? (helpers/repeated-digits? "11111111" 8)))
     (is (true? (helpers/repeated-digits? "22222222" 8)))
     (is (true? (helpers/repeated-digits? "99999999" 8))))
-  
+
   (testing "returns true for formatted strings with all same digits - with length check"
     (is (true? (helpers/repeated-digits? "00000-000" 8)))
     (is (true? (helpers/repeated-digits? "11111-111" 8)))
     (is (true? (helpers/repeated-digits? "55555-555" 8)))
     (is (true? (helpers/repeated-digits? "99999-999" 8))))
-  
+
   (testing "returns false for strings with different digits"
     (is (false? (helpers/repeated-digits? "01310100" 8)))
     (is (false? (helpers/repeated-digits? "12345678" 8)))
     (is (false? (helpers/repeated-digits? "01310-100" 8)))
     (is (false? (helpers/repeated-digits? "12345-678" 8))))
-  
+
   (testing "returns false for invalid inputs with length check"
     (is (false? (helpers/repeated-digits? "0000000" 8)))   ;; 7 digits
     (is (false? (helpers/repeated-digits? "000000000" 8))) ;; 9 digits  

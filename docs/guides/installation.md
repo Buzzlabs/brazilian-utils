@@ -7,20 +7,20 @@ Brazilian Utils está disponível no [Clojars](https://clojars.org/br.com.buzzla
 ### Clojure (deps.edn)
 
 ```clojure
-{:deps {br.com.buzzlabs/brazilian-utils {:mvn/version "LATEST"}}}
+{:deps {br.com.buzzlabs/brazilian-utils {:mvn/version "0.1.0"}}}
 ```
 
 ### Leiningen (project.clj)
 
 ```clojure
-:dependencies [[br.com.buzzlabs/brazilian-utils "LATEST"]]
+:dependencies [[br.com.buzzlabs/brazilian-utils "0.1.0"]]
 ```
 
 ### Gradle
 
 ```gradle
 dependencies {
-  implementation 'br.com.buzzlabs:brazilian-utils:LATEST'
+  implementation 'br.com.buzzlabs:brazilian-utils:0.1.0'
 }
 ```
 
@@ -35,12 +35,7 @@ A biblioteca suporta ClojureScript nativamente. Basta adicionar a dependência e
 
 ## Node.js
 
-```clojure
-; Se usar shadow-cljs com Node.js target
-npm install br.com.buzzlabs/brazilian-utils
-```
-
-Ou inclua via deps.edn e compile para Node.js.
+A biblioteca não é publicada no npm. Para usar em Node.js, inclua via `deps.edn` e compile com shadow-cljs usando o target `:node-library` ou `:node-script`.
 
 ## Verificar Instalação
 

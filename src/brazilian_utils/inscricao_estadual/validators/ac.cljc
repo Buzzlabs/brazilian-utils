@@ -5,7 +5,7 @@
 ;; Format: 01XXXXXXXXX-XX (must start with 01, then 9 body digits + 2 check digits)
 ;; Uses modulo 11 with decreasing weights that wrap from 1 to 9
 
-(defn- calc-digit 
+(defn- calc-digit
   "Calculate check digit with weights starting at (length - 7) and wrapping 1->9"
   [body]
   (let [start-weight (- (count body) 7)

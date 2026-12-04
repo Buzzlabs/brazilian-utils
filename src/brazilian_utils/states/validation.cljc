@@ -36,11 +36,11 @@
     :area-codes [11 12 13 14 15 16 17 18 19] 
     :ie-length 12}"
   [:map
-  [:code {:doc "Unique numeric state code"} string?]
-  [:name {:doc "Full state name"} string?]
-  [:area-codes {:doc "Telephone area codes (DDDs)"} [:vector int?]]
+   [:code {:doc "Unique numeric state code"} string?]
+   [:name {:doc "Full state name"} string?]
+   [:area-codes {:doc "Telephone area codes (DDDs)"} [:vector int?]]
    [:ie-length
-   {:doc "State Registration (IE) length in digits"}
+    {:doc "State Registration (IE) length in digits"}
     [:or int? [:vector int?]]]])
 
 (def StatesDataByUf

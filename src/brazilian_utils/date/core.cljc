@@ -68,15 +68,15 @@
     (is-holiday? nil) ;; false"
   [date]
   (helpers/safe-call
-    #(let [[normalized-date year] (internal/validate-and-extract-date-info date)]
-       (if-not normalized-date
-         false
-         (let [holidays (fetch-holidays-safe year)]
-           (if-not holidays
-             false
-             (let [holiday-dates (internal/build-holiday-dates-set holidays)]
-               (contains? holiday-dates normalized-date))))))
-    false))
+   #(let [[normalized-date year] (internal/validate-and-extract-date-info date)]
+      (if-not normalized-date
+        false
+        (let [holidays (fetch-holidays-safe year)]
+          (if-not holidays
+            false
+            (let [holiday-dates (internal/build-holiday-dates-set holidays)]
+              (contains? holiday-dates normalized-date))))))
+   false))
 
 (defn get-holiday-name
   "Gets the name of a holiday for a given date.
@@ -94,15 +94,15 @@
     (get-holiday-name \"invalid\") ;; nil"
   [date]
   (helpers/safe-call
-    #(let [[normalized-date year] (internal/validate-and-extract-date-info date)]
-       (if-not normalized-date
-         nil
-         (let [holidays (fetch-holidays-safe year)]
-           (if-not holidays
-             nil
-             (let [holiday-name-map (internal/build-holiday-name-map holidays)]
-               (get holiday-name-map normalized-date))))))
-    nil))
+   #(let [[normalized-date year] (internal/validate-and-extract-date-info date)]
+      (if-not normalized-date
+        nil
+        (let [holidays (fetch-holidays-safe year)]
+          (if-not holidays
+            nil
+            (let [holiday-name-map (internal/build-holiday-name-map holidays)]
+              (get holiday-name-map normalized-date))))))
+   nil))
 
 ;; Date validation and conversion functions
 (def valid-date-format? validation/valid-date-format?)

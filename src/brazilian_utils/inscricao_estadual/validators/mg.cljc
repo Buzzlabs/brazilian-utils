@@ -6,16 +6,16 @@
 (defn- calc-first-digit [ie]
   (let [body (str (subs ie 0 3) "0" (subs ie 3))
     ; monta concat de produtos com pesos alternando 2 e 1
-    concat-str (apply str
-              (map-indexed (fn [idx ch]
-                     (let [d (helpers/char->digit ch)
-                         w (if (= 0 (mod (+ idx 3) 2)) 2 1)
-                         prod (* d w)]
-                       (str prod)))
-                     (seq body)))
-    sum (helpers/sum-digits concat-str)
-    last-digit (mod sum 10)]
-  (if (= last-digit 0) 0 (- 10 last-digit))))
+        concat-str (apply str
+                          (map-indexed (fn [idx ch]
+                                         (let [d (helpers/char->digit ch)
+                                               w (if (= 0 (mod (+ idx 3) 2)) 2 1)
+                                               prod (* d w)]
+                                           (str prod)))
+                                       (seq body)))
+        sum (helpers/sum-digits concat-str)
+        last-digit (mod sum 10)]
+    (if (= last-digit 0) 0 (- 10 last-digit))))
 
 (defn- calc-second-digit [base12]
   (let [digits (helpers/digits->ints base12)]

@@ -108,7 +108,7 @@
               second-digit-char (second plate-digits)
               second-digit-as-int (helpers/char->digit second-digit-char)
               remaining-two-digits (subs plate-digits 2 4)
-              
+
               ;; Convert the second digit to a letter
               ascii-code-for-a 65
               letter-code (+ ascii-code-for-a second-digit-as-int)

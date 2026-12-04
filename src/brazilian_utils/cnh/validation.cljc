@@ -18,7 +18,7 @@
    [:fn {:error/message "Invalid CNH check digits"}
     (fn [s]
       (let [cleaned (helpers/only-numbers s)]
-        (internal/valid-check-digits? cleaned)))]] )
+        (internal/valid-check-digits? cleaned)))]])
 
 (defn is-valid?
   "Returns true if CNH is valid."

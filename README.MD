@@ -41,13 +41,13 @@ Add to your `deps.edn`:
 
 ```clojure
 {:deps
- {com.github.Buzzlabs/brazilian-utils {:mvn/version "0.1.0"}}}
+ {br.com.buzzlabs/brazilian-utils {:mvn/version "0.1.0"}}}
 ```
 
 Or using Leiningen in your `project.clj`:
 
 ```clojure
-:dependencies [[com.github.Buzzlabs/brazilian-utils "0.1.0"]]
+:dependencies [[br.com.buzzlabs/brazilian-utils "0.1.0"]]
 ```
 
 ## ClojureScript
@@ -228,6 +228,9 @@ cd brazilian-utils
 # Clojure (JVM)
 clojure -M:test
 
+# ClojureScript (Node.js) - roda os testes uma vez
+clojure -M:cljs compile test
+
 # ClojureScript (Node.js) Watch mode - recompila automaticamente quando arquivos mudam
 clojure -M:cljs watch test
 
@@ -237,7 +240,19 @@ clojure -M:cljs watch :browser
 
 ### Code Style
 
-We use `cljfmt` for code formatting. Your PR should follow these style guidelines.
+We use `cljfmt` for code formatting and `clj-kondo` for linting. Your PR should pass both:
+
+```bash
+clojure -M:format        # fix formatting
+clojure -M:format-check  # check formatting (same as CI)
+clojure -M:lint          # lint (same as CI)
+```
+
+### Build
+
+```bash
+clojure -T:build jar     # builds target/brazilian-utils.jar
+```
 
 <table>
   <tr>

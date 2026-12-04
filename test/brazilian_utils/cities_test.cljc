@@ -1,9 +1,9 @@
 (ns brazilian-utils.cities-test
   "Tests for the cities module."
   (:require
-  #?(:clj  [clojure.test :refer [deftest is testing]]
-    :cljs [cljs.test :refer-macros [deftest is testing]])
-  [brazilian-utils.cities :as cities]))
+   #?(:clj  [clojure.test :refer [deftest is testing]]
+      :cljs [cljs.test :refer-macros [deftest is testing]])
+   [brazilian-utils.cities :as cities]))
 
 ;; ============================================================================
 ;; Tests: cities-of
