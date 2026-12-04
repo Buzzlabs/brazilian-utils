@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1544,8 +1544,8 @@
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true</span>
 <span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="ss">:RJ</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true</span>
 <span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="ss">:XX</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="s">&quot;SP&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="s">&quot;sp&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="s">"SP"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="s">"sp"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
 <span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="ss">:ZZ</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <h3 id="uf-state-name"><code>uf-&gt;state-name</code></h3>
@@ -1557,11 +1557,11 @@
 - <code>uf</code> - Keyword ou string representando a abreviação do estado (case-insensitive)</p>
 <p><strong>Retorna:</strong> String com o nome completo do estado ou <code>nil</code> se inválido</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;São Paulo&quot;</span>
-<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:RJ</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;Rio de Janeiro&quot;</span>
-<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:BA</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;Bahia&quot;</span>
-<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="s">&quot;minas&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; nil</span>
-<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:MG</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;Minas Gerais&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "São Paulo"</span>
+<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:RJ</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "Rio de Janeiro"</span>
+<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:BA</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "Bahia"</span>
+<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="s">"minas"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; nil</span>
+<span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:MG</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "Minas Gerais"</span>
 <span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="ss">:XX</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; nil</span>
 </code></pre></div></p>
 <h3 id="uf-area-codes"><code>uf-&gt;area-codes</code></h3>
@@ -1617,13 +1617,13 @@
 <p><strong>Retorna:</strong> Vetor de strings com os nomes dos estados</p>
 <p><strong>Exemplos:</strong>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">all-state-names</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Acre&quot; &quot;Alagoas&quot; &quot;Amapá&quot; &quot;Amazonas&quot; &quot;Bahia&quot; &quot;Ceará&quot; &quot;Distrito Federal&quot;</span>
-<span class="c1">;     &quot;Espírito Santo&quot; &quot;Goiás&quot; &quot;Maranhão&quot; &quot;Minas Gerais&quot; &quot;Mato Grosso&quot;</span>
-<span class="c1">;     &quot;Mato Grosso do Sul&quot; &quot;Pará&quot; &quot;Paraíba&quot; &quot;Pernambuco&quot; &quot;Piauí&quot; &quot;Paraná&quot;</span>
-<span class="c1">;     &quot;Rio de Janeiro&quot; &quot;Rio Grande do Norte&quot; &quot;Rondônia&quot; &quot;Rio Grande do Sul&quot;</span>
-<span class="c1">;     &quot;Roraima&quot; &quot;Santa Catarina&quot; &quot;Sergipe&quot; &quot;São Paulo&quot; &quot;Tocantins&quot;]</span>
+<span class="c1">; =&gt; ["Acre" "Alagoas" "Amapá" "Amazonas" "Bahia" "Ceará" "Distrito Federal"</span>
+<span class="c1">;     "Espírito Santo" "Goiás" "Maranhão" "Minas Gerais" "Mato Grosso"</span>
+<span class="c1">;     "Mato Grosso do Sul" "Pará" "Paraíba" "Pernambuco" "Piauí" "Paraná"</span>
+<span class="c1">;     "Rio de Janeiro" "Rio Grande do Norte" "Rondônia" "Rio Grande do Sul"</span>
+<span class="c1">;     "Roraima" "Santa Catarina" "Sergipe" "São Paulo" "Tocantins"]</span>
 
-<span class="p">(</span><span class="nb">first </span><span class="p">(</span><span class="nf">all-state-names</span><span class="p">))</span><span class="w">  </span><span class="c1">; =&gt; &quot;Acre&quot;</span>
+<span class="p">(</span><span class="nb">first </span><span class="p">(</span><span class="nf">all-state-names</span><span class="p">))</span><span class="w">  </span><span class="c1">; =&gt; "Acre"</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1640,10 +1640,10 @@
 <div class="highlight"><pre><span></span><code><span class="c1">;; Validação segura</span>
 <span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="nv">user-input</span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="nv">user-input</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Estado inválido&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="s">"Estado inválido"</span><span class="p">)</span>
 
 <span class="c1">;; Ou usar a abordagem nil-safe</span>
-<span class="p">(</span><span class="nb">or </span><span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="nv">input</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;Desconhecido&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">or </span><span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="nv">input</span><span class="p">)</span><span class="w"> </span><span class="s">"Desconhecido"</span><span class="p">)</span>
 
 <span class="c1">;; Tratamento com some</span>
 <span class="p">(</span><span class="nf">some-&gt;</span><span class="w"> </span><span class="nv">user-input</span>
@@ -1651,7 +1651,7 @@
 <span class="w">        </span><span class="p">(</span><span class="nf">cond-&gt;</span><span class="w"> </span><span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="nv">%</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nf">uf-&gt;state-name</span><span class="w"> </span><span class="nv">%</span><span class="p">)))</span>
 
 <span class="c1">;; Com default values</span>
-<span class="p">(</span><span class="nb">get </span><span class="p">{</span><span class="s">&quot;SP&quot;</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="w"> </span><span class="s">&quot;RJ&quot;</span><span class="w"> </span><span class="s">&quot;Rio de Janeiro&quot;</span><span class="p">}</span><span class="w"> </span><span class="nv">input</span><span class="w"> </span><span class="s">&quot;Estado desconhecido&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">get </span><span class="p">{</span><span class="s">"SP"</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="w"> </span><span class="s">"RJ"</span><span class="w"> </span><span class="s">"Rio de Janeiro"</span><span class="p">}</span><span class="w"> </span><span class="nv">input</span><span class="w"> </span><span class="s">"Estado desconhecido"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="1-validacao-de-estado-em-formularios">1. Validação de Estado em Formulários</h3>
@@ -1659,11 +1659,11 @@
 <span class="w">  </span><span class="p">(</span><span class="k">let </span><span class="p">[</span><span class="nv">state</span><span class="w"> </span><span class="p">(</span><span class="nb">-&gt; </span><span class="nv">value</span><span class="w"> </span><span class="nv">string/trim</span><span class="w"> </span><span class="nv">string/upper-case</span><span class="w"> </span><span class="nv">keyword</span><span class="p">)]</span>
 <span class="w">    </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="nv">state</span><span class="p">)</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="ss">:state</span><span class="w"> </span><span class="nv">state</span><span class="p">}</span>
-<span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">&quot;Estado inválido&quot;</span><span class="p">})))</span>
+<span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">"Estado inválido"</span><span class="p">})))</span>
 
-<span class="p">(</span><span class="nf">validate-state-field</span><span class="w"> </span><span class="s">&quot;sp&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; {:valid? true :state :SP}</span>
-<span class="p">(</span><span class="nf">validate-state-field</span><span class="w"> </span><span class="s">&quot;  RJ  &quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:valid? true :state :RJ}</span>
-<span class="p">(</span><span class="nf">validate-state-field</span><span class="w"> </span><span class="s">&quot;XX&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; {:valid? false :message &quot;Estado inválido&quot;}</span>
+<span class="p">(</span><span class="nf">validate-state-field</span><span class="w"> </span><span class="s">"sp"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; {:valid? true :state :SP}</span>
+<span class="p">(</span><span class="nf">validate-state-field</span><span class="w"> </span><span class="s">"  RJ  "</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:valid? true :state :RJ}</span>
+<span class="p">(</span><span class="nf">validate-state-field</span><span class="w"> </span><span class="s">"XX"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; {:valid? false :message "Estado inválido"}</span>
 </code></pre></div>
 <h3 id="2-filtragem-de-ddds-por-multiplos-estados">2. Filtragem de DDDs por Múltiplos Estados</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">get-all-area-codes-for-states</span><span class="w"> </span><span class="p">[</span><span class="nv">ufs</span><span class="p">]</span>
@@ -1696,10 +1696,10 @@
 <span class="w">        </span><span class="nv">ie-size</span><span class="w"> </span><span class="p">(</span><span class="nb">count </span><span class="nv">ie-string</span><span class="p">)]</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">cond</span>
 <span class="w">      </span><span class="p">(</span><span class="nb">not </span><span class="p">(</span><span class="nf">valid-uf?</span><span class="w"> </span><span class="nv">uf-key</span><span class="p">))</span>
-<span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="s">&quot;Estado inválido&quot;</span><span class="p">}</span>
+<span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="s">"Estado inválido"</span><span class="p">}</span>
 
 <span class="w">      </span><span class="p">(</span><span class="nb">nil? </span><span class="nv">ie-length</span><span class="p">)</span>
-<span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="s">&quot;Comprimento de IE desconhecido&quot;</span><span class="p">}</span>
+<span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="s">"Comprimento de IE desconhecido"</span><span class="p">}</span>
 
 <span class="w">      </span><span class="p">(</span><span class="nb">vector? </span><span class="nv">ie-length</span><span class="p">)</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="p">(</span><span class="nb">some </span><span class="o">#</span><span class="p">{</span><span class="nv">ie-size</span><span class="p">}</span><span class="w"> </span><span class="nv">ie-length</span><span class="p">)</span><span class="w"> </span><span class="ss">:allowed-sizes</span><span class="w"> </span><span class="nv">ie-length</span><span class="p">}</span>
@@ -1707,14 +1707,14 @@
 <span class="w">      </span><span class="ss">:else</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="p">(</span><span class="nb">= </span><span class="nv">ie-size</span><span class="w"> </span><span class="nv">ie-length</span><span class="p">)</span><span class="w"> </span><span class="ss">:expected-size</span><span class="w"> </span><span class="nv">ie-length</span><span class="p">})))</span>
 
-<span class="p">(</span><span class="nf">validate-ie-for-state</span><span class="w"> </span><span class="s">&quot;SP&quot;</span><span class="w"> </span><span class="s">&quot;123456789012&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">validate-ie-for-state</span><span class="w"> </span><span class="s">"SP"</span><span class="w"> </span><span class="s">"123456789012"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:valid? true :expected-size 12}</span>
 
-<span class="p">(</span><span class="nf">validate-ie-for-state</span><span class="w"> </span><span class="s">&quot;BA&quot;</span><span class="w"> </span><span class="s">&quot;123456789&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">validate-ie-for-state</span><span class="w"> </span><span class="s">"BA"</span><span class="w"> </span><span class="s">"123456789"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:valid? true :allowed-sizes [8 9]}</span>
 
-<span class="p">(</span><span class="nf">validate-ie-for-state</span><span class="w"> </span><span class="s">&quot;XX&quot;</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:valid? false :error &quot;Estado inválido&quot;}</span>
+<span class="p">(</span><span class="nf">validate-ie-for-state</span><span class="w"> </span><span class="s">"XX"</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:valid? false :error "Estado inválido"}</span>
 </code></pre></div>
 <h3 id="5-comparacao-de-regioes-por-estados">5. Comparação de Regiões por Estados</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="k">def </span><span class="nv">state-regions</span>
@@ -1739,8 +1739,8 @@
 <span class="c1">; =&gt; :sudeste</span>
 
 <span class="p">(</span><span class="nb">map </span><span class="nv">uf-&gt;state-name</span><span class="w"> </span><span class="p">(</span><span class="nf">states-in-region</span><span class="w"> </span><span class="ss">:nordeste</span><span class="p">))</span>
-<span class="c1">; =&gt; (&quot;Alagoas&quot; &quot;Bahia&quot; &quot;Ceará&quot; &quot;Maranhão&quot; &quot;Paraíba&quot; </span>
-<span class="c1">;     &quot;Pernambuco&quot; &quot;Piauí&quot; &quot;Rio Grande do Norte&quot; &quot;Sergipe&quot;)</span>
+<span class="c1">; =&gt; ("Alagoas" "Bahia" "Ceará" "Maranhão" "Paraíba" </span>
+<span class="c1">;     "Pernambuco" "Piauí" "Rio Grande do Norte" "Sergipe")</span>
 </code></pre></div>
 <h3 id="6-relatorio-de-cobertura-geografica">6. Relatório de Cobertura Geográfica</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">coverage-by-region</span><span class="w"> </span><span class="p">[]</span>
@@ -2031,10 +2031,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

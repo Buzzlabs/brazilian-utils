@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1774,10 +1774,10 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">&quot;00190500954014481606906809350314337370000000100&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">&quot;0019 0.00009 01149.718601 68524.522114 6 75860000102656&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">&quot;00190.00009 01149.718601 68524.522114 6 75860000102656&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">&quot;inválido&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">"00190500954014481606906809350314337370000000100"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">"0019 0.00009 01149.718601 68524.522114 6 75860000102656"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">"00190.00009 01149.718601 68524.522114 6 75860000102656"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">"inválido"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <p><strong>Notas:</strong>
 - Aceita 47 ou 48 dígitos
@@ -1792,11 +1792,11 @@
 <p><strong>Retorna:</strong>
 - String formatada como BBBBB.CCCCCC BBBBD.DDDDDD DDDDDD.DDDDDD C VVVVVVVVVVVVV</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/format-linha-digitavel</span><span class="w"> </span><span class="s">&quot;00190000090114971860168524522114675860000102656&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;00190.00009 01149.718601 68524.522114 6 75860000102656&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/format-linha-digitavel</span><span class="w"> </span><span class="s">"00190000090114971860168524522114675860000102656"</span><span class="p">)</span>
+<span class="c1">; =&gt; "00190.00009 01149.718601 68524.522114 6 75860000102656"</span>
 
-<span class="p">(</span><span class="nf">boleto/format-linha-digitavel</span><span class="w"> </span><span class="s">&quot;00190.00009 01149.718601 68524.522114 6 75860000102656&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;00190.00009 01149.718601 68524.522114 6 75860000102656&quot;</span>
+<span class="p">(</span><span class="nf">boleto/format-linha-digitavel</span><span class="w"> </span><span class="s">"00190.00009 01149.718601 68524.522114 6 75860000102656"</span><span class="p">)</span>
+<span class="c1">; =&gt; "00190.00009 01149.718601 68524.522114 6 75860000102656"</span>
 </code></pre></div></p>
 <h3 id="parse-boleto">parse-boleto</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="nv">boleto-string</span><span class="p">)</span>
@@ -1806,25 +1806,25 @@
 - <code>boleto-string</code> (string): Boleto a analisar (com ou sem formatação)</p>
 <p><strong>Retorna:</strong>
 - Map com detalhes analisados ou nil se inválido:
-  <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:bank-code</span><span class="w"> </span><span class="s">&quot;341&quot;</span>
-<span class="w"> </span><span class="ss">:bank-name</span><span class="w"> </span><span class="s">&quot;Banco Itaú&quot;</span>
-<span class="w"> </span><span class="ss">:currency</span><span class="w"> </span><span class="s">&quot;9&quot;</span>
+  <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:bank-code</span><span class="w"> </span><span class="s">"341"</span>
+<span class="w"> </span><span class="ss">:bank-name</span><span class="w"> </span><span class="s">"Banco Itaú"</span>
+<span class="w"> </span><span class="ss">:currency</span><span class="w"> </span><span class="s">"9"</span>
 <span class="w"> </span><span class="ss">:due-date-factor</span><span class="w"> </span><span class="mi">1031</span>
-<span class="w"> </span><span class="ss">:due-date</span><span class="w"> </span><span class="s">&quot;2000-08-03&quot;</span>
+<span class="w"> </span><span class="ss">:due-date</span><span class="w"> </span><span class="s">"2000-08-03"</span>
 <span class="w"> </span><span class="ss">:value</span><span class="w"> </span><span class="mi">8000002603</span>
-<span class="w"> </span><span class="ss">:barcode</span><span class="w"> </span><span class="s">&quot;34195103180000026035175123456787123412345600&quot;</span><span class="p">}</span>
+<span class="w"> </span><span class="ss">:barcode</span><span class="w"> </span><span class="s">"34195103180000026035175123456787123412345600"</span><span class="p">}</span>
 </code></pre></div></p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">&quot;34195.17515 23456.787128 34123.456005 5 10318000002603&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:bank-code &quot;341&quot;</span>
-<span class="c1">;     :bank-name &quot;Banco Itaú&quot;</span>
-<span class="c1">;     :due-date &quot;2000-08-03&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">"34195.17515 23456.787128 34123.456005 5 10318000002603"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:bank-code "341"</span>
+<span class="c1">;     :bank-name "Banco Itaú"</span>
+<span class="c1">;     :due-date "2000-08-03"</span>
 <span class="c1">;     :value 8000002603}</span>
 
-<span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">&quot;00190500954014481606906809350314337370000000100&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:bank-code &quot;001&quot;</span>
-<span class="c1">;     :bank-name &quot;Banco do Brasil&quot;</span>
-<span class="c1">;     :due-date &quot;1998-02-21&quot;</span>
+<span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">"00190500954014481606906809350314337370000000100"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:bank-code "001"</span>
+<span class="c1">;     :bank-name "Banco do Brasil"</span>
+<span class="c1">;     :due-date "1998-02-21"</span>
 <span class="c1">;     :value 314337370}</span>
 </code></pre></div></p>
 <h3 id="barcode-linha-digitavel"><code>barcode-&gt;linha-digitavel</code></h3>
@@ -1832,8 +1832,8 @@
 <p><strong>Parâmetros:</strong>
 - <code>barcode</code> - String contendo o código de barras</p>
 <p><strong>Retorna:</strong> String de linha digitável formatada</p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">barcode-&gt;linha-digitavel</span><span class="w"> </span><span class="s">&quot;34195103180000026035175123456787123412345600&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;34195175152345678712834123456005510318000002603&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">barcode-&gt;linha-digitavel</span><span class="w"> </span><span class="s">"34195103180000026035175123456787123412345600"</span><span class="p">)</span>
+<span class="c1">; =&gt; "34195175152345678712834123456005510318000002603"</span>
 </code></pre></div>
 <h2 id="tipos-de-boletos-suportados">Tipos de Boletos Suportados</h2>
 <h3 id="remove-symbols">remove-symbols</h3>
@@ -1845,8 +1845,8 @@
 <p><strong>Retorna:</strong>
 - String apenas com dígitos</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/remove-symbols</span><span class="w"> </span><span class="s">&quot;00190.00009 01149.718601 68524.522114 6 75860000102656&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;001900000901149718601685245221146758600001026560&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/remove-symbols</span><span class="w"> </span><span class="s">"00190.00009 01149.718601 68524.522114 6 75860000102656"</span><span class="p">)</span>
+<span class="c1">; =&gt; "001900000901149718601685245221146758600001026560"</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1859,18 +1859,18 @@
 <li>✅ Cross-platform (Clojure &amp; ClojureScript)</li>
 </ul>
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span>
 <span class="c1">; =&gt; false (muito curto)</span>
 
-<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">&quot;00190000090114971860168524522114675860000102655&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="s">"00190000090114971860168524522114675860000102655"</span><span class="p">)</span>
 <span class="c1">; =&gt; false (dígito verificador inválido)</span>
 
-<span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">&quot;inválido&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">"inválido"</span><span class="p">)</span>
 <span class="c1">; =&gt; nil</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="validar-e-processar-pagamento">Validar e processar pagamento</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.boleto</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">boleto</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.boleto</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">boleto</span><span class="p">])</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">processar-pagamento</span><span class="w"> </span><span class="p">[</span><span class="nv">boleto-str</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">boleto/is-valid?</span><span class="w"> </span><span class="nv">boleto-str</span><span class="p">)</span>
@@ -1881,24 +1881,24 @@
 <span class="w">       </span><span class="ss">:vencimento</span><span class="w"> </span><span class="p">(</span><span class="ss">:due-date</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)</span>
 <span class="w">       </span><span class="ss">:linha-digitavel</span><span class="w"> </span><span class="p">(</span><span class="nf">boleto/format-linha-digitavel</span><span class="w"> </span><span class="nv">boleto-str</span><span class="p">)})</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:inválido</span>
-<span class="w">     </span><span class="ss">:mensagem</span><span class="w"> </span><span class="s">&quot;Boleto inválido&quot;</span><span class="p">}))</span>
+<span class="w">     </span><span class="ss">:mensagem</span><span class="w"> </span><span class="s">"Boleto inválido"</span><span class="p">}))</span>
 
-<span class="p">(</span><span class="nf">processar-pagamento</span><span class="w"> </span><span class="s">&quot;34195.17515 23456.787128 34123.456005 5 10318000002603&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">processar-pagamento</span><span class="w"> </span><span class="s">"34195.17515 23456.787128 34123.456005 5 10318000002603"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:status :válido</span>
-<span class="c1">;     :banco &quot;Banco Itaú&quot;</span>
+<span class="c1">;     :banco "Banco Itaú"</span>
 <span class="c1">;     :valor 80000.26</span>
-<span class="c1">;     :vencimento &quot;2000-08-03&quot;</span>
-<span class="c1">;     :linha-digitavel &quot;34195.17515 23456.787128 34123.456005 5 10318000002603&quot;}</span>
+<span class="c1">;     :vencimento "2000-08-03"</span>
+<span class="c1">;     :linha-digitavel "34195.17515 23456.787128 34123.456005 5 10318000002603"}</span>
 </code></pre></div>
 <h3 id="extrair-informacoes-de-boleto">Extrair informações de boleto</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">exibir-detalhes</span><span class="w"> </span><span class="p">[</span><span class="nv">boleto-str</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">when-let </span><span class="p">[</span><span class="nv">detalhes</span><span class="w"> </span><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="nv">boleto-str</span><span class="p">)]</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;Banco: %s&quot;</span><span class="w"> </span><span class="p">(</span><span class="ss">:bank-name</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;Vencimento: %s&quot;</span><span class="w"> </span><span class="p">(</span><span class="ss">:due-date</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;Valor: R$ %.2f&quot;</span><span class="w"> </span><span class="p">(</span><span class="nb">/ </span><span class="p">(</span><span class="ss">:value</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)</span><span class="w"> </span><span class="mi">100</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;Linha Digitável: %s&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">boleto/format-linha-digitavel</span><span class="w"> </span><span class="nv">boleto-str</span><span class="p">)))))</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Banco: %s"</span><span class="w"> </span><span class="p">(</span><span class="ss">:bank-name</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Vencimento: %s"</span><span class="w"> </span><span class="p">(</span><span class="ss">:due-date</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Valor: R$ %.2f"</span><span class="w"> </span><span class="p">(</span><span class="nb">/ </span><span class="p">(</span><span class="ss">:value</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)</span><span class="w"> </span><span class="mi">100</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Linha Digitável: %s"</span><span class="w"> </span><span class="p">(</span><span class="nf">boleto/format-linha-digitavel</span><span class="w"> </span><span class="nv">boleto-str</span><span class="p">)))))</span>
 
-<span class="p">(</span><span class="nf">exibir-detalhes</span><span class="w"> </span><span class="s">&quot;00190500954014481606906809350314337370000000100&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">exibir-detalhes</span><span class="w"> </span><span class="s">"00190500954014481606906809350314337370000000100"</span><span class="p">)</span>
 <span class="c1">; Saída:</span>
 <span class="c1">; Banco: Banco do Brasil</span>
 <span class="c1">; Vencimento: 1998-02-21</span>
@@ -1916,9 +1916,9 @@
 <span class="w">          </span><span class="nv">boleto-list</span><span class="p">))</span>
 
 <span class="p">(</span><span class="nf">validar-boletos-lote</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[</span><span class="s">&quot;00190500954014481606906809350314337370000000100&quot;</span>
-<span class="w">   </span><span class="s">&quot;34195.17515 23456.787128 34123.456005 5 10318000002603&quot;</span>
-<span class="w">   </span><span class="s">&quot;INVÁLIDO&quot;</span><span class="p">])</span>
+<span class="w">  </span><span class="p">[</span><span class="s">"00190500954014481606906809350314337370000000100"</span>
+<span class="w">   </span><span class="s">"34195.17515 23456.787128 34123.456005 5 10318000002603"</span>
+<span class="w">   </span><span class="s">"INVÁLIDO"</span><span class="p">])</span>
 </code></pre></div>
 <h3 id="identificar-tipo-de-boleto">Identificar tipo de boleto</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">identificar-tipo</span><span class="w"> </span><span class="p">[</span><span class="nv">boleto-str</span><span class="p">]</span>
@@ -1937,10 +1937,10 @@
 <span class="w">        </span><span class="ss">:desconhecido</span><span class="p">))</span>
 <span class="w">    </span><span class="ss">:inválido</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">identificar-tipo</span><span class="w"> </span><span class="s">&quot;00190500954014481606906809350314337370000000100&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">identificar-tipo</span><span class="w"> </span><span class="s">"00190500954014481606906809350314337370000000100"</span><span class="p">)</span>
 <span class="c1">; =&gt; :boleto-bancario</span>
 
-<span class="p">(</span><span class="nf">identificar-tipo</span><span class="w"> </span><span class="s">&quot;23793.12027 12345.678123 01234.567890 8 12345678901234&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">identificar-tipo</span><span class="w"> </span><span class="s">"23793.12027 12345.678123 01234.567890 8 12345678901234"</span><span class="p">)</span>
 <span class="c1">; =&gt; :arrecadacao-servicos</span>
 </code></pre></div>
 <h2 id="bancos-suportados">Bancos Suportados</h2>
@@ -1987,31 +1987,31 @@ Valor 8000002603 = R$ 80.000,26
   (if (boleto/valid-boleto? boleto-str)
     (let [terceiro-digito (get boleto-str 2)]
       (case (Integer/parseInt (str terceiro-digito))
-        0 &quot;Boleto Bancário&quot;
-        1 &quot;Arrecadação - Prefeitura&quot;
-        2 &quot;Arrecadação - Serviço&quot;
-        3 &quot;Arrecadação - Empréstimo&quot;
-        5 &quot;Arrecadação - Governo&quot;
-        6 &quot;Arrecadação - Impostos&quot;
-        7 &quot;Arrecadação - Taxas&quot;
-        8 &quot;Arrecadação - Saúde&quot;
-        9 &quot;Arrecadação - Educação&quot;
-        &quot;Tipo desconhecido&quot;))
-    &quot;Boleto inválido&quot;))
+        0 "Boleto Bancário"
+        1 "Arrecadação - Prefeitura"
+        2 "Arrecadação - Serviço"
+        3 "Arrecadação - Empréstimo"
+        5 "Arrecadação - Governo"
+        6 "Arrecadação - Impostos"
+        7 "Arrecadação - Taxas"
+        8 "Arrecadação - Saúde"
+        9 "Arrecadação - Educação"
+        "Tipo desconhecido"))
+    "Boleto inválido"))
 
-(identificar-tipo &quot;00190500954014481606906809350314337370000000100&quot;)
-; =&gt; &quot;Boleto Bancário&quot;
+(identificar-tipo "00190500954014481606906809350314337370000000100")
+; =&gt; "Boleto Bancário"
 
-(identificar-tipo &quot;23793.12027 12345.678123 01234.567890 8 12345678901234&quot;)
-; =&gt; &quot;Arrecadação - Serviço&quot;
+(identificar-tipo "23793.12027 12345.678123 01234.567890 8 12345678901234")
+; =&gt; "Arrecadação - Serviço"
 </code></pre></div></p>
 <h3 id="extrair-detalhes-do-pagamento">Extrair Detalhes do Pagamento</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="k">def </span><span class="nv">boleto-str</span><span class="w"> </span><span class="s">&quot;34195.17515 23456.787128 34123.456005 5 10318000002603&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="k">def </span><span class="nv">boleto-str</span><span class="w"> </span><span class="s">"34195.17515 23456.787128 34123.456005 5 10318000002603"</span><span class="p">)</span>
 
 <span class="p">(</span><span class="nb">when-let </span><span class="p">[</span><span class="nv">detalhes</span><span class="w"> </span><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="nv">boleto-str</span><span class="p">)]</span>
-<span class="w">  </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;Banco: %s&quot;</span><span class="w"> </span><span class="p">(</span><span class="ss">:bank-name</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
-<span class="w">  </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;Vencimento: %s&quot;</span><span class="w"> </span><span class="p">(</span><span class="ss">:due-date</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
-<span class="w">  </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;Valor: R$ %.2f&quot;</span><span class="w"> </span><span class="p">(</span><span class="nb">/ </span><span class="p">(</span><span class="ss">:value</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)</span><span class="w"> </span><span class="mi">100</span><span class="p">))))</span>
+<span class="w">  </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Banco: %s"</span><span class="w"> </span><span class="p">(</span><span class="ss">:bank-name</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
+<span class="w">  </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Vencimento: %s"</span><span class="w"> </span><span class="p">(</span><span class="ss">:due-date</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)))</span>
+<span class="w">  </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Valor: R$ %.2f"</span><span class="w"> </span><span class="p">(</span><span class="nb">/ </span><span class="p">(</span><span class="ss">:value</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)</span><span class="w"> </span><span class="mi">100</span><span class="p">))))</span>
 <span class="c1">; Saída:</span>
 <span class="c1">; Banco: Banco Itaú</span>
 <span class="c1">; Vencimento: 2000-08-03</span>
@@ -2091,10 +2091,10 @@ Valor 8000002603 = R$ 80.000,26
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

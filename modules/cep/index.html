@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1491,11 +1491,11 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">&quot;01310100&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">&quot;0131010&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; false (muito curto)</span>
-<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">&quot;01310-10&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (incompleto)</span>
-<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">&quot;abcdefgh&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (não numérico)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">"01310-100"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">"01310100"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">"0131010"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; false (muito curto)</span>
+<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">"01310-10"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (incompleto)</span>
+<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">"abcdefgh"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (não numérico)</span>
 </code></pre></div></p>
 <p><strong>Validação:</strong>
 - Deve conter exatamente 8 dígitos
@@ -1510,10 +1510,10 @@
 <p><strong>Retorna:</strong>
 - String com CEP formatado como XXXXX-XXX</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">&quot;01310100&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; &quot;01310-100&quot;</span>
-<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; &quot;01310-100&quot;</span>
-<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">&quot;CEP: 01310100&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;01310-100&quot; (remove não-dígitos)</span>
-<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">&quot;01310&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; &quot;01310&quot; (parcial)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">"01310100"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; "01310-100"</span>
+<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">"01310-100"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; "01310-100"</span>
+<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">"CEP: 01310100"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "01310-100" (remove não-dígitos)</span>
+<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">"01310"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; "01310" (parcial)</span>
 </code></pre></div></p>
 <h3 id="get-address-from-cep">get-address-from-cep</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="nv">cep-string</span><span class="p">)</span>
@@ -1523,25 +1523,25 @@
 - <code>cep-string</code> (string): CEP a buscar (com ou sem formatação)</p>
 <p><strong>Retorna:</strong>
 - Map com informações do endereço:
-  <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:cep</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span>
-<span class="w"> </span><span class="ss">:logradouro</span><span class="w"> </span><span class="s">&quot;Avenida Paulista&quot;</span>
-<span class="w"> </span><span class="ss">:complemento</span><span class="w"> </span><span class="s">&quot;&quot;</span>
-<span class="w"> </span><span class="ss">:bairro</span><span class="w"> </span><span class="s">&quot;Bela Vista&quot;</span>
-<span class="w"> </span><span class="ss">:localidade</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span>
-<span class="w"> </span><span class="ss">:uf</span><span class="w"> </span><span class="s">&quot;SP&quot;</span>
-<span class="w"> </span><span class="ss">:ibge</span><span class="w"> </span><span class="s">&quot;3550308&quot;</span>
-<span class="w"> </span><span class="ss">:gia</span><span class="w"> </span><span class="s">&quot;&quot;</span>
-<span class="w"> </span><span class="ss">:ddd</span><span class="w"> </span><span class="s">&quot;11&quot;</span>
-<span class="w"> </span><span class="ss">:siafi</span><span class="w"> </span><span class="s">&quot;7107&quot;</span><span class="p">}</span>
+  <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:cep</span><span class="w"> </span><span class="s">"01310-100"</span>
+<span class="w"> </span><span class="ss">:logradouro</span><span class="w"> </span><span class="s">"Avenida Paulista"</span>
+<span class="w"> </span><span class="ss">:complemento</span><span class="w"> </span><span class="s">""</span>
+<span class="w"> </span><span class="ss">:bairro</span><span class="w"> </span><span class="s">"Bela Vista"</span>
+<span class="w"> </span><span class="ss">:localidade</span><span class="w"> </span><span class="s">"São Paulo"</span>
+<span class="w"> </span><span class="ss">:uf</span><span class="w"> </span><span class="s">"SP"</span>
+<span class="w"> </span><span class="ss">:ibge</span><span class="w"> </span><span class="s">"3550308"</span>
+<span class="w"> </span><span class="ss">:gia</span><span class="w"> </span><span class="s">""</span>
+<span class="w"> </span><span class="ss">:ddd</span><span class="w"> </span><span class="s">"11"</span>
+<span class="w"> </span><span class="ss">:siafi</span><span class="w"> </span><span class="s">"7107"</span><span class="p">}</span>
 </code></pre></div>
 - <code>nil</code> se CEP não encontrado</p>
 <p><strong>Exemplos:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">; Clojure</span>
-<span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:cep &quot;01310-100&quot; :logradouro &quot;Avenida Paulista&quot; :localidade &quot;São Paulo&quot; :uf &quot;SP&quot; ...}</span>
+<span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">"01310-100"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:cep "01310-100" :logradouro "Avenida Paulista" :localidade "São Paulo" :uf "SP" ...}</span>
 
 <span class="c1">; ClojureScript (retorna Promise)</span>
-<span class="p">(</span><span class="nb">-&gt; </span><span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">-&gt; </span><span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">"01310-100"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">.then</span><span class="w"> </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">address</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="nv">address</span><span class="p">))))</span>
 </code></pre></div></p>
 <p><strong>Notas:</strong>
@@ -1562,12 +1562,12 @@
 - <code>[]</code> se nenhum resultado encontrado</p>
 <p><strong>Exemplos:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">; Clojure</span>
-<span class="p">(</span><span class="nf">cep/get-cep-information-from-address</span><span class="w"> </span><span class="s">&quot;Avenida Paulista&quot;</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="w"> </span><span class="s">&quot;SP&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [{:cep &quot;01310-100&quot; :logradouro &quot;Avenida Paulista&quot; ...}</span>
-<span class="c1">;     {:cep &quot;01311-200&quot; :logradouro &quot;Avenida Paulista&quot; ...}]</span>
+<span class="p">(</span><span class="nf">cep/get-cep-information-from-address</span><span class="w"> </span><span class="s">"Avenida Paulista"</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="w"> </span><span class="s">"SP"</span><span class="p">)</span>
+<span class="c1">; =&gt; [{:cep "01310-100" :logradouro "Avenida Paulista" ...}</span>
+<span class="c1">;     {:cep "01311-200" :logradouro "Avenida Paulista" ...}]</span>
 
 <span class="c1">; ClojureScript (retorna Promise)</span>
-<span class="p">(</span><span class="nb">-&gt; </span><span class="p">(</span><span class="nf">cep/get-cep-information-from-address</span><span class="w"> </span><span class="s">&quot;Avenida Paulista&quot;</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="w"> </span><span class="s">&quot;SP&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">-&gt; </span><span class="p">(</span><span class="nf">cep/get-cep-information-from-address</span><span class="w"> </span><span class="s">"Avenida Paulista"</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="w"> </span><span class="s">"SP"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">.then</span><span class="w"> </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">results</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="nv">results</span><span class="p">))))</span>
 </code></pre></div></p>
 <h3 id="validation-errors">validation-errors</h3>
@@ -1579,9 +1579,9 @@
 <p><strong>Retorna:</strong>
 - Vector com lista de erros (vazio se válido)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; []</span>
-<span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
-<span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">&quot;ABCDE-FGH&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;Invalid CEP format&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">"01310-100"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; []</span>
+<span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; ["Invalid length"]</span>
+<span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">"ABCDE-FGH"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["Invalid CEP format"]</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1594,32 +1594,32 @@
 <li>✅ Suporte a Promises em ClojureScript</li>
 </ul>
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">&quot;0131010&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">"0131010"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid length"]</span>
 
-<span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">&quot;ABCDE-FGH&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid CEP format&quot;]</span>
+<span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="s">"ABCDE-FGH"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid CEP format"]</span>
 
 <span class="c1">; Tratamento de erro em requisição ViaCEP</span>
 <span class="p">(</span><span class="nf">try</span>
-<span class="w">  </span><span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">&quot;00000-000&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; CEP válido mas pode não existir</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">"00000-000"</span><span class="p">)</span><span class="w">  </span><span class="c1">; CEP válido mas pode não existir</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">catch</span><span class="w"> </span><span class="nv">Exception</span><span class="w"> </span><span class="nv">e</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="s">&quot;Erro ao buscar CEP:&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">.getMessage</span><span class="w"> </span><span class="nv">e</span><span class="p">))))</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="s">"Erro ao buscar CEP:"</span><span class="w"> </span><span class="p">(</span><span class="nf">.getMessage</span><span class="w"> </span><span class="nv">e</span><span class="p">))))</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="validar-e-formatar-entrada-de-cep">Validar e formatar entrada de CEP</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cep</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cep</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cep</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cep</span><span class="p">])</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">validar-cep-input</span><span class="w"> </span><span class="p">[</span><span class="nv">cep-input</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="nv">cep-input</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="w"> </span><span class="ss">:cep</span><span class="w"> </span><span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="nv">cep-input</span><span class="p">)}</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="nv">cep-input</span><span class="p">)}))</span>
 
-<span class="p">(</span><span class="nf">validar-cep-input</span><span class="w"> </span><span class="s">&quot;01310100&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :valid :cep &quot;01310-100&quot;}</span>
+<span class="p">(</span><span class="nf">validar-cep-input</span><span class="w"> </span><span class="s">"01310100"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :valid :cep "01310-100"}</span>
 
-<span class="p">(</span><span class="nf">validar-cep-input</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :invalid :errors [&quot;Invalid length&quot;]}</span>
+<span class="p">(</span><span class="nf">validar-cep-input</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :invalid :errors ["Invalid length"]}</span>
 </code></pre></div>
 <h3 id="buscar-endereco-completo-clojure">Buscar endereço completo (Clojure)</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">find-address</span><span class="w"> </span><span class="p">[</span><span class="nv">cep-string</span><span class="p">]</span>
@@ -1631,8 +1631,8 @@
 <span class="w">          </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:not-found</span><span class="w"> </span><span class="ss">:cep</span><span class="w"> </span><span class="nv">formatted-cep</span><span class="p">}))</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">cep/validation-errors</span><span class="w"> </span><span class="nv">cep-string</span><span class="p">)})))</span>
 
-<span class="p">(</span><span class="nf">find-address</span><span class="w"> </span><span class="s">&quot;01310100&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :found :address {:cep &quot;01310-100&quot; :logradouro &quot;...&quot; ...}}</span>
+<span class="p">(</span><span class="nf">find-address</span><span class="w"> </span><span class="s">"01310100"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :found :address {:cep "01310-100" :logradouro "..." ...}}</span>
 </code></pre></div>
 <h3 id="buscar-endereco-completo-clojurescript">Buscar endereço completo (ClojureScript)</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">find-address</span><span class="w"> </span><span class="p">[</span><span class="nv">cep-string</span><span class="p">]</span>
@@ -1644,7 +1644,7 @@
 <span class="w">      </span><span class="p">(</span><span class="nf">.catch</span><span class="w"> </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">error</span><span class="p">]</span>
 <span class="w">                </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="p">(</span><span class="nf">.-message</span><span class="w"> </span><span class="nv">error</span><span class="p">)}))))</span>
 
-<span class="p">(</span><span class="nf">find-address</span><span class="w"> </span><span class="s">&quot;01310100&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">find-address</span><span class="w"> </span><span class="s">"01310100"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="buscar-cep-por-endereco">Buscar CEP por endereço</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">find-ceps</span><span class="w"> </span><span class="p">[</span><span class="nv">street</span><span class="w"> </span><span class="nv">city</span><span class="w"> </span><span class="nv">state</span><span class="p">]</span>
@@ -1653,7 +1653,7 @@
 <span class="w">     </span><span class="ss">:results</span><span class="w"> </span><span class="nv">results</span>
 <span class="w">     </span><span class="ss">:count</span><span class="w"> </span><span class="p">(</span><span class="nb">count </span><span class="nv">results</span><span class="p">)}))</span>
 
-<span class="p">(</span><span class="nf">find-ceps</span><span class="w"> </span><span class="s">&quot;Avenida Paulista&quot;</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="w"> </span><span class="s">&quot;SP&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">find-ceps</span><span class="w"> </span><span class="s">"Avenida Paulista"</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="w"> </span><span class="s">"SP"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:query {...} :results [...] :count 5}</span>
 </code></pre></div>
 <h3 id="autocomplete-de-cep-em-formulario">Autocomplete de CEP em formulário</h3>
@@ -1735,10 +1735,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

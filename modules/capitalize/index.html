@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1459,26 +1459,26 @@ cia, cnpj, cpf, ltda, me, rg</p>
   - <code>:upper-case-words</code> - Vetor de palavras que devem ser maiúsculas (padrão: acrônimos)</p>
 <p><strong>Retorna:</strong> String capitalizada</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;esponja de aço&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Esponja de Aço&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"esponja de aço"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Esponja de Aço"</span>
 
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;josé ama maria&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;José Ama Maria&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"josé ama maria"</span><span class="p">)</span>
+<span class="c1">; =&gt; "José Ama Maria"</span>
 
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;josé ama maria&quot;</span><span class="w"> </span><span class="p">{</span><span class="ss">:lower-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;ama&quot;</span><span class="p">]})</span>
-<span class="c1">; =&gt; &quot;José ama Maria&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"josé ama maria"</span><span class="w"> </span><span class="p">{</span><span class="ss">:lower-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">"ama"</span><span class="p">]})</span>
+<span class="c1">; =&gt; "José ama Maria"</span>
 
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;doc da empresa ab&quot;</span><span class="w"> </span><span class="p">{</span><span class="ss">:upper-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;DOC&quot;</span><span class="w"> </span><span class="s">&quot;AB&quot;</span><span class="p">]})</span>
-<span class="c1">; =&gt; &quot;DOC da Empresa AB&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"doc da empresa ab"</span><span class="w"> </span><span class="p">{</span><span class="ss">:upper-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">"DOC"</span><span class="w"> </span><span class="s">"AB"</span><span class="p">]})</span>
+<span class="c1">; =&gt; "DOC da Empresa AB"</span>
 
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;  múltiplos   espaços  &quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Múltiplos Espaços&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"  múltiplos   espaços  "</span><span class="p">)</span>
+<span class="c1">; =&gt; "Múltiplos Espaços"</span>
 
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+<span class="c1">; =&gt; ""</span>
 
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;cpf da empresa ltda&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;CPF da Empresa LTDA&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"cpf da empresa ltda"</span><span class="p">)</span>
+<span class="c1">; =&gt; "CPF da Empresa LTDA"</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1493,94 +1493,94 @@ cia, cnpj, cpf, ltda, me, rg</p>
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
 <p>O módulo não lança exceções. Funciona com entradas diversas:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">;; Strings normais</span>
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;josé da silva&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; &quot;José da Silva&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"josé da silva"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; "José da Silva"</span>
 
 <span class="c1">;; Strings com espaços extras</span>
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;  josé   da   silva  &quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; &quot;José da Silva&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"  josé   da   silva  "</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; "José da Silva"</span>
 
 <span class="c1">;; Strings vazias</span>
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; &quot;&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; ""</span>
 
 <span class="c1">;; nil é convertido para string</span>
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; &quot;&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; ""</span>
 
 <span class="c1">;; Números e caracteres especiais</span>
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;josé da silva 2024&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; &quot;José da Silva 2024&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"josé da silva 2024"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; "José da Silva 2024"</span>
 
 <span class="c1">;; Case-insensitive para palavras customizadas</span>
-<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">&quot;JOSÉ DA SILVA&quot;</span><span class="w"> </span><span class="p">{</span><span class="ss">:lower-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;da&quot;</span><span class="p">]})</span>
-<span class="c1">; =&gt; &quot;JOSÉ da SILVA&quot;</span>
+<span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="s">"JOSÉ DA SILVA"</span><span class="w"> </span><span class="p">{</span><span class="ss">:lower-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">"da"</span><span class="p">]})</span>
+<span class="c1">; =&gt; "JOSÉ da SILVA"</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="1-formatacao-de-nomes-de-pessoas">1. Formatação de Nomes de Pessoas</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">format-person-name</span><span class="w"> </span><span class="p">[</span><span class="nv">name</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="nv">name</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">format-person-name</span><span class="w"> </span><span class="s">&quot;joão silva santos&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;João Silva Santos&quot;</span>
+<span class="p">(</span><span class="nf">format-person-name</span><span class="w"> </span><span class="s">"joão silva santos"</span><span class="p">)</span>
+<span class="c1">; =&gt; "João Silva Santos"</span>
 
-<span class="p">(</span><span class="nf">format-person-name</span><span class="w"> </span><span class="s">&quot;MARIA DA CONCEIÇÃO&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Maria da Conceição&quot;</span>
+<span class="p">(</span><span class="nf">format-person-name</span><span class="w"> </span><span class="s">"MARIA DA CONCEIÇÃO"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Maria da Conceição"</span>
 
-<span class="p">(</span><span class="nf">format-person-name</span><span class="w"> </span><span class="s">&quot;josé de oliveira neves&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;José de Oliveira Neves&quot;</span>
+<span class="p">(</span><span class="nf">format-person-name</span><span class="w"> </span><span class="s">"josé de oliveira neves"</span><span class="p">)</span>
+<span class="c1">; =&gt; "José de Oliveira Neves"</span>
 </code></pre></div>
 <h3 id="2-titulos-de-documentos">2. Títulos de Documentos</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">format-document-title</span><span class="w"> </span><span class="p">[</span><span class="nv">title</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="nv">title</span><span class="w"> </span>
-<span class="w">    </span><span class="p">{</span><span class="ss">:upper-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;RFC&quot;</span><span class="w"> </span><span class="s">&quot;SQL&quot;</span><span class="w"> </span><span class="s">&quot;API&quot;</span><span class="w"> </span><span class="s">&quot;REST&quot;</span><span class="p">]}))</span>
+<span class="w">    </span><span class="p">{</span><span class="ss">:upper-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">"RFC"</span><span class="w"> </span><span class="s">"SQL"</span><span class="w"> </span><span class="s">"API"</span><span class="w"> </span><span class="s">"REST"</span><span class="p">]}))</span>
 
-<span class="p">(</span><span class="nf">format-document-title</span><span class="w"> </span><span class="s">&quot;guia de desenvolvimento com api rest&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Guia de Desenvolvimento com API REST&quot;</span>
+<span class="p">(</span><span class="nf">format-document-title</span><span class="w"> </span><span class="s">"guia de desenvolvimento com api rest"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Guia de Desenvolvimento com API REST"</span>
 
-<span class="p">(</span><span class="nf">format-document-title</span><span class="w"> </span><span class="s">&quot;tutorial sobre sql e banco de dados&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Tutorial sobre SQL e Banco de Dados&quot;</span>
+<span class="p">(</span><span class="nf">format-document-title</span><span class="w"> </span><span class="s">"tutorial sobre sql e banco de dados"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Tutorial sobre SQL e Banco de Dados"</span>
 </code></pre></div>
 <h3 id="3-nomes-de-empresas">3. Nomes de Empresas</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">format-company-name</span><span class="w"> </span><span class="p">[</span><span class="nv">name</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="nb">name </span>
-<span class="w">    </span><span class="p">{</span><span class="ss">:upper-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;S/A&quot;</span><span class="w"> </span><span class="s">&quot;LTDA&quot;</span><span class="w"> </span><span class="s">&quot;EIRELI&quot;</span><span class="w"> </span><span class="s">&quot;ME&quot;</span><span class="w"> </span><span class="s">&quot;EPP&quot;</span><span class="p">]}))</span>
+<span class="w">    </span><span class="p">{</span><span class="ss">:upper-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">"S/A"</span><span class="w"> </span><span class="s">"LTDA"</span><span class="w"> </span><span class="s">"EIRELI"</span><span class="w"> </span><span class="s">"ME"</span><span class="w"> </span><span class="s">"EPP"</span><span class="p">]}))</span>
 
-<span class="p">(</span><span class="nf">format-company-name</span><span class="w"> </span><span class="s">&quot;empresa de tecnologia ltda&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Empresa de Tecnologia LTDA&quot;</span>
+<span class="p">(</span><span class="nf">format-company-name</span><span class="w"> </span><span class="s">"empresa de tecnologia ltda"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Empresa de Tecnologia LTDA"</span>
 
-<span class="p">(</span><span class="nf">format-company-name</span><span class="w"> </span><span class="s">&quot;João da Silva me&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;João da Silva ME&quot;</span>
+<span class="p">(</span><span class="nf">format-company-name</span><span class="w"> </span><span class="s">"João da Silva me"</span><span class="p">)</span>
+<span class="c1">; =&gt; "João da Silva ME"</span>
 
-<span class="p">(</span><span class="nf">format-company-name</span><span class="w"> </span><span class="s">&quot;softwares inovadores s/a&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Softwares Inovadores S/A&quot;</span>
+<span class="p">(</span><span class="nf">format-company-name</span><span class="w"> </span><span class="s">"softwares inovadores s/a"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Softwares Inovadores S/A"</span>
 </code></pre></div>
 <h3 id="4-enderecos">4. Endereços</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">format-address</span><span class="w"> </span><span class="p">[</span><span class="nv">address</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="nv">address</span><span class="w"> </span>
-<span class="w">    </span><span class="p">{</span><span class="ss">:lower-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;de&quot;</span><span class="w"> </span><span class="s">&quot;do&quot;</span><span class="w"> </span><span class="s">&quot;da&quot;</span><span class="w"> </span><span class="s">&quot;dos&quot;</span><span class="w"> </span><span class="s">&quot;das&quot;</span><span class="w"> </span><span class="s">&quot;apt&quot;</span><span class="w"> </span><span class="s">&quot;apto&quot;</span><span class="p">]}))</span>
+<span class="w">    </span><span class="p">{</span><span class="ss">:lower-case-words</span><span class="w"> </span><span class="p">[</span><span class="s">"de"</span><span class="w"> </span><span class="s">"do"</span><span class="w"> </span><span class="s">"da"</span><span class="w"> </span><span class="s">"dos"</span><span class="w"> </span><span class="s">"das"</span><span class="w"> </span><span class="s">"apt"</span><span class="w"> </span><span class="s">"apto"</span><span class="p">]}))</span>
 
-<span class="p">(</span><span class="nf">format-address</span><span class="w"> </span><span class="s">&quot;rua são joão de sousa nº 123 apt 456&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Rua São João de Sousa Nº 123 Apt 456&quot;</span>
+<span class="p">(</span><span class="nf">format-address</span><span class="w"> </span><span class="s">"rua são joão de sousa nº 123 apt 456"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Rua São João de Sousa Nº 123 Apt 456"</span>
 
-<span class="p">(</span><span class="nf">format-address</span><span class="w"> </span><span class="s">&quot;avenida brasil com rua das flores&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Avenida Brasil com Rua das Flores&quot;</span>
+<span class="p">(</span><span class="nf">format-address</span><span class="w"> </span><span class="s">"avenida brasil com rua das flores"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Avenida Brasil com Rua das Flores"</span>
 </code></pre></div>
 <h3 id="5-formacao-de-e-mail-display-name">5. Formação de E-mail Display Name</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">format-email-display-name</span><span class="w"> </span><span class="p">[</span><span class="nv">email-name</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">capitalize</span><span class="w"> </span><span class="nv">email-name</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">format-email-display-name</span><span class="w"> </span><span class="s">&quot;joão da silva santos&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;João da Silva Santos&quot;</span>
+<span class="p">(</span><span class="nf">format-email-display-name</span><span class="w"> </span><span class="s">"joão da silva santos"</span><span class="p">)</span>
+<span class="c1">; =&gt; "João da Silva Santos"</span>
 
-<span class="p">(</span><span class="nf">format-email-display-name</span><span class="w"> </span><span class="s">&quot;maria do carmo oliveira&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Maria do Carmo Oliveira&quot;</span>
+<span class="p">(</span><span class="nf">format-email-display-name</span><span class="w"> </span><span class="s">"maria do carmo oliveira"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Maria do Carmo Oliveira"</span>
 </code></pre></div>
 <h3 id="6-processamento-em-lote">6. Processamento em Lote</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">capitalize-batch</span><span class="w"> </span><span class="p">[</span><span class="nv">names</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">map </span><span class="nv">capitalize</span><span class="w"> </span><span class="nv">names</span><span class="p">))</span>
 
 <span class="p">(</span><span class="nf">capitalize-batch</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[</span><span class="s">&quot;joão silva&quot;</span>
-<span class="w">   </span><span class="s">&quot;maria dos santos&quot;</span>
-<span class="w">   </span><span class="s">&quot;josé da conceição&quot;</span>
-<span class="w">   </span><span class="s">&quot;ana de oliveira&quot;</span><span class="p">])</span>
-<span class="c1">; =&gt; [&quot;João Silva&quot; &quot;Maria dos Santos&quot; &quot;José da Conceição&quot; &quot;Ana de Oliveira&quot;]</span>
+<span class="w">  </span><span class="p">[</span><span class="s">"joão silva"</span>
+<span class="w">   </span><span class="s">"maria dos santos"</span>
+<span class="w">   </span><span class="s">"josé da conceição"</span>
+<span class="w">   </span><span class="s">"ana de oliveira"</span><span class="p">])</span>
+<span class="c1">; =&gt; ["João Silva" "Maria dos Santos" "José da Conceição" "Ana de Oliveira"]</span>
 </code></pre></div>
 <h2 id="preposicoes-padrao">Preposições Padrão</h2>
 <p>Palavras que são automaticamente mantidas em minúscula (exceto na primeira posição):</p>
@@ -1755,10 +1755,10 @@ cia, cnpj, cpf, ltda, me, rg</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

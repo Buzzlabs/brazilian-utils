@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1667,10 +1667,10 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4567&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">&quot;00012345678901234567&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4568&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (verificador inválido)</span>
-<span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span><span class="w">                        </span><span class="c1">; =&gt; false (muito curto)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4567"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">"00012345678901234567"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4568"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (verificador inválido)</span>
+<span class="p">(</span><span class="nf">processo/is-valid?</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span><span class="w">                        </span><span class="c1">; =&gt; false (muito curto)</span>
 </code></pre></div></p>
 <h3 id="format-processo">format-processo</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/format-processo</span><span class="w"> </span><span class="nv">process-number</span><span class="p">)</span>
@@ -1681,11 +1681,11 @@
 <p><strong>Retorna:</strong>
 - String com processo formatado como NNNNNNN.DD.AAAA.J.TT.OOOO</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/format-processo</span><span class="w"> </span><span class="s">&quot;00012345678901234567&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;0001234-56.7890.1.23.4567&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/format-processo</span><span class="w"> </span><span class="s">"00012345678901234567"</span><span class="p">)</span>
+<span class="c1">; =&gt; "0001234-56.7890.1.23.4567"</span>
 
-<span class="p">(</span><span class="nf">processo/format-processo</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4567&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;0001234-56.7890.1.23.4567&quot;</span>
+<span class="p">(</span><span class="nf">processo/format-processo</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4567"</span><span class="p">)</span>
+<span class="c1">; =&gt; "0001234-56.7890.1.23.4567"</span>
 </code></pre></div></p>
 <h3 id="parse-processo">parse-processo</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/parse-processo</span><span class="w"> </span><span class="nv">process-number</span><span class="p">)</span>
@@ -1695,24 +1695,24 @@
 - <code>process-number</code> (string): Número de processo a analisar (com ou sem formatação)</p>
 <p><strong>Retorna:</strong>
 - Map com informações extraídas:
-  <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:sequential</span><span class="w"> </span><span class="s">&quot;0001234&quot;</span><span class="w">           </span><span class="c1">; 7 dígitos</span>
-<span class="w"> </span><span class="ss">:verification-digits</span><span class="w"> </span><span class="s">&quot;56&quot;</span><span class="w">        </span><span class="c1">; 2 dígitos</span>
-<span class="w"> </span><span class="ss">:year</span><span class="w"> </span><span class="s">&quot;7890&quot;</span><span class="w">                     </span><span class="c1">; 4 dígitos (ano)</span>
-<span class="w"> </span><span class="ss">:segment</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="w">                     </span><span class="c1">; 1 dígito (justiça)</span>
-<span class="w"> </span><span class="ss">:court</span><span class="w"> </span><span class="s">&quot;23&quot;</span><span class="w">                      </span><span class="c1">; 2 dígitos (tribunal)</span>
-<span class="w"> </span><span class="ss">:origin</span><span class="w"> </span><span class="s">&quot;4567&quot;</span><span class="p">}</span><span class="w">                  </span><span class="c1">; 4 dígitos (origem)</span>
+  <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:sequential</span><span class="w"> </span><span class="s">"0001234"</span><span class="w">           </span><span class="c1">; 7 dígitos</span>
+<span class="w"> </span><span class="ss">:verification-digits</span><span class="w"> </span><span class="s">"56"</span><span class="w">        </span><span class="c1">; 2 dígitos</span>
+<span class="w"> </span><span class="ss">:year</span><span class="w"> </span><span class="s">"7890"</span><span class="w">                     </span><span class="c1">; 4 dígitos (ano)</span>
+<span class="w"> </span><span class="ss">:segment</span><span class="w"> </span><span class="s">"1"</span><span class="w">                     </span><span class="c1">; 1 dígito (justiça)</span>
+<span class="w"> </span><span class="ss">:court</span><span class="w"> </span><span class="s">"23"</span><span class="w">                      </span><span class="c1">; 2 dígitos (tribunal)</span>
+<span class="w"> </span><span class="ss">:origin</span><span class="w"> </span><span class="s">"4567"</span><span class="p">}</span><span class="w">                  </span><span class="c1">; 4 dígitos (origem)</span>
 </code></pre></div>
 - <code>nil</code> se processo inválido</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/parse-processo</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4567&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:sequential &quot;0001234&quot;</span>
-<span class="c1">;     :verification-digits &quot;56&quot;</span>
-<span class="c1">;     :year &quot;7890&quot;</span>
-<span class="c1">;     :segment &quot;1&quot;</span>
-<span class="c1">;     :court &quot;23&quot;</span>
-<span class="c1">;     :origin &quot;4567&quot;}</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/parse-processo</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4567"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:sequential "0001234"</span>
+<span class="c1">;     :verification-digits "56"</span>
+<span class="c1">;     :year "7890"</span>
+<span class="c1">;     :segment "1"</span>
+<span class="c1">;     :court "23"</span>
+<span class="c1">;     :origin "4567"}</span>
 
-<span class="p">(</span><span class="nf">processo/parse-processo</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">processo/parse-processo</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">)</span>
 <span class="c1">; =&gt; nil</span>
 </code></pre></div></p>
 <h3 id="validation-errors">validation-errors</h3>
@@ -1724,9 +1724,9 @@
 <p><strong>Retorna:</strong>
 - Vector com lista de erros (vazio se válido)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4567&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; []</span>
-<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span><span class="w">                        </span><span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
-<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4568&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;Invalid verification digits&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4567"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; []</span>
+<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span><span class="w">                        </span><span class="c1">; =&gt; ["Invalid length"]</span>
+<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4568"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["Invalid verification digits"]</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1739,14 +1739,14 @@
 <li>✅ Cross-platform (Clojure &amp; ClojureScript)</li>
 </ul>
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid length"]</span>
 
-<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">&quot;ABCDEFGHIJKLMNOPQRST&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid format&quot; &quot;Invalid verification digits&quot;]</span>
+<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">"ABCDEFGHIJKLMNOPQRST"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid format" "Invalid verification digits"]</span>
 
-<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4568&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid verification digits&quot;]</span>
+<span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4568"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid verification digits"]</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="validar-entrada-de-numero-de-processo">Validar entrada de número de processo</h3>
@@ -1757,10 +1757,10 @@
 <span class="w">     </span><span class="ss">:info</span><span class="w"> </span><span class="p">(</span><span class="nf">processo/parse-processo</span><span class="w"> </span><span class="nv">process-input</span><span class="p">)}</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">processo/validation-errors</span><span class="w"> </span><span class="nv">process-input</span><span class="p">)}))</span>
 
-<span class="p">(</span><span class="nf">validate-process-input</span><span class="w"> </span><span class="s">&quot;00012345678901234567&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">validate-process-input</span><span class="w"> </span><span class="s">"00012345678901234567"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:status :valid </span>
-<span class="c1">;     :process &quot;0001234-56.7890.1.23.4567&quot;</span>
-<span class="c1">;     :info {:sequential &quot;0001234&quot; :verification-digits &quot;56&quot; ...}}</span>
+<span class="c1">;     :process "0001234-56.7890.1.23.4567"</span>
+<span class="c1">;     :info {:sequential "0001234" :verification-digits "56" ...}}</span>
 </code></pre></div>
 <h3 id="extrair-informacoes-de-processo">Extrair informações de processo</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">process-info</span><span class="w"> </span><span class="p">[</span><span class="nv">process-number</span><span class="p">]</span>
@@ -1768,18 +1768,18 @@
 <span class="w">    </span><span class="p">{</span><span class="ss">:sequential</span><span class="w"> </span><span class="p">(</span><span class="ss">:sequential</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span>
 <span class="w">     </span><span class="ss">:year</span><span class="w"> </span><span class="p">(</span><span class="nf">Integer/parseInt</span><span class="w"> </span><span class="p">(</span><span class="ss">:year</span><span class="w"> </span><span class="nv">info</span><span class="p">))</span>
 <span class="w">     </span><span class="ss">:segment-type</span><span class="w"> </span><span class="p">(</span><span class="nf">case</span><span class="w"> </span><span class="p">(</span><span class="ss">:segment</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span>
-<span class="w">                     </span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="ss">:state-court</span>
-<span class="w">                     </span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="ss">:federal-court</span>
-<span class="w">                     </span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="ss">:labor-court</span>
-<span class="w">                     </span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="ss">:electoral-court</span>
+<span class="w">                     </span><span class="s">"1"</span><span class="w"> </span><span class="ss">:state-court</span>
+<span class="w">                     </span><span class="s">"2"</span><span class="w"> </span><span class="ss">:federal-court</span>
+<span class="w">                     </span><span class="s">"3"</span><span class="w"> </span><span class="ss">:labor-court</span>
+<span class="w">                     </span><span class="s">"4"</span><span class="w"> </span><span class="ss">:electoral-court</span>
 <span class="w">                     </span><span class="ss">:unknown</span><span class="p">)</span>
 <span class="w">     </span><span class="ss">:tribunal</span><span class="w"> </span><span class="p">(</span><span class="ss">:court</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span>
 <span class="w">     </span><span class="ss">:origin</span><span class="w"> </span><span class="p">(</span><span class="ss">:origin</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span>
 <span class="w">     </span><span class="ss">:formatted</span><span class="w"> </span><span class="p">(</span><span class="nf">processo/format-processo</span><span class="w"> </span><span class="nv">process-number</span><span class="p">)}</span>
 <span class="w">    </span><span class="nv">nil</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">process-info</span><span class="w"> </span><span class="s">&quot;0001234-56.7890.1.23.4567&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:sequential &quot;0001234&quot; :year 7890 :segment-type :state-court ...}</span>
+<span class="p">(</span><span class="nf">process-info</span><span class="w"> </span><span class="s">"0001234-56.7890.1.23.4567"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:sequential "0001234" :year 7890 :segment-type :state-court ...}</span>
 </code></pre></div>
 <h3 id="validar-em-lote">Validar em lote</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">validate-process-batch</span><span class="w"> </span><span class="p">[</span><span class="nv">process-list</span><span class="p">]</span>
@@ -1792,7 +1792,7 @@
 <span class="w">          </span><span class="p">{}</span>
 <span class="w">          </span><span class="nv">process-list</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">validate-process-batch</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;0001234-56.7890.1.23.4567&quot;</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="w"> </span><span class="s">&quot;00012345678901234567&quot;</span><span class="p">])</span>
+<span class="p">(</span><span class="nf">validate-process-batch</span><span class="w"> </span><span class="p">[</span><span class="s">"0001234-56.7890.1.23.4567"</span><span class="w"> </span><span class="s">"INVALID"</span><span class="w"> </span><span class="s">"00012345678901234567"</span><span class="p">])</span>
 </code></pre></div>
 <h3 id="busca-por-segmento-de-justica">Busca por segmento de justiça</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">find-processes-by-segment</span><span class="w"> </span><span class="p">[</span><span class="nv">process-list</span><span class="w"> </span><span class="nv">segment-code</span><span class="p">]</span>
@@ -1801,8 +1801,8 @@
 <span class="w">              </span><span class="p">(</span><span class="nb">= </span><span class="p">(</span><span class="ss">:segment</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span><span class="w"> </span><span class="nv">segment-code</span><span class="p">)))</span>
 <span class="w">          </span><span class="nv">process-list</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">find-processes-by-segment</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;0001234-56.7890.1.23.4567&quot;</span><span class="w"> </span><span class="s">&quot;0005678-90.1234.2.56.7890&quot;</span><span class="p">]</span>
-<span class="w">                           </span><span class="s">&quot;1&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; Justiça Estadual</span>
+<span class="p">(</span><span class="nf">find-processes-by-segment</span><span class="w"> </span><span class="p">[</span><span class="s">"0001234-56.7890.1.23.4567"</span><span class="w"> </span><span class="s">"0005678-90.1234.2.56.7890"</span><span class="p">]</span>
+<span class="w">                           </span><span class="s">"1"</span><span class="p">)</span><span class="w">  </span><span class="c1">; Justiça Estadual</span>
 </code></pre></div>
 <h2 id="notas-tecnicas">Notas Técnicas</h2>
 <h3 id="mod-97-10-em-diferentes-plataformas">MOD 97-10 em Diferentes Plataformas</h3>
@@ -1886,10 +1886,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

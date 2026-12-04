@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1313,14 +1313,14 @@
 <h2 id="via-clojars">Via Clojars</h2>
 <p>Brazilian Utils está disponível no <a href="https://clojars.org/br.com.buzzlabs/brazilian-utils">Clojars</a>.</p>
 <h3 id="clojure-depsedn">Clojure (deps.edn)</h3>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:deps</span><span class="w"> </span><span class="p">{</span><span class="nv">br.com.buzzlabs/brazilian-utils</span><span class="w"> </span><span class="p">{</span><span class="ss">:mvn/version</span><span class="w"> </span><span class="s">&quot;LATEST&quot;</span><span class="p">}}}</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:deps</span><span class="w"> </span><span class="p">{</span><span class="nv">br.com.buzzlabs/brazilian-utils</span><span class="w"> </span><span class="p">{</span><span class="ss">:mvn/version</span><span class="w"> </span><span class="s">"0.1.0"</span><span class="p">}}}</span>
 </code></pre></div>
 <h3 id="leiningen-projectclj">Leiningen (project.clj)</h3>
-<div class="highlight"><pre><span></span><code><span class="ss">:dependencies</span><span class="w"> </span><span class="p">[[</span><span class="nv">br.com.buzzlabs/brazilian-utils</span><span class="w"> </span><span class="s">&quot;LATEST&quot;</span><span class="p">]]</span>
+<div class="highlight"><pre><span></span><code><span class="ss">:dependencies</span><span class="w"> </span><span class="p">[[</span><span class="nv">br.com.buzzlabs/brazilian-utils</span><span class="w"> </span><span class="s">"0.1.0"</span><span class="p">]]</span>
 </code></pre></div>
 <h3 id="gradle">Gradle</h3>
 <div class="highlight"><pre><span></span><code>dependencies {
-  implementation &#39;br.com.buzzlabs:brazilian-utils:LATEST&#39;
+  implementation 'br.com.buzzlabs:brazilian-utils:0.1.0'
 }
 </code></pre></div>
 <h2 id="clojurescript">ClojureScript</h2>
@@ -1332,22 +1332,19 @@
 <li><strong>Webpack/Shadow</strong> - ✅ Suporte completo</li>
 </ul>
 <h2 id="nodejs">Node.js</h2>
-<div class="highlight"><pre><span></span><code><span class="c1">; Se usar shadow-cljs com Node.js target</span>
-<span class="nv">npm</span><span class="w"> </span><span class="nv">install</span><span class="w"> </span><span class="nv">br.com.buzzlabs/brazilian-utils</span>
-</code></pre></div>
-<p>Ou inclua via deps.edn e compile para Node.js.</p>
+<p>A biblioteca não é publicada no npm. Para usar em Node.js, inclua via <code>deps.edn</code> e compile com shadow-cljs usando o target <code>:node-library</code> ou <code>:node-script</code>.</p>
 <h2 id="verificar-instalacao">Verificar Instalação</h2>
 <p>Após instalar, verifique se está funcionando:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">; Clojure/ClojureScript</span>
-<span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.states</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">states</span><span class="p">]</span>
-<span class="w">         </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cpf</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cpf</span><span class="p">])</span>
+<span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.states</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">states</span><span class="p">]</span>
+<span class="w">         </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cpf</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cpf</span><span class="p">])</span>
 
 <span class="c1">; Teste de estado</span>
 <span class="p">(</span><span class="nf">states/valid-uf?</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span>
 <span class="c1">; =&gt; true</span>
 
 <span class="c1">; Teste de CPF</span>
-<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">&quot;123.456.789-09&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">"123.456.789-09"</span><span class="p">)</span>
 <span class="c1">; =&gt; true/false</span>
 </code></pre></div>
 <p>Se ambas as funções executarem sem erros, está tudo pronto!</p>
@@ -1386,12 +1383,10 @@
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="erro-unable-to-resolve-symbol">Erro: "Unable to resolve symbol"</h3>
 <p>Verifique que a dependência foi instalada corretamente e o namespace foi importado:</p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.states</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">states</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.states</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">states</span><span class="p">])</span>
 </code></pre></div>
 <h3 id="suporte-a-clojurescript-com-viacep">Suporte a ClojureScript com ViaCEP</h3>
-<p>Se usar integração com ViaCEP em ClojureScript, instale também:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:deps</span><span class="w"> </span><span class="p">{</span><span class="nv">cljs-http/cljs-http</span><span class="w"> </span><span class="p">{</span><span class="ss">:mvn/version</span><span class="w"> </span><span class="s">&quot;0.1.46&quot;</span><span class="p">}}}</span>
-</code></pre></div>
+<p>A integração com ViaCEP em ClojureScript usa <code>js/fetch</code> nativo, então não precisa de nenhuma dependência extra. Em Node.js, use a versão 18 ou mais recente (que já traz <code>fetch</code> global).</p>
 
 
 
@@ -1447,10 +1442,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

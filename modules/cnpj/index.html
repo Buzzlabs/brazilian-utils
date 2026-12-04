@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1555,9 +1555,9 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">&quot;12.345.678/0001-95&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">&quot;12345678000195&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">&quot;11.222.333/0001-81&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (dígitos verificadores inválidos)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">"12.345.678/0001-95"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">"12345678000195"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">"11.222.333/0001-81"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (dígitos verificadores inválidos)</span>
 </code></pre></div></p>
 <h3 id="format-cnpj">format-cnpj</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/format-cnpj</span><span class="w"> </span><span class="nv">cnpj-string</span><span class="p">)</span>
@@ -1568,8 +1568,8 @@
 <p><strong>Retorna:</strong>
 - String com CNPJ formatado como XX.XXX.XXX/XXXX-XX</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/format-cnpj</span><span class="w"> </span><span class="s">&quot;12345678000195&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; &quot;12.345.678/0001-95&quot;</span>
-<span class="p">(</span><span class="nf">cnpj/format-cnpj</span><span class="w"> </span><span class="s">&quot;12.345.678/0001-95&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; &quot;12.345.678/0001-95&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/format-cnpj</span><span class="w"> </span><span class="s">"12345678000195"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; "12.345.678/0001-95"</span>
+<span class="p">(</span><span class="nf">cnpj/format-cnpj</span><span class="w"> </span><span class="s">"12.345.678/0001-95"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; "12.345.678/0001-95"</span>
 </code></pre></div></p>
 <h3 id="generate">generate</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate</span><span class="p">)</span>
@@ -1578,7 +1578,7 @@
 <p><strong>Retorna:</strong>
 - String com CNPJ válido de 14 dígitos (sem formatação)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;12345678000195&quot; (aleatório válido)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "12345678000195" (aleatório válido)</span>
 </code></pre></div></p>
 <h3 id="generate-alfanumeric">generate-alfanumeric</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span>
@@ -1587,8 +1587,8 @@
 <p><strong>Retorna:</strong>
 - String com CNPJ alfanumérico válido: 2 letras + 12 dígitos</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;AB1234567000195&quot; (aleatório válido)</span>
-<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;XY9876543210654&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "AB1234567000195" (aleatório válido)</span>
+<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "XY9876543210654"</span>
 </code></pre></div></p>
 <h3 id="is-valid-alfanumeric">is-valid-alfanumeric?</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="nv">cnpj-string</span><span class="p">)</span>
@@ -1599,9 +1599,9 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="s">&quot;AB1234567000195&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="s">&quot;XY9876543210654&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="s">&quot;12345678000195&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false (não é alfanumérico)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="s">"AB1234567000195"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="s">"XY9876543210654"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="s">"12345678000195"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false (não é alfanumérico)</span>
 </code></pre></div></p>
 <h3 id="validation-errors">validation-errors</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="nv">cnpj-string</span><span class="p">)</span>
@@ -1612,9 +1612,9 @@
 <p><strong>Retorna:</strong>
 - Vector com lista de erros (vazio se válido)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">&quot;12.345.678/0001-95&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [] ou [&quot;Invalid check digit&quot;]</span>
-<span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span><span class="w">                 </span><span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
-<span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">&quot;11.222.333/0001-81&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;Invalid check digit&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">"12.345.678/0001-95"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [] ou ["Invalid check digit"]</span>
+<span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span><span class="w">                 </span><span class="c1">; =&gt; ["Invalid length"]</span>
+<span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">"11.222.333/0001-81"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["Invalid check digit"]</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1627,11 +1627,11 @@
 <li>✅ Cross-platform (Clojure &amp; ClojureScript)</li>
 </ul>
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid length"]</span>
 
-<span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">&quot;12.345.678/0001-00&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid check digit&quot;]</span>
+<span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="s">"12.345.678/0001-00"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid check digit"]</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="validar-entrada-de-usuario">Validar entrada de usuário</h3>
@@ -1640,9 +1640,9 @@
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="w"> </span><span class="ss">:cnpj</span><span class="w"> </span><span class="p">(</span><span class="nf">cnpj/format-cnpj</span><span class="w"> </span><span class="nv">cnpj-input</span><span class="p">)}</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">cnpj/validation-errors</span><span class="w"> </span><span class="nv">cnpj-input</span><span class="p">)}))</span>
 
-<span class="p">(</span><span class="nf">validate-cnpj-input</span><span class="w"> </span><span class="s">&quot;12.345.678/0001-95&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :valid :cnpj &quot;12.345.678/0001-95&quot;} ou</span>
-<span class="c1">; =&gt; {:status :invalid :errors [&quot;Invalid check digit&quot;]}</span>
+<span class="p">(</span><span class="nf">validate-cnpj-input</span><span class="w"> </span><span class="s">"12.345.678/0001-95"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :valid :cnpj "12.345.678/0001-95"} ou</span>
+<span class="c1">; =&gt; {:status :invalid :errors ["Invalid check digit"]}</span>
 </code></pre></div>
 <h3 id="detectar-tipo-de-cnpj">Detectar tipo de CNPJ</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">cnpj-type</span><span class="w"> </span><span class="p">[</span><span class="nv">cnpj-string</span><span class="p">]</span>
@@ -1651,9 +1651,9 @@
 <span class="w">    </span><span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="nv">cnpj-string</span><span class="p">)</span><span class="w"> </span><span class="ss">:alfanumeric</span>
 <span class="w">    </span><span class="ss">:else</span><span class="w"> </span><span class="ss">:invalid</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">cnpj-type</span><span class="w"> </span><span class="s">&quot;12.345.678/0001-95&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; :numeric</span>
-<span class="p">(</span><span class="nf">cnpj-type</span><span class="w"> </span><span class="s">&quot;AB1234567000195&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; :alfanumeric</span>
-<span class="p">(</span><span class="nf">cnpj-type</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; :invalid</span>
+<span class="p">(</span><span class="nf">cnpj-type</span><span class="w"> </span><span class="s">"12.345.678/0001-95"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; :numeric</span>
+<span class="p">(</span><span class="nf">cnpj-type</span><span class="w"> </span><span class="s">"AB1234567000195"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; :alfanumeric</span>
+<span class="p">(</span><span class="nf">cnpj-type</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; :invalid</span>
 </code></pre></div>
 <h3 id="gerar-dados-de-teste">Gerar dados de teste</h3>
 <div class="highlight"><pre><span></span><code><span class="c1">; Gerar 10 CNPJs numéricos válidos</span>
@@ -1724,10 +1724,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

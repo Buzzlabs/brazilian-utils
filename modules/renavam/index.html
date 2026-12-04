@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1510,12 +1510,12 @@
 - <code>renavam</code> - String com RENAVAM (formatada ou não)</p>
 <p><strong>Retorna:</strong> Boolean - <code>true</code> se for válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;12345678901&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true/false (depende de dígito verificador)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;123456789&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; true/false (formato antigo)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;12.345.678-90&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;12345678&quot;</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; false (8 dígitos)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"12345678901"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true/false (depende de dígito verificador)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"123456789"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; true/false (formato antigo)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"12.345.678-90"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"12345678"</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; false (8 dígitos)</span>
 <span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">                </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">                </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <h3 id="remove-symbols"><code>remove-symbols</code></h3>
 <p>Remove todos os caracteres não numéricos de um RENAVAM.</p>
@@ -1526,11 +1526,11 @@
 - <code>renavam</code> - String com RENAVAM (formatada ou não); nil permitido</p>
 <p><strong>Retorna:</strong> String contendo apenas dígitos</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;12345678901&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; &quot;12345678901&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;12.345.678-90&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;1234567890&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;123456789&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;123456789&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; &quot;&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; &quot;&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">"12345678901"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; "12345678901"</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">"12.345.678-90"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "1234567890"</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">"123456789"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "123456789"</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; ""</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; ""</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1545,18 +1545,18 @@
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
 <p>O módulo não lança exceções. Retorna <code>false</code> para entradas inválidas:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">;; Formato inválido</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;ABCDEFGHIJK&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;12345678&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; false (8 dígitos)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"ABCDEFGHIJK"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"12345678"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; false (8 dígitos)</span>
 
 <span class="c1">;; Valores nulos/vazios</span>
 <span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
 
 <span class="c1">;; Dígitos verificadores inválidos</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;00000000000&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (dependendo do algoritmo)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"00000000000"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (dependendo do algoritmo)</span>
 
 <span class="c1">;; Números formatados</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;12.345.678-90&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false (depende de dígito verificador)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"12.345.678-90"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false (depende de dígito verificador)</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="1-validacao-em-registro-de-veiculo">1. Validação em Registro de Veículo</h3>
@@ -1565,9 +1565,9 @@
 <span class="w">        </span><span class="nv">clean-renavam</span><span class="w"> </span><span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="nv">renavam</span><span class="p">)]</span>
 <span class="w">    </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">clean-renavam</span><span class="p">)</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:success</span><span class="w"> </span><span class="ss">:vehicle</span><span class="w"> </span><span class="p">{</span><span class="ss">:renavam</span><span class="w"> </span><span class="nv">clean-renavam</span><span class="w"> </span><span class="ss">:model</span><span class="w"> </span><span class="nv">model</span><span class="p">}}</span>
-<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">&quot;RENAVAM inválido&quot;</span><span class="p">})))</span>
+<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">"RENAVAM inválido"</span><span class="p">})))</span>
 
-<span class="p">(</span><span class="nf">register-vehicle</span><span class="w"> </span><span class="p">{</span><span class="ss">:renavam</span><span class="w"> </span><span class="s">&quot;12.345.678-90&quot;</span><span class="w"> </span><span class="ss">:model</span><span class="w"> </span><span class="s">&quot;Fiat Uno&quot;</span><span class="p">})</span>
+<span class="p">(</span><span class="nf">register-vehicle</span><span class="w"> </span><span class="p">{</span><span class="ss">:renavam</span><span class="w"> </span><span class="s">"12.345.678-90"</span><span class="w"> </span><span class="ss">:model</span><span class="w"> </span><span class="s">"Fiat Uno"</span><span class="p">})</span>
 <span class="c1">; =&gt; {:status :success :vehicle {...}}</span>
 </code></pre></div>
 <h3 id="2-normalizacao-de-renavam">2. Normalização de RENAVAM</h3>
@@ -1577,10 +1577,10 @@
 <span class="w">    </span><span class="p">(</span><span class="nb">when </span><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">trimmed</span><span class="p">)</span>
 <span class="w">      </span><span class="nv">trimmed</span><span class="p">)))</span>
 
-<span class="p">(</span><span class="nf">normalize-renavam</span><span class="w"> </span><span class="s">&quot;  12.345.678-90  &quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;12345678901&quot;</span>
+<span class="p">(</span><span class="nf">normalize-renavam</span><span class="w"> </span><span class="s">"  12.345.678-90  "</span><span class="p">)</span>
+<span class="c1">; =&gt; "12345678901"</span>
 
-<span class="p">(</span><span class="nf">normalize-renavam</span><span class="w"> </span><span class="s">&quot;invalid&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">normalize-renavam</span><span class="w"> </span><span class="s">"invalid"</span><span class="p">)</span>
 <span class="c1">; =&gt; nil</span>
 </code></pre></div>
 <h3 id="3-validacao-em-lote-de-veiculos">3. Validação em Lote de Veículos</h3>
@@ -1591,9 +1591,9 @@
 <span class="w">       </span><span class="nv">vehicles</span><span class="p">))</span>
 
 <span class="p">(</span><span class="nf">validate-vehicles</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[{</span><span class="ss">:plate</span><span class="w"> </span><span class="s">&quot;ABC-1234&quot;</span><span class="w"> </span><span class="ss">:renavam</span><span class="w"> </span><span class="s">&quot;12.345.678-90&quot;</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:plate</span><span class="w"> </span><span class="s">&quot;XYZ-5678&quot;</span><span class="w"> </span><span class="ss">:renavam</span><span class="w"> </span><span class="s">&quot;invalid&quot;</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:plate</span><span class="w"> </span><span class="s">&quot;DEF-9012&quot;</span><span class="w"> </span><span class="ss">:renavam</span><span class="w"> </span><span class="s">&quot;98765432109&quot;</span><span class="p">}])</span>
+<span class="w">  </span><span class="p">[{</span><span class="ss">:plate</span><span class="w"> </span><span class="s">"ABC-1234"</span><span class="w"> </span><span class="ss">:renavam</span><span class="w"> </span><span class="s">"12.345.678-90"</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:plate</span><span class="w"> </span><span class="s">"XYZ-5678"</span><span class="w"> </span><span class="ss">:renavam</span><span class="w"> </span><span class="s">"invalid"</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:plate</span><span class="w"> </span><span class="s">"DEF-9012"</span><span class="w"> </span><span class="ss">:renavam</span><span class="w"> </span><span class="s">"98765432109"</span><span class="p">}])</span>
 <span class="c1">; =&gt; [{:renavam-valid? true} ...]</span>
 </code></pre></div>
 <h3 id="4-migracao-de-sistema-antigo-para-novo">4. Migração de Sistema Antigo para Novo</h3>
@@ -1611,11 +1611,11 @@
 <span class="w">      </span><span class="ss">:else</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:format</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:renavam</span><span class="w"> </span><span class="nv">cleaned</span><span class="p">})))</span>
 
-<span class="p">(</span><span class="nf">upgrade-renavam</span><span class="w"> </span><span class="s">&quot;123456789&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:format :old :renavam &quot;123456789&quot; :needs-update true}</span>
+<span class="p">(</span><span class="nf">upgrade-renavam</span><span class="w"> </span><span class="s">"123456789"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:format :old :renavam "123456789" :needs-update true}</span>
 
-<span class="p">(</span><span class="nf">upgrade-renavam</span><span class="w"> </span><span class="s">&quot;12.345.678-90&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:format :new :renavam &quot;12345678901&quot;}</span>
+<span class="p">(</span><span class="nf">upgrade-renavam</span><span class="w"> </span><span class="s">"12.345.678-90"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:format :new :renavam "12345678901"}</span>
 </code></pre></div>
 <h3 id="5-filtragem-de-renavams-validos-em-lote">5. Filtragem de RENAVAMs Válidos em Lote</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">filter-valid-renavams</span><span class="w"> </span><span class="p">[</span><span class="nv">renavam-list</span><span class="p">]</span>
@@ -1624,12 +1624,12 @@
 <span class="w">       </span><span class="p">(</span><span class="nb">filter </span><span class="nv">is-valid?</span><span class="p">)))</span>
 
 <span class="p">(</span><span class="nf">filter-valid-renavams</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[</span><span class="s">&quot;12.345.678-90&quot;</span>
-<span class="w">   </span><span class="s">&quot;invalid&quot;</span>
-<span class="w">   </span><span class="s">&quot;98765432109&quot;</span>
-<span class="w">   </span><span class="s">&quot;123456789&quot;</span>
+<span class="w">  </span><span class="p">[</span><span class="s">"12.345.678-90"</span>
+<span class="w">   </span><span class="s">"invalid"</span>
+<span class="w">   </span><span class="s">"98765432109"</span>
+<span class="w">   </span><span class="s">"123456789"</span>
 <span class="w">   </span><span class="nv">nil</span><span class="p">])</span>
-<span class="c1">; =&gt; [&quot;12345678901&quot; &quot;98765432109&quot; &quot;123456789&quot;]</span>
+<span class="c1">; =&gt; ["12345678901" "98765432109" "123456789"]</span>
 </code></pre></div>
 <h3 id="6-integracao-com-banco-de-dados">6. Integração com Banco de Dados</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">save-vehicle-record</span><span class="w"> </span><span class="p">[</span><span class="nv">db</span><span class="w"> </span><span class="nv">vehicle</span><span class="p">]</span>
@@ -1640,12 +1640,12 @@
 <span class="w">                     </span><span class="ss">:owner</span><span class="w"> </span><span class="p">(</span><span class="ss">:owner</span><span class="w"> </span><span class="nv">vehicle</span><span class="p">)</span>
 <span class="w">                     </span><span class="ss">:model</span><span class="w"> </span><span class="p">(</span><span class="ss">:model</span><span class="w"> </span><span class="nv">vehicle</span><span class="p">)})</span>
 <span class="w">        </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:saved</span><span class="p">})</span>
-<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">&quot;RENAVAM inválido&quot;</span><span class="p">})))</span>
+<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">"RENAVAM inválido"</span><span class="p">})))</span>
 
 <span class="p">(</span><span class="nf">save-vehicle-record</span><span class="w"> </span><span class="nv">my-db</span><span class="w"> </span>
-<span class="w">  </span><span class="p">{</span><span class="ss">:renavam</span><span class="w"> </span><span class="s">&quot;12.345.678-90&quot;</span><span class="w"> </span>
-<span class="w">   </span><span class="ss">:owner</span><span class="w"> </span><span class="s">&quot;João Silva&quot;</span><span class="w"> </span>
-<span class="w">   </span><span class="ss">:model</span><span class="w"> </span><span class="s">&quot;Toyota Corolla&quot;</span><span class="p">})</span>
+<span class="w">  </span><span class="p">{</span><span class="ss">:renavam</span><span class="w"> </span><span class="s">"12.345.678-90"</span><span class="w"> </span>
+<span class="w">   </span><span class="ss">:owner</span><span class="w"> </span><span class="s">"João Silva"</span><span class="w"> </span>
+<span class="w">   </span><span class="ss">:model</span><span class="w"> </span><span class="s">"Toyota Corolla"</span><span class="p">})</span>
 <span class="c1">; =&gt; {:status :saved}</span>
 </code></pre></div>
 <h2 id="formatos-aceitos">Formatos Aceitos</h2>
@@ -1777,10 +1777,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

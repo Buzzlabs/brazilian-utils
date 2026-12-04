@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1459,15 +1459,15 @@
 - <code>email</code> - Valor a validar como endereço de e-mail</p>
 <p><strong>Retorna:</strong> Boolean - <code>true</code> se for um e-mail válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;user@example.com&quot;</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;john.doe@company.co.uk&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;alice+tag@domain.org&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">                          </span><span class="c1">; =&gt; false</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"user@example.com"</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"john.doe@company.co.uk"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"alice+tag@domain.org"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">                          </span><span class="c1">; =&gt; false</span>
 <span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">                         </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;invalid.email&quot;</span><span class="p">)</span><span class="w">             </span><span class="c1">; =&gt; false (sem @)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;user@@example.com&quot;</span><span class="p">)</span><span class="w">         </span><span class="c1">; =&gt; false (@ duplicado)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;user@.com&quot;</span><span class="p">)</span><span class="w">                 </span><span class="c1">; =&gt; false (sem domínio)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;user@example&quot;</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; false (sem TLD)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"invalid.email"</span><span class="p">)</span><span class="w">             </span><span class="c1">; =&gt; false (sem @)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"user@@example.com"</span><span class="p">)</span><span class="w">         </span><span class="c1">; =&gt; false (@ duplicado)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"user@.com"</span><span class="p">)</span><span class="w">                 </span><span class="c1">; =&gt; false (sem domínio)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"user@example"</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; false (sem TLD)</span>
 </code></pre></div></p>
 <h3 id="validation-errors"><code>validation-errors</code></h3>
 <p>Valida um e-mail e retorna informações detalhadas sobre erros.</p>
@@ -1478,26 +1478,26 @@
 - <code>email</code> - Valor a validar como endereço de e-mail</p>
 <p><strong>Retorna:</strong> Vetor de strings com mensagens de erro (vazio se válido)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@example.com&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@example.com"</span><span class="p">)</span>
 <span class="c1">; =&gt; []</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email cannot be blank&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email cannot be blank"]</span>
 
 <span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;should be a string&quot;]</span>
+<span class="c1">; =&gt; ["should be a string"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@@example.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email should have only one @&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@@example.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email should have only one @"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;userexample.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email should have an @&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"userexample.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email should have an @"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email domain is invalid&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email domain is invalid"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@example&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email domain must have an extension&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@example"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email domain must have an extension"]</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1513,34 +1513,34 @@
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
 <p>O módulo fornece feedback detalhado sobre problemas:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">;; E-mail vazio</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email cannot be blank&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email cannot be blank"]</span>
 
 <span class="c1">;; Tipo incorreto</span>
 <span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="mi">123</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;should be a string&quot;]</span>
+<span class="c1">; =&gt; ["should be a string"]</span>
 
 <span class="c1">;; Sem @ ou @ duplicado</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;userexample.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email should have an @&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"userexample.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email should have an @"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@@example.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email should have only one @&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@@example.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email should have only one @"]</span>
 
 <span class="c1">;; Domínio inválido</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email domain is invalid&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email domain is invalid"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email domain is invalid&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email domain is invalid"]</span>
 
 <span class="c1">;; Sem extensão (TLD)</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;user@example&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Email domain must have an extension&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"user@example"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Email domain must have an extension"]</span>
 
 <span class="c1">;; Usuário muito longo (&gt;64 caracteres)</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="p">(</span><span class="nb">apply str </span><span class="p">(</span><span class="nb">repeat </span><span class="mi">65</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">))</span><span class="w"> </span><span class="s">&quot;@example.com&quot;</span><span class="p">))</span>
-<span class="c1">; =&gt; [&quot;Email local part must be less than 64 characters&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="p">(</span><span class="nb">apply str </span><span class="p">(</span><span class="nb">repeat </span><span class="mi">65</span><span class="w"> </span><span class="s">"a"</span><span class="p">))</span><span class="w"> </span><span class="s">"@example.com"</span><span class="p">))</span>
+<span class="c1">; =&gt; ["Email local part must be less than 64 characters"]</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="1-validacao-em-formularios-de-registro">1. Validação em Formulários de Registro</h3>
@@ -1551,37 +1551,37 @@
 <span class="w">     </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">email-input</span><span class="p">)</span>
 <span class="w">     </span><span class="ss">:input</span><span class="w"> </span><span class="nv">email-input</span><span class="p">}))</span>
 
-<span class="p">(</span><span class="nf">validate-email-field</span><span class="w"> </span><span class="s">&quot;john@example.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :valid :email &quot;john@example.com&quot;}</span>
+<span class="p">(</span><span class="nf">validate-email-field</span><span class="w"> </span><span class="s">"john@example.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :valid :email "john@example.com"}</span>
 
-<span class="p">(</span><span class="nf">validate-email-field</span><span class="w"> </span><span class="s">&quot;invalid&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :invalid :errors [...] :input &quot;invalid&quot;}</span>
+<span class="p">(</span><span class="nf">validate-email-field</span><span class="w"> </span><span class="s">"invalid"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :invalid :errors [...] :input "invalid"}</span>
 </code></pre></div>
 <h3 id="2-filtragem-de-e-mails-validos-em-lote">2. Filtragem de E-mails Válidos em Lote</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">filter-valid-emails</span><span class="w"> </span><span class="p">[</span><span class="nv">email-list</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">filter </span><span class="nv">is-valid?</span><span class="w"> </span><span class="nv">email-list</span><span class="p">))</span>
 
 <span class="p">(</span><span class="nf">filter-valid-emails</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[</span><span class="s">&quot;john@example.com&quot;</span>
-<span class="w">   </span><span class="s">&quot;invalid.email&quot;</span>
-<span class="w">   </span><span class="s">&quot;alice@domain.co.uk&quot;</span>
+<span class="w">  </span><span class="p">[</span><span class="s">"john@example.com"</span>
+<span class="w">   </span><span class="s">"invalid.email"</span>
+<span class="w">   </span><span class="s">"alice@domain.co.uk"</span>
 <span class="w">   </span><span class="nv">nil</span>
-<span class="w">   </span><span class="s">&quot;bob@site.org&quot;</span><span class="p">])</span>
-<span class="c1">; =&gt; [&quot;john@example.com&quot; &quot;alice@domain.co.uk&quot; &quot;bob@site.org&quot;]</span>
+<span class="w">   </span><span class="s">"bob@site.org"</span><span class="p">])</span>
+<span class="c1">; =&gt; ["john@example.com" "alice@domain.co.uk" "bob@site.org"]</span>
 </code></pre></div>
 <h3 id="3-validacao-com-feedback-ao-usuario">3. Validação com Feedback ao Usuário</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">get-validation-message</span><span class="w"> </span><span class="p">[</span><span class="nv">email</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">email</span><span class="p">)</span>
-<span class="w">    </span><span class="s">&quot;E-mail válido!&quot;</span>
+<span class="w">    </span><span class="s">"E-mail válido!"</span>
 <span class="w">    </span><span class="p">(</span><span class="k">let </span><span class="p">[</span><span class="nv">errors</span><span class="w"> </span><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">email</span><span class="p">)</span>
 <span class="w">          </span><span class="nv">first-error</span><span class="w"> </span><span class="p">(</span><span class="nb">first </span><span class="nv">errors</span><span class="p">)]</span>
-<span class="w">      </span><span class="p">(</span><span class="nb">str </span><span class="s">&quot;Erro: &quot;</span><span class="w"> </span><span class="nv">first-error</span><span class="p">))))</span>
+<span class="w">      </span><span class="p">(</span><span class="nb">str </span><span class="s">"Erro: "</span><span class="w"> </span><span class="nv">first-error</span><span class="p">))))</span>
 
-<span class="p">(</span><span class="nf">get-validation-message</span><span class="w"> </span><span class="s">&quot;user@example.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;E-mail válido!&quot;</span>
+<span class="p">(</span><span class="nf">get-validation-message</span><span class="w"> </span><span class="s">"user@example.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; "E-mail válido!"</span>
 
-<span class="p">(</span><span class="nf">get-validation-message</span><span class="w"> </span><span class="s">&quot;userexample&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Erro: Email should have an @&quot;</span>
+<span class="p">(</span><span class="nf">get-validation-message</span><span class="w"> </span><span class="s">"userexample"</span><span class="p">)</span>
+<span class="c1">; =&gt; "Erro: Email should have an @"</span>
 </code></pre></div>
 <h3 id="4-normalizacao-de-e-mail-com-validacao">4. Normalização de E-mail com Validação</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">normalize-email</span><span class="w"> </span><span class="p">[</span><span class="nv">email</span><span class="p">]</span>
@@ -1590,10 +1590,10 @@
 <span class="w">    </span><span class="p">(</span><span class="nb">when </span><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">lowercased</span><span class="p">)</span>
 <span class="w">      </span><span class="nv">lowercased</span><span class="p">)))</span>
 
-<span class="p">(</span><span class="nf">normalize-email</span><span class="w"> </span><span class="s">&quot;  User@Example.COM  &quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;user@example.com&quot;</span>
+<span class="p">(</span><span class="nf">normalize-email</span><span class="w"> </span><span class="s">"  User@Example.COM  "</span><span class="p">)</span>
+<span class="c1">; =&gt; "user@example.com"</span>
 
-<span class="p">(</span><span class="nf">normalize-email</span><span class="w"> </span><span class="s">&quot;  invalid  &quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">normalize-email</span><span class="w"> </span><span class="s">"  invalid  "</span><span class="p">)</span>
 <span class="c1">; =&gt; nil</span>
 </code></pre></div>
 <h3 id="5-processamento-de-lista-de-contatos">5. Processamento de Lista de Contatos</h3>
@@ -1613,9 +1613,9 @@
 <span class="w">                           </span><span class="p">(</span><span class="nb">get </span><span class="nv">grouped</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="p">[])))}))</span>
 
 <span class="p">(</span><span class="nf">process-contacts</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;João&quot;</span><span class="w"> </span><span class="ss">:email</span><span class="w"> </span><span class="s">&quot;joao@example.com&quot;</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;Maria&quot;</span><span class="w"> </span><span class="ss">:email</span><span class="w"> </span><span class="s">&quot;invalid&quot;</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;Pedro&quot;</span><span class="w"> </span><span class="ss">:email</span><span class="w"> </span><span class="s">&quot;pedro@domain.org&quot;</span><span class="p">}])</span>
+<span class="w">  </span><span class="p">[{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"João"</span><span class="w"> </span><span class="ss">:email</span><span class="w"> </span><span class="s">"joao@example.com"</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"Maria"</span><span class="w"> </span><span class="ss">:email</span><span class="w"> </span><span class="s">"invalid"</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"Pedro"</span><span class="w"> </span><span class="ss">:email</span><span class="w"> </span><span class="s">"pedro@domain.org"</span><span class="p">}])</span>
 <span class="c1">; =&gt; {:valid-contacts [...] </span>
 <span class="c1">;     :invalid-contacts [...] </span>
 <span class="c1">;     :error-details {...}}</span>
@@ -1629,10 +1629,10 @@
 <span class="w">     </span><span class="ss">:body</span><span class="w"> </span><span class="p">{</span><span class="ss">:valid</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span>
 <span class="w">            </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">email</span><span class="p">)}}))</span>
 
-<span class="p">(</span><span class="nf">validate-email-endpoint</span><span class="w"> </span><span class="s">&quot;user@example.com&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status 200 :body {:valid true :email &quot;user@example.com&quot;}}</span>
+<span class="p">(</span><span class="nf">validate-email-endpoint</span><span class="w"> </span><span class="s">"user@example.com"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status 200 :body {:valid true :email "user@example.com"}}</span>
 
-<span class="p">(</span><span class="nf">validate-email-endpoint</span><span class="w"> </span><span class="s">&quot;bad-email&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">validate-email-endpoint</span><span class="w"> </span><span class="s">"bad-email"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:status 400 :body {:valid false :errors [...]}}</span>
 </code></pre></div>
 <h2 id="padroes-de-e-mail-validos">Padrões de E-mail Válidos</h2>
@@ -1759,10 +1759,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

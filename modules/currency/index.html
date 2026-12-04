@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1463,28 +1463,28 @@
 <p><strong>Retorna:</strong> String formatada como BRL (ex: "1.234,56")</p>
 <p><strong>Exemplos:</strong>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">1234.56</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;1.234,56&quot;</span>
+<span class="c1">; =&gt; "1.234,56"</span>
 
 <span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;100,00&quot;</span>
+<span class="c1">; =&gt; "100,00"</span>
 
 <span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">1234567.89</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;1.234.567,89&quot;</span>
+<span class="c1">; =&gt; "1.234.567,89"</span>
 
 <span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">1234.567</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;1.234,567&quot;</span>
+<span class="c1">; =&gt; "1.234,567"</span>
 
 <span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">1234.567</span><span class="w"> </span><span class="p">{</span><span class="ss">:precision</span><span class="w"> </span><span class="mi">1</span><span class="p">})</span>
-<span class="c1">; =&gt; &quot;1.234,6&quot;</span>
+<span class="c1">; =&gt; "1.234,6"</span>
 
 <span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">-1234.56</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;-1.234,56&quot;</span>
+<span class="c1">; =&gt; "-1.234,56"</span>
 
 <span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;0,00&quot;</span>
+<span class="c1">; =&gt; "0,00"</span>
 
 <span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">0.1</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;0,10&quot;</span>
+<span class="c1">; =&gt; "0,10"</span>
 </code></pre></div></p>
 <h3 id="parse"><code>parse</code></h3>
 <p>Converte uma string formatada em BRL para número decimal.</p>
@@ -1495,28 +1495,28 @@
 - <code>value</code> - String monetária em BRL (com ou sem "R$" e separadores)</p>
 <p><strong>Retorna:</strong> Double com o valor numérico</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">parse </span><span class="s">&quot;1.234,56&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">parse </span><span class="s">"1.234,56"</span><span class="p">)</span>
 <span class="c1">; =&gt; 1234.56</span>
 
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;R$ 1.234,56&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"R$ 1.234,56"</span><span class="p">)</span>
 <span class="c1">; =&gt; 1234.56</span>
 
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;100,00&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"100,00"</span><span class="p">)</span>
 <span class="c1">; =&gt; 100.0</span>
 
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;1234567,89&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"1234567,89"</span><span class="p">)</span>
 <span class="c1">; =&gt; 1234567.89</span>
 
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;0,01&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"0,01"</span><span class="p">)</span>
 <span class="c1">; =&gt; 0.01</span>
 
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">""</span><span class="p">)</span>
 <span class="c1">; =&gt; 0.0</span>
 
 <span class="p">(</span><span class="nb">parse </span><span class="nv">nil</span><span class="p">)</span>
 <span class="c1">; =&gt; 0.0</span>
 
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;1000&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"1000"</span><span class="p">)</span>
 <span class="c1">; =&gt; 1000.0</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
@@ -1533,40 +1533,40 @@
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
 <p>O módulo não lança exceções. Funciona com múltiplos formatos:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">;; Strings vazias e nulas</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; 0.0</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">""</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; 0.0</span>
 <span class="p">(</span><span class="nb">parse </span><span class="nv">nil</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; 0.0</span>
 
 <span class="c1">;; Valores negativos</span>
-<span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">-100.50</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;-100,50&quot;</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;-1.234,56&quot;</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; -1234.56</span>
+<span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">-100.50</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "-100,50"</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"-1.234,56"</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; -1234.56</span>
 
 <span class="c1">;; Diferentes formatos</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;1234,56&quot;</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; 1234.56</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;1.234,56&quot;</span><span class="p">)</span><span class="w">         </span><span class="c1">; =&gt; 1234.56</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;R$ 1.234,56&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; 1234.56</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;R$ 1234,56&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; 1234.56</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"1234,56"</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; 1234.56</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"1.234,56"</span><span class="p">)</span><span class="w">         </span><span class="c1">; =&gt; 1234.56</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"R$ 1.234,56"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; 1234.56</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"R$ 1234,56"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; 1234.56</span>
 
 <span class="c1">;; Números inteiros</span>
-<span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;100,00&quot;</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;100&quot;</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; 100.0</span>
+<span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "100,00"</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"100"</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; 100.0</span>
 
 <span class="c1">;; Casas decimais</span>
-<span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">1.5</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;1,50&quot;</span>
-<span class="p">(</span><span class="nb">parse </span><span class="s">&quot;0,01&quot;</span><span class="p">)</span><span class="w">             </span><span class="c1">; =&gt; 0.01</span>
+<span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="mf">1.5</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "1,50"</span>
+<span class="p">(</span><span class="nb">parse </span><span class="s">"0,01"</span><span class="p">)</span><span class="w">             </span><span class="c1">; =&gt; 0.01</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="1-exibicao-de-precos-em-loja-online">1. Exibição de Preços em Loja Online</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">display-product-price</span><span class="w"> </span><span class="p">[</span><span class="nv">price</span><span class="p">]</span>
-<span class="w">  </span><span class="p">(</span><span class="nb">str </span><span class="s">&quot;Preço: R$ &quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="nv">price</span><span class="p">)))</span>
+<span class="w">  </span><span class="p">(</span><span class="nb">str </span><span class="s">"Preço: R$ "</span><span class="w"> </span><span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="nv">price</span><span class="p">)))</span>
 
 <span class="p">(</span><span class="nf">display-product-price</span><span class="w"> </span><span class="mf">99.90</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Preço: R$ 99,90&quot;</span>
+<span class="c1">; =&gt; "Preço: R$ 99,90"</span>
 
 <span class="p">(</span><span class="nf">display-product-price</span><span class="w"> </span><span class="mi">1500</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Preço: R$ 1.500,00&quot;</span>
+<span class="c1">; =&gt; "Preço: R$ 1.500,00"</span>
 
 <span class="p">(</span><span class="nf">display-product-price</span><span class="w"> </span><span class="mf">0.01</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;Preço: R$ 0,01&quot;</span>
+<span class="c1">; =&gt; "Preço: R$ 0,01"</span>
 </code></pre></div>
 <h3 id="2-calculo-de-total-de-compra">2. Cálculo de Total de Compra</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">calculate-total</span><span class="w"> </span><span class="p">[</span><span class="nv">items</span><span class="p">]</span>
@@ -1574,25 +1574,25 @@
 <span class="w">        </span><span class="nv">formatted</span><span class="w"> </span><span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="nv">sum</span><span class="p">)]</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:items</span><span class="w"> </span><span class="nv">items</span>
 <span class="w">     </span><span class="ss">:total-value</span><span class="w"> </span><span class="nv">sum</span>
-<span class="w">     </span><span class="ss">:total-formatted</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="s">&quot;R$ &quot;</span><span class="w"> </span><span class="nv">formatted</span><span class="p">)}))</span>
+<span class="w">     </span><span class="ss">:total-formatted</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="s">"R$ "</span><span class="w"> </span><span class="nv">formatted</span><span class="p">)}))</span>
 
 <span class="p">(</span><span class="nf">calculate-total</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;Item 1&quot;</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mf">50.00</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;Item 2&quot;</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mf">30.50</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;Item 3&quot;</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mf">19.99</span><span class="p">}])</span>
-<span class="c1">; =&gt; {:items [...] :total-value 100.49 :total-formatted &quot;R$ 100,49&quot;}</span>
+<span class="w">  </span><span class="p">[{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"Item 1"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mf">50.00</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"Item 2"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mf">30.50</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"Item 3"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mf">19.99</span><span class="p">}])</span>
+<span class="c1">; =&gt; {:items [...] :total-value 100.49 :total-formatted "R$ 100,49"}</span>
 </code></pre></div>
 <h3 id="3-processamento-de-pagamento">3. Processamento de Pagamento</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">process-payment</span><span class="w"> </span><span class="p">[</span><span class="nv">payment-string</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">let </span><span class="p">[</span><span class="nv">amount</span><span class="w"> </span><span class="p">(</span><span class="nb">parse </span><span class="nv">payment-string</span><span class="p">)]</span>
 <span class="w">    </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nb">&gt; </span><span class="nv">amount</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="w"> </span><span class="ss">:amount</span><span class="w"> </span><span class="nv">amount</span><span class="p">}</span>
-<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">&quot;Valor deve ser maior que zero&quot;</span><span class="p">})))</span>
+<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">"Valor deve ser maior que zero"</span><span class="p">})))</span>
 
-<span class="p">(</span><span class="nf">process-payment</span><span class="w"> </span><span class="s">&quot;R$ 100,50&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">process-payment</span><span class="w"> </span><span class="s">"R$ 100,50"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:status :valid :amount 100.5}</span>
 
-<span class="p">(</span><span class="nf">process-payment</span><span class="w"> </span><span class="s">&quot;1.234,56&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">process-payment</span><span class="w"> </span><span class="s">"1.234,56"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:status :valid :amount 1234.56}</span>
 </code></pre></div>
 <h3 id="4-relatorio-de-vendas">4. Relatório de Vendas</h3>
@@ -1609,10 +1609,10 @@
 <span class="w">     </span><span class="ss">:min-sale</span><span class="w"> </span><span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="nv">min-sale</span><span class="p">)}))</span>
 
 <span class="p">(</span><span class="nf">generate-sales-report</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[{</span><span class="ss">:item</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="w"> </span><span class="ss">:amount</span><span class="w"> </span><span class="mf">100.50</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:item</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="w"> </span><span class="ss">:amount</span><span class="w"> </span><span class="mf">250.00</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:item</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="w"> </span><span class="ss">:amount</span><span class="w"> </span><span class="mf">49.99</span><span class="p">}])</span>
-<span class="c1">; =&gt; {:total-sales 3 :total-value 400.49 :total-formatted &quot;400,49&quot; ...}</span>
+<span class="w">  </span><span class="p">[{</span><span class="ss">:item</span><span class="w"> </span><span class="s">"A"</span><span class="w"> </span><span class="ss">:amount</span><span class="w"> </span><span class="mf">100.50</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:item</span><span class="w"> </span><span class="s">"B"</span><span class="w"> </span><span class="ss">:amount</span><span class="w"> </span><span class="mf">250.00</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:item</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="ss">:amount</span><span class="w"> </span><span class="mf">49.99</span><span class="p">}])</span>
+<span class="c1">; =&gt; {:total-sales 3 :total-value 400.49 :total-formatted "400,49" ...}</span>
 </code></pre></div>
 <h3 id="5-conversao-de-valor-do-usuario">5. Conversão de Valor do Usuário</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">process-user-input</span><span class="w"> </span><span class="p">[</span><span class="nv">input-value</span><span class="p">]</span>
@@ -1624,10 +1624,10 @@
 <span class="w">       </span><span class="ss">:parsed</span><span class="w"> </span><span class="nv">parsed</span>
 <span class="w">       </span><span class="ss">:formatted</span><span class="w"> </span><span class="nv">formatted</span><span class="p">})</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">catch</span><span class="w"> </span><span class="nv">Exception</span><span class="w"> </span><span class="nv">e</span>
-<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="s">&quot;Erro ao processar: &quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">ex-message</span><span class="w"> </span><span class="nv">e</span><span class="p">))})))</span>
+<span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="s">"Erro ao processar: "</span><span class="w"> </span><span class="p">(</span><span class="nf">ex-message</span><span class="w"> </span><span class="nv">e</span><span class="p">))})))</span>
 
-<span class="p">(</span><span class="nf">process-user-input</span><span class="w"> </span><span class="s">&quot;R$ 1.234,56&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :success :input &quot;R$ 1.234,56&quot; :parsed 1234.56 :formatted &quot;1.234,56&quot;}</span>
+<span class="p">(</span><span class="nf">process-user-input</span><span class="w"> </span><span class="s">"R$ 1.234,56"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :success :input "R$ 1.234,56" :parsed 1234.56 :formatted "1.234,56"}</span>
 </code></pre></div>
 <h3 id="6-precisao-customizavel-para-diferentes-contextos">6. Precisão Customizável para Diferentes Contextos</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">format-for-context</span><span class="w"> </span><span class="p">[</span><span class="nv">value</span><span class="w"> </span><span class="nv">context</span><span class="p">]</span>
@@ -1639,13 +1639,13 @@
 <span class="w">    </span><span class="p">(</span><span class="nf">format-currency</span><span class="w"> </span><span class="nv">value</span><span class="p">)))</span>
 
 <span class="p">(</span><span class="nf">format-for-context</span><span class="w"> </span><span class="mf">100.5</span><span class="w"> </span><span class="ss">:display</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;100,50&quot;</span>
+<span class="c1">; =&gt; "100,50"</span>
 
 <span class="p">(</span><span class="nf">format-for-context</span><span class="w"> </span><span class="mf">100.5</span><span class="w"> </span><span class="ss">:accounting</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;100,5000&quot;</span>
+<span class="c1">; =&gt; "100,5000"</span>
 
 <span class="p">(</span><span class="nf">format-for-context</span><span class="w"> </span><span class="mf">100.5</span><span class="w"> </span><span class="ss">:crypto</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;100,50000000&quot;</span>
+<span class="c1">; =&gt; "100,50000000"</span>
 </code></pre></div>
 <h2 id="padroes-de-formatacao">Padrões de Formatação</h2>
 <table>
@@ -1751,10 +1751,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

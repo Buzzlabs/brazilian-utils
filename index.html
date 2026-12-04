@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1468,53 +1468,53 @@
 </table>
 <h2 id="inicio-rapido">🚀 Início Rápido</h2>
 <h3 id="estados-cidades">Estados &amp; Cidades</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.states</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">states</span><span class="p">]</span>
-<span class="w">         </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cities</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cities</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.states</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">states</span><span class="p">]</span>
+<span class="w">         </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cities</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cities</span><span class="p">])</span>
 
 <span class="p">(</span><span class="nf">states/valid-uf?</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">                    </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">states/uf-&gt;state-name</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; &quot;São Paulo&quot;</span>
+<span class="p">(</span><span class="nf">states/uf-&gt;state-name</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; "São Paulo"</span>
 <span class="p">(</span><span class="nf">states/uf-&gt;area-codes</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; [11 12 13 14 15 16 17 18 19]</span>
 
-<span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">                    </span><span class="c1">; =&gt; [&quot;São Paulo&quot; &quot;Campinas&quot; ...]</span>
-<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">&quot;Campinas&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">                    </span><span class="c1">; =&gt; ["São Paulo" "Campinas" ...]</span>
+<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">"Campinas"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
 </code></pre></div>
 <h3 id="cpf-cnpj">CPF &amp; CNPJ</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cpf</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cpf</span><span class="p">]</span>
-<span class="w">         </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cnpj</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cnpj</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cpf</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cpf</span><span class="p">]</span>
+<span class="w">         </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cnpj</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cnpj</span><span class="p">])</span>
 
 <span class="c1">; CPF Validation &amp; Generation</span>
-<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">&quot;123.456.789-09&quot;</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cpf/generate</span><span class="p">)</span><span class="w">                            </span><span class="c1">; =&gt; &quot;12345678909&quot; (random valid)</span>
-<span class="p">(</span><span class="nf">cpf/format-cpf</span><span class="w"> </span><span class="s">&quot;12345678909&quot;</span><span class="p">)</span><span class="w">            </span><span class="c1">; =&gt; &quot;123.456.789-09&quot;</span>
+<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">"123.456.789-09"</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cpf/generate</span><span class="p">)</span><span class="w">                            </span><span class="c1">; =&gt; "12345678909" (random valid)</span>
+<span class="p">(</span><span class="nf">cpf/format-cpf</span><span class="w"> </span><span class="s">"12345678909"</span><span class="p">)</span><span class="w">            </span><span class="c1">; =&gt; "123.456.789-09"</span>
 
 <span class="c1">; CNPJ Validation &amp; Generation</span>
-<span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">&quot;12.345.678/0001-95&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cnpj/generate</span><span class="p">)</span><span class="w">                           </span><span class="c1">; =&gt; &quot;12345678000195&quot; (random valid)</span>
-<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; &quot;AB1234567000195&quot;</span>
+<span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="s">"12.345.678/0001-95"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cnpj/generate</span><span class="p">)</span><span class="w">                           </span><span class="c1">; =&gt; "12345678000195" (random valid)</span>
+<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; "AB1234567000195"</span>
 </code></pre></div>
 <h3 id="cep-enderecos">CEP &amp; Endereços</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cep</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cep</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cep</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cep</span><span class="p">])</span>
 
-<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">&quot;01310100&quot;</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; &quot;01310-100&quot;</span>
+<span class="p">(</span><span class="nf">cep/is-valid?</span><span class="w"> </span><span class="s">"01310-100"</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">cep/format-cep</span><span class="w"> </span><span class="s">"01310100"</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; "01310-100"</span>
 
 <span class="c1">; Via ViaCEP</span>
-<span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">&quot;01310-100&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:logradouro &quot;Av. Paulista&quot; :localidade &quot;São Paulo&quot; ...}</span>
+<span class="p">(</span><span class="nf">cep/get-address-from-cep</span><span class="w"> </span><span class="s">"01310-100"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:logradouro "Av. Paulista" :localidade "São Paulo" ...}</span>
 </code></pre></div>
 <h3 id="telefone-email">Telefone &amp; Email</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.phone</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">phone</span><span class="p">]</span>
-<span class="w">         </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.email</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">email</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.phone</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">phone</span><span class="p">]</span>
+<span class="w">         </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.email</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">email</span><span class="p">])</span>
 
-<span class="p">(</span><span class="nf">phone/is-valid?</span><span class="w"> </span><span class="s">&quot;(11) 99999-9999&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">phone/is-valid-mobile?</span><span class="w"> </span><span class="s">&quot;11999999999&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">email/is-valid?</span><span class="w"> </span><span class="s">&quot;user@example.com&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">phone/is-valid?</span><span class="w"> </span><span class="s">"(11) 99999-9999"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">phone/is-valid-mobile?</span><span class="w"> </span><span class="s">"11999999999"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">email/is-valid?</span><span class="w"> </span><span class="s">"user@example.com"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
 </code></pre></div>
 <h3 id="placas-veiculares">Placas Veiculares</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.license-plate</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">plate</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.license-plate</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">plate</span><span class="p">])</span>
 
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC-1234&quot;</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; true (traditional)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC1D23&quot;</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; true (Mercosul)</span>
-<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; &quot;ABC1B34&quot;</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC-1234"</span><span class="p">)</span><span class="w">              </span><span class="c1">; =&gt; true (traditional)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC1D23"</span><span class="p">)</span><span class="w">               </span><span class="c1">; =&gt; true (Mercosul)</span>
+<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; "ABC1B34"</span>
 </code></pre></div>
 <h2 id="documentacao-completa">📚 Documentação Completa</h2>
 <ul>
@@ -1598,27 +1598,27 @@
 </table>
 <h2 id="exemplos-avancados">💡 Exemplos Avançados</h2>
 <h3 id="tratamento-de-erros">Tratamento de Erros</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.phone</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">phone</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.phone</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">phone</span><span class="p">])</span>
 
-<span class="p">(</span><span class="nf">phone/validation-errors</span><span class="w"> </span><span class="s">&quot;(11) 99999-9999&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; [] (valid)</span>
-<span class="p">(</span><span class="nf">phone/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span><span class="w">                </span><span class="c1">; =&gt; [&quot;Invalid area code&quot; ...]</span>
+<span class="p">(</span><span class="nf">phone/validation-errors</span><span class="w"> </span><span class="s">"(11) 99999-9999"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; [] (valid)</span>
+<span class="p">(</span><span class="nf">phone/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span><span class="w">                </span><span class="c1">; =&gt; ["Invalid area code" ...]</span>
 </code></pre></div>
 <h3 id="integracao-viacep">Integração ViaCEP</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cep</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cep</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cep</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cep</span><span class="p">])</span>
 
 <span class="p">(</span><span class="nf">cep/get-cep-information-from-address</span><span class="w"> </span>
-<span class="w">  </span><span class="s">&quot;Av. Paulista&quot;</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="w"> </span><span class="s">&quot;SP&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:cep &quot;01310-100&quot; :logradouro &quot;Av. Paulista&quot; ...}</span>
+<span class="w">  </span><span class="s">"Av. Paulista"</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="w"> </span><span class="s">"SP"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:cep "01310-100" :logradouro "Av. Paulista" ...}</span>
 </code></pre></div>
 <h3 id="geracao-de-documentos">Geração de Documentos</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cpf</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cpf</span><span class="p">]</span>
-<span class="w">         </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cnpj</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cnpj</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cpf</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cpf</span><span class="p">]</span>
+<span class="w">         </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cnpj</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cnpj</span><span class="p">])</span>
 
 <span class="c1">; CPF with specific UF code</span>
 <span class="p">(</span><span class="nf">cpf/generate</span><span class="w"> </span><span class="p">{</span><span class="ss">:uf-code</span><span class="w"> </span><span class="ss">:SP</span><span class="p">})</span><span class="w">              </span><span class="c1">; =&gt; CPF with :SP rules</span>
 
 <span class="c1">; CNPJ alphanumeric (newer format)</span>
-<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">                </span><span class="c1">; =&gt; &quot;AB1234567000195&quot;</span>
+<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">                </span><span class="c1">; =&gt; "AB1234567000195"</span>
 </code></pre></div>
 <h2 id="contributing">🤟 Contributing</h2>
 <p>Sua contribuição é bem-vinda! Abra uma issue ou pull request no repositório do GitHub.</p>
@@ -1684,10 +1684,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

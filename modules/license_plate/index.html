@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1630,12 +1630,12 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se válida, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC-1234&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true (tradicional)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true (tradicional sem hífen)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC1D23&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true (Mercosul)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC-1D23&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true (Mercosul com hífen)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;123ABCD&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC-1234"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true (tradicional)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true (tradicional sem hífen)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC1D23"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true (Mercosul)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC-1D23"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true (Mercosul com hífen)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"123ABCD"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <h3 id="get-format">get-format</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="nv">plate-string</span><span class="p">)</span>
@@ -1649,11 +1649,11 @@
   - <code>"LLLNLNN"</code> para placa Mercosul
   - <code>nil</code> se placa inválida</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; &quot;LLLNNNN&quot; (tradicional)</span>
-<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">&quot;ABC-1234&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;LLLNNNN&quot; (tradicional)</span>
-<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">&quot;ABC1D23&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; &quot;LLLNLNN&quot; (Mercosul)</span>
-<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">&quot;ABC-1D23&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;LLLNLNN&quot; (Mercosul)</span>
-<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; nil</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; "LLLNNNN" (tradicional)</span>
+<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">"ABC-1234"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "LLLNNNN" (tradicional)</span>
+<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">"ABC1D23"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; "LLLNLNN" (Mercosul)</span>
+<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">"ABC-1D23"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "LLLNLNN" (Mercosul)</span>
+<span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; nil</span>
 </code></pre></div></p>
 <h3 id="is-traditional">is-traditional?</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-traditional?</span><span class="w"> </span><span class="nv">plate-string</span><span class="p">)</span>
@@ -1664,9 +1664,9 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se for tradicional, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-traditional?</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">plate/is-traditional?</span><span class="w"> </span><span class="s">&quot;ABC1D23&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">plate/is-traditional?</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-traditional?</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">plate/is-traditional?</span><span class="w"> </span><span class="s">"ABC1D23"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">plate/is-traditional?</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <h3 id="is-mercosul">is-mercosul?</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-mercosul?</span><span class="w"> </span><span class="nv">plate-string</span><span class="p">)</span>
@@ -1677,9 +1677,9 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se for Mercosul, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-mercosul?</span><span class="w"> </span><span class="s">&quot;ABC1D23&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">plate/is-mercosul?</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">plate/is-mercosul?</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-mercosul?</span><span class="w"> </span><span class="s">"ABC1D23"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">plate/is-mercosul?</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">plate/is-mercosul?</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <h3 id="convert-to-mercosul">convert-to-mercosul</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="nv">traditional-plate</span><span class="p">)</span>
@@ -1691,10 +1691,10 @@
 - String com placa no formato Mercosul
 - <code>nil</code> se placa não for válida ou já for Mercosul</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; &quot;ABC1B34&quot;</span>
-<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">&quot;ABC-1234&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;ABC1B34&quot; (remove hífen)</span>
-<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">&quot;ABC1D23&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; &quot;ABC1D23&quot; (já é Mercosul, retorna igual)</span>
-<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">&quot;INVALID&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; nil</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; "ABC1B34"</span>
+<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">"ABC-1234"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "ABC1B34" (remove hífen)</span>
+<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">"ABC1D23"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; "ABC1D23" (já é Mercosul, retorna igual)</span>
+<span class="p">(</span><span class="nf">plate/convert-to-mercosul</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; nil</span>
 </code></pre></div></p>
 <p><strong>Algoritmo de Conversão:</strong>
 - Posição 1-3: Mantém as 3 letras originais
@@ -1717,10 +1717,10 @@
 <li>✅ Cross-platform (Clojure &amp; ClojureScript)</li>
 </ul>
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;123ABCD&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (números na frente)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;AB12345&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (formato inválido)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC&quot;</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; false (muito curto)</span>
-<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">&quot;ABC1234XYZ&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; false (muito longo)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"123ABCD"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (números na frente)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"AB12345"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (formato inválido)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC"</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; false (muito curto)</span>
+<span class="p">(</span><span class="nf">plate/is-valid?</span><span class="w"> </span><span class="s">"ABC1234XYZ"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; false (muito longo)</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="validar-entrada-de-placa">Validar entrada de placa</h3>
@@ -1729,13 +1729,13 @@
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="w"> </span>
 <span class="w">     </span><span class="ss">:plate</span><span class="w"> </span><span class="p">(</span><span class="nf">clojure.string/upper-case</span><span class="w"> </span><span class="nv">plate-input</span><span class="p">)</span>
 <span class="w">     </span><span class="ss">:format</span><span class="w"> </span><span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="nv">plate-input</span><span class="p">)}</span>
-<span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">&quot;Placa inválida&quot;</span><span class="p">}))</span>
+<span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:message</span><span class="w"> </span><span class="s">"Placa inválida"</span><span class="p">}))</span>
 
-<span class="p">(</span><span class="nf">validate-plate-input</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :valid :plate &quot;ABC1234&quot; :format &quot;LLLNNNN&quot;}</span>
+<span class="p">(</span><span class="nf">validate-plate-input</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :valid :plate "ABC1234" :format "LLLNNNN"}</span>
 
-<span class="p">(</span><span class="nf">validate-plate-input</span><span class="w"> </span><span class="s">&quot;abc1d23&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :valid :plate &quot;ABC1D23&quot; :format &quot;LLLNLNN&quot;}</span>
+<span class="p">(</span><span class="nf">validate-plate-input</span><span class="w"> </span><span class="s">"abc1d23"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :valid :plate "ABC1D23" :format "LLLNLNN"}</span>
 </code></pre></div>
 <h3 id="converter-placa-em-lote">Converter placa em lote</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">convert-traditional-to-mercosul</span><span class="w"> </span><span class="p">[</span><span class="nv">plate-list</span><span class="p">]</span>
@@ -1749,20 +1749,20 @@
 <span class="w">             </span><span class="ss">:status</span><span class="w"> </span><span class="ss">:already-mercosul</span><span class="p">}))</span>
 <span class="w">        </span><span class="nv">plate-list</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">convert-traditional-to-mercosul</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;ABC1234&quot;</span><span class="w"> </span><span class="s">&quot;XYZ5678&quot;</span><span class="w"> </span><span class="s">&quot;DEF1G90&quot;</span><span class="p">])</span>
-<span class="c1">; =&gt; [{:original &quot;ABC1234&quot; :converted &quot;ABC1B34&quot; :status :converted} ...]</span>
+<span class="p">(</span><span class="nf">convert-traditional-to-mercosul</span><span class="w"> </span><span class="p">[</span><span class="s">"ABC1234"</span><span class="w"> </span><span class="s">"XYZ5678"</span><span class="w"> </span><span class="s">"DEF1G90"</span><span class="p">])</span>
+<span class="c1">; =&gt; [{:original "ABC1234" :converted "ABC1B34" :status :converted} ...]</span>
 </code></pre></div>
 <h3 id="sistema-de-classificacao-de-veiculos">Sistema de classificação de veículos</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">classify-vehicle</span><span class="w"> </span><span class="p">[</span><span class="nv">plate-string</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">if-let </span><span class="p">[</span><span class="nv">format</span><span class="w"> </span><span class="p">(</span><span class="nf">plate/get-format</span><span class="w"> </span><span class="nv">plate-string</span><span class="p">)]</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">case</span><span class="w"> </span><span class="nv">format</span>
-<span class="w">      </span><span class="s">&quot;LLLNNNN&quot;</span><span class="w"> </span><span class="p">{</span><span class="ss">:type</span><span class="w"> </span><span class="ss">:traditional</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="nv">plate-string</span><span class="w"> </span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="p">}</span>
-<span class="w">      </span><span class="s">&quot;LLLNLNN&quot;</span><span class="w"> </span><span class="p">{</span><span class="ss">:type</span><span class="w"> </span><span class="ss">:mercosul</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="nv">plate-string</span><span class="w"> </span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="p">}</span>
+<span class="w">      </span><span class="s">"LLLNNNN"</span><span class="w"> </span><span class="p">{</span><span class="ss">:type</span><span class="w"> </span><span class="ss">:traditional</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="nv">plate-string</span><span class="w"> </span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="p">}</span>
+<span class="w">      </span><span class="s">"LLLNLNN"</span><span class="w"> </span><span class="p">{</span><span class="ss">:type</span><span class="w"> </span><span class="ss">:mercosul</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="nv">plate-string</span><span class="w"> </span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="p">}</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:type</span><span class="w"> </span><span class="ss">:unknown</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="nv">plate-string</span><span class="w"> </span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="p">})</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:type</span><span class="w"> </span><span class="ss">:unknown</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="nv">plate-string</span><span class="w"> </span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="p">}))</span>
 
-<span class="p">(</span><span class="nf">classify-vehicle</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:type :traditional ...}</span>
-<span class="p">(</span><span class="nf">classify-vehicle</span><span class="w"> </span><span class="s">&quot;ABC1D23&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:type :mercosul ...}</span>
+<span class="p">(</span><span class="nf">classify-vehicle</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:type :traditional ...}</span>
+<span class="p">(</span><span class="nf">classify-vehicle</span><span class="w"> </span><span class="s">"ABC1D23"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; {:type :mercosul ...}</span>
 </code></pre></div>
 <h3 id="migracao-de-sistema-tradicional-para-mercosul">Migração de sistema (tradicional para Mercosul)</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">migrate-plate-to-mercosul</span><span class="w"> </span><span class="p">[</span><span class="nv">vehicle-record</span><span class="p">]</span>
@@ -1774,8 +1774,8 @@
 <span class="w">             </span><span class="ss">:migrated-at</span><span class="w"> </span><span class="p">(</span><span class="nf">java.time.LocalDateTime/now</span><span class="p">))</span>
 <span class="w">      </span><span class="nv">vehicle-record</span><span class="p">)))</span>
 
-<span class="p">(</span><span class="nf">migrate-plate-to-mercosul</span><span class="w"> </span><span class="p">{</span><span class="ss">:id</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="s">&quot;ABC1234&quot;</span><span class="w"> </span><span class="ss">:owner</span><span class="w"> </span><span class="s">&quot;João&quot;</span><span class="p">})</span>
-<span class="c1">; =&gt; {:id 1 :plate &quot;ABC1B34&quot; :owner &quot;João&quot; :plate-format :mercosul :migrated-at ...}</span>
+<span class="p">(</span><span class="nf">migrate-plate-to-mercosul</span><span class="w"> </span><span class="p">{</span><span class="ss">:id</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ss">:plate</span><span class="w"> </span><span class="s">"ABC1234"</span><span class="w"> </span><span class="ss">:owner</span><span class="w"> </span><span class="s">"João"</span><span class="p">})</span>
+<span class="c1">; =&gt; {:id 1 :plate "ABC1B34" :owner "João" :plate-format :mercosul :migrated-at ...}</span>
 </code></pre></div>
 <h2 id="ver-tambem">Ver Também</h2>
 <ul>
@@ -1836,10 +1836,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

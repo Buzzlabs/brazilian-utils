@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1615,14 +1615,14 @@
 - <code>voter-id</code> - String com Título Eleitoral (formatada ou não)</p>
 <p><strong>Retorna:</strong> Boolean - <code>true</code> se for válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;123456789035&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true/false (depende de dígitos verificadores)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;1234 5678 9035&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true/false (com formatação)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;1234-5678-9035&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true/false (com hífen)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;123456789099&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; false (UF 99 inválido)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;00000000000000&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (dígitos repetidos)</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;12345678&quot;</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; false (8 dígitos)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"123456789035"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true/false (depende de dígitos verificadores)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"1234 5678 9035"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true/false (com formatação)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"1234-5678-9035"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; true/false (com hífen)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"123456789099"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; false (UF 99 inválido)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"00000000000000"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; false (dígitos repetidos)</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">"12345678"</span><span class="p">)</span><span class="w">          </span><span class="c1">; =&gt; false (8 dígitos)</span>
 <span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">                 </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">                  </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">                  </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <h3 id="validation-errors"><code>validation-errors</code></h3>
 <p>Valida um Título Eleitoral e retorna erros específicos se inválido.</p>
@@ -1633,17 +1633,17 @@
 - <code>voter-id</code> - String com Título Eleitoral</p>
 <p><strong>Retorna:</strong> Vetor de strings com mensagens de erro (vazio se válido)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;123456789035&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"123456789035"</span><span class="p">)</span>
 <span class="c1">; =&gt; []</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;123456789099&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid UF code&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"123456789099"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid UF code"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;12345678&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Voter ID must have 12 digits after cleaning&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"12345678"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Voter ID must have 12 digits after cleaning"]</span>
 
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;00000000000000&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;All digits cannot be the same&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"00000000000000"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["All digits cannot be the same"]</span>
 </code></pre></div></p>
 <h3 id="remove-symbols"><code>remove-symbols</code></h3>
 <p>Remove todos os caracteres não numéricos de um Título Eleitoral.</p>
@@ -1654,11 +1654,11 @@
 - <code>voter-id</code> - String com Título Eleitoral (formatada ou não); nil permitido</p>
 <p><strong>Retorna:</strong> String contendo apenas dígitos</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;1234 5678 9035&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;123456789035&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;1234-5678-9035&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; &quot;123456789035&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;123456789035&quot;</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; &quot;123456789035&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">                   </span><span class="c1">; =&gt; &quot;&quot;</span>
-<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">                    </span><span class="c1">; =&gt; &quot;&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">"1234 5678 9035"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "123456789035"</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">"1234-5678-9035"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; "123456789035"</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">"123456789035"</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; "123456789035"</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">                   </span><span class="c1">; =&gt; ""</span>
+<span class="p">(</span><span class="nf">remove-symbols</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">                    </span><span class="c1">; =&gt; ""</span>
 </code></pre></div></p>
 <h3 id="get-uf-code"><code>get-uf-code</code></h3>
 <p>Extrai o código de estado (UF) de um Título Eleitoral.</p>
@@ -1669,10 +1669,10 @@
 - <code>voter-id</code> - String com Título Eleitoral (formatada ou não)</p>
 <p><strong>Retorna:</strong> String com 2 dígitos do código UF ou <code>nil</code> se inválido</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">&quot;123456789035&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; &quot;35&quot;</span>
-<span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">&quot;1234 5678 9035&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; &quot;35&quot;</span>
-<span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">&quot;invalid&quot;</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; nil</span>
-<span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">&quot;12345678&quot;</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; nil (muito curto)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">"123456789035"</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; "35"</span>
+<span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">"1234 5678 9035"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; "35"</span>
+<span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">"invalid"</span><span class="p">)</span><span class="w">        </span><span class="c1">; =&gt; nil</span>
+<span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="s">"12345678"</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; nil (muito curto)</span>
 </code></pre></div></p>
 <h3 id="generate"><code>generate</code></h3>
 <p>Gera um Título Eleitoral válido aleatoriamente.</p>
@@ -1686,13 +1686,13 @@
 <p><strong>Retorna:</strong> String com Título Eleitoral válido de 12 dígitos ou <code>nil</code> se falhar</p>
 <p><strong>Exemplos:</strong>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">generate</span><span class="p">)</span>
-<span class="c1">; =&gt; &quot;123456780104&quot; (UF aleatório)</span>
+<span class="c1">; =&gt; "123456780104" (UF aleatório)</span>
 
 <span class="p">(</span><span class="nf">generate</span><span class="w"> </span><span class="p">{</span><span class="ss">:uf-code</span><span class="w"> </span><span class="mi">35</span><span class="p">})</span>
-<span class="c1">; =&gt; &quot;234567891235&quot; (São Paulo - UF 35)</span>
+<span class="c1">; =&gt; "234567891235" (São Paulo - UF 35)</span>
 
-<span class="p">(</span><span class="nf">generate</span><span class="w"> </span><span class="p">{</span><span class="ss">:uf-code</span><span class="w"> </span><span class="s">&quot;01&quot;</span><span class="p">})</span>
-<span class="c1">; =&gt; &quot;345678902301&quot; (DF - UF 01)</span>
+<span class="p">(</span><span class="nf">generate</span><span class="w"> </span><span class="p">{</span><span class="ss">:uf-code</span><span class="w"> </span><span class="s">"01"</span><span class="p">})</span>
+<span class="c1">; =&gt; "345678902301" (DF - UF 01)</span>
 
 <span class="p">(</span><span class="nf">is-valid?</span><span class="w"> </span><span class="p">(</span><span class="nf">generate</span><span class="p">))</span>
 <span class="c1">; =&gt; true</span>
@@ -1714,23 +1714,23 @@
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
 <p>O módulo fornece feedback detalhado sobre problemas:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">;; Formato inválido</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;ABCDEFGHIJK&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [...]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"ABCDEFGHIJK"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [...]</span>
 
 <span class="c1">;; Número muito curto</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;12345678&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;Voter ID must have 12 digits after cleaning&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"12345678"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["Voter ID must have 12 digits after cleaning"]</span>
 
 <span class="c1">;; Valores nulos/vazios</span>
 <span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">nil</span><span class="p">)</span><span class="w">   </span><span class="c1">; =&gt; [...]</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; [...]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; [...]</span>
 
 <span class="c1">;; Dígitos repetidos</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;00000000000000&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;All digits cannot be the same&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"00000000000000"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["All digits cannot be the same"]</span>
 
 <span class="c1">;; UF inválido (&gt;28)</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;123456789099&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;Invalid UF code&quot;]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"123456789099"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["Invalid UF code"]</span>
 
 <span class="c1">;; Dígitos verificadores inválidos</span>
-<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">&quot;123456789999&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [...]</span>
+<span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="s">"123456789999"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [...]</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="1-validacao-em-cadastro-eleitoral">1. Validação em Cadastro Eleitoral</h3>
@@ -1741,7 +1741,7 @@
 <span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:success</span><span class="w"> </span><span class="ss">:voter</span><span class="w"> </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="nb">name </span><span class="ss">:titulo</span><span class="w"> </span><span class="nv">clean-id</span><span class="p">}}</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:error</span><span class="w"> </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">clean-id</span><span class="p">)})))</span>
 
-<span class="p">(</span><span class="nf">register-voter</span><span class="w"> </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;João Silva&quot;</span><span class="w"> </span><span class="ss">:titulo-eleitoral</span><span class="w"> </span><span class="s">&quot;1234 5678 9035&quot;</span><span class="p">})</span>
+<span class="p">(</span><span class="nf">register-voter</span><span class="w"> </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"João Silva"</span><span class="w"> </span><span class="ss">:titulo-eleitoral</span><span class="w"> </span><span class="s">"1234 5678 9035"</span><span class="p">})</span>
 <span class="c1">; =&gt; {:status :success :voter {...}}</span>
 </code></pre></div>
 <h3 id="2-validacao-com-extracao-de-estado">2. Validação com Extração de Estado</h3>
@@ -1751,8 +1751,8 @@
 <span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="ss">:voter-id</span><span class="w"> </span><span class="nv">clean</span><span class="w"> </span><span class="ss">:uf-code</span><span class="w"> </span><span class="p">(</span><span class="nf">get-uf-code</span><span class="w"> </span><span class="nv">clean</span><span class="p">)}</span>
 <span class="w">      </span><span class="p">{</span><span class="ss">:valid?</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">clean</span><span class="p">)})))</span>
 
-<span class="p">(</span><span class="nf">validate-and-get-state</span><span class="w"> </span><span class="s">&quot;1234 5678 9035&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:valid? true :voter-id &quot;123456789035&quot; :uf-code &quot;35&quot;}</span>
+<span class="p">(</span><span class="nf">validate-and-get-state</span><span class="w"> </span><span class="s">"1234 5678 9035"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:valid? true :voter-id "123456789035" :uf-code "35"}</span>
 </code></pre></div>
 <h3 id="3-validacao-em-lote-de-votantes">3. Validação em Lote de Votantes</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">validate-voters</span><span class="w"> </span><span class="p">[</span><span class="nv">voters</span><span class="p">]</span>
@@ -1764,9 +1764,9 @@
 <span class="w">       </span><span class="nv">voters</span><span class="p">))</span>
 
 <span class="p">(</span><span class="nf">validate-voters</span><span class="w"> </span>
-<span class="w">  </span><span class="p">[{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;João&quot;</span><span class="w"> </span><span class="ss">:titulo</span><span class="w"> </span><span class="s">&quot;1234 5678 9035&quot;</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;Maria&quot;</span><span class="w"> </span><span class="ss">:titulo</span><span class="w"> </span><span class="s">&quot;invalid&quot;</span><span class="p">}</span>
-<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">&quot;Pedro&quot;</span><span class="w"> </span><span class="ss">:titulo</span><span class="w"> </span><span class="s">&quot;2345 6789 0146&quot;</span><span class="p">}])</span>
+<span class="w">  </span><span class="p">[{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"João"</span><span class="w"> </span><span class="ss">:titulo</span><span class="w"> </span><span class="s">"1234 5678 9035"</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"Maria"</span><span class="w"> </span><span class="ss">:titulo</span><span class="w"> </span><span class="s">"invalid"</span><span class="p">}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:name</span><span class="w"> </span><span class="s">"Pedro"</span><span class="w"> </span><span class="ss">:titulo</span><span class="w"> </span><span class="s">"2345 6789 0146"</span><span class="p">}])</span>
 <span class="c1">; =&gt; [{:titulo-valid? true ...} ...]</span>
 </code></pre></div>
 <h3 id="4-filtragem-por-estado">4. Filtragem por Estado</h3>
@@ -1789,8 +1789,8 @@
 <span class="w">          </span><span class="ss">:generated-at</span><span class="w"> </span><span class="p">(</span><span class="nf">java.time.Instant/now</span><span class="p">)})))</span>
 
 <span class="p">(</span><span class="nf">generate-test-voters</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">35</span><span class="p">)</span>
-<span class="c1">; =&gt; [{:voter-id &quot;123456789035&quot; :state 35 ...}</span>
-<span class="c1">;     {:voter-id &quot;234567890146&quot; :state 35 ...}</span>
+<span class="c1">; =&gt; [{:voter-id "123456789035" :state 35 ...}</span>
+<span class="c1">;     {:voter-id "234567890146" :state 35 ...}</span>
 <span class="c1">;     ...]</span>
 </code></pre></div>
 <h3 id="6-integracao-com-sistema-de-votacao">6. Integração com Sistema de Votação</h3>
@@ -1805,8 +1805,8 @@
 <span class="w">       </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">validation-errors</span><span class="w"> </span><span class="nv">clean-id</span><span class="p">)</span>
 <span class="w">       </span><span class="ss">:ready-to-vote</span><span class="w"> </span><span class="nv">false</span><span class="p">})))</span>
 
-<span class="p">(</span><span class="nf">authenticate-voter</span><span class="w"> </span><span class="s">&quot;1234 5678 9035&quot;</span><span class="w"> </span><span class="s">&quot;password&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :valid :voter-id &quot;123456789035&quot; :uf-code &quot;35&quot; :ready-to-vote true}</span>
+<span class="p">(</span><span class="nf">authenticate-voter</span><span class="w"> </span><span class="s">"1234 5678 9035"</span><span class="w"> </span><span class="s">"password"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :valid :voter-id "123456789035" :uf-code "35" :ready-to-vote true}</span>
 </code></pre></div>
 <h2 id="codigos-de-estado-uf">Códigos de Estado (UF)</h2>
 <table>
@@ -2017,10 +2017,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

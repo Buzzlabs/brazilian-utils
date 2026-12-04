@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1413,9 +1413,9 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se válido, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">&quot;123.456.789-09&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">&quot;12345678909&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true/false</span>
-<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">&quot;111.111.111-11&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (sequência repetida)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">"123.456.789-09"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">"12345678909"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true/false</span>
+<span class="p">(</span><span class="nf">cpf/is-valid?</span><span class="w"> </span><span class="s">"111.111.111-11"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false (sequência repetida)</span>
 </code></pre></div></p>
 <p><strong>Notas:</strong>
 - Valida tanto CPF formatado quanto não-formatado
@@ -1430,8 +1430,8 @@
 <p><strong>Retorna:</strong>
 - String com CPF formatado como XXX.XXX.XXX-XX</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/format-cpf</span><span class="w"> </span><span class="s">&quot;12345678909&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; &quot;123.456.789-09&quot;</span>
-<span class="p">(</span><span class="nf">cpf/format-cpf</span><span class="w"> </span><span class="s">&quot;123.456.789-09&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; &quot;123.456.789-09&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/format-cpf</span><span class="w"> </span><span class="s">"12345678909"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; "123.456.789-09"</span>
+<span class="p">(</span><span class="nf">cpf/format-cpf</span><span class="w"> </span><span class="s">"123.456.789-09"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "123.456.789-09"</span>
 </code></pre></div></p>
 <h3 id="generate">generate</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/generate</span><span class="p">)</span>
@@ -1444,7 +1444,7 @@
 <p><strong>Retorna:</strong>
 - String com CPF válido de 11 dígitos (sem formatação)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/generate</span><span class="p">)</span><span class="w">                      </span><span class="c1">; =&gt; &quot;12345678909&quot; (aleatório)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/generate</span><span class="p">)</span><span class="w">                      </span><span class="c1">; =&gt; "12345678909" (aleatório)</span>
 <span class="p">(</span><span class="nf">cpf/generate</span><span class="w"> </span><span class="p">{</span><span class="ss">:uf-code</span><span class="w"> </span><span class="ss">:SP</span><span class="p">})</span><span class="w">       </span><span class="c1">; =&gt; CPF com código :SP (8)</span>
 <span class="p">(</span><span class="nf">cpf/generate</span><span class="w"> </span><span class="p">{</span><span class="ss">:uf-code</span><span class="w"> </span><span class="ss">:RJ</span><span class="p">})</span><span class="w">       </span><span class="c1">; =&gt; CPF com código :RJ (5)</span>
 <span class="p">(</span><span class="nf">cpf/generate</span><span class="w"> </span><span class="p">{</span><span class="ss">:uf-code</span><span class="w"> </span><span class="ss">:MG</span><span class="p">})</span><span class="w">       </span><span class="c1">; =&gt; CPF com código :MG (1)</span>
@@ -1460,9 +1460,9 @@
 <p><strong>Retorna:</strong>
 - Vector com lista de erros (vazio se válido)</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">&quot;123.456.789-09&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [] ou [&quot;Invalid check digit&quot;]</span>
-<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span><span class="w">             </span><span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
-<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">&quot;111.111.111-11&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;CPF with all equal digits&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">"123.456.789-09"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [] ou ["Invalid check digit"]</span>
+<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span><span class="w">             </span><span class="c1">; =&gt; ["Invalid length"]</span>
+<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">"111.111.111-11"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["CPF with all equal digits"]</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1475,14 +1475,14 @@
 <li>✅ Cross-platform (Clojure &amp; ClojureScript)</li>
 </ul>
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid length&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">"123"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid length"]</span>
 
-<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">&quot;123.456.789-00&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Invalid check digit&quot;]</span>
+<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">"123.456.789-00"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Invalid check digit"]</span>
 
-<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">&quot;111.111.111-11&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;CPF with all equal digits&quot;]</span>
+<span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="s">"111.111.111-11"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["CPF with all equal digits"]</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="validar-entrada-de-usuario">Validar entrada de usuário</h3>
@@ -1491,9 +1491,9 @@
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:valid</span><span class="w"> </span><span class="ss">:cpf</span><span class="w"> </span><span class="p">(</span><span class="nf">cpf/format-cpf</span><span class="w"> </span><span class="nv">cpf-input</span><span class="p">)}</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:invalid</span><span class="w"> </span><span class="ss">:errors</span><span class="w"> </span><span class="p">(</span><span class="nf">cpf/validation-errors</span><span class="w"> </span><span class="nv">cpf-input</span><span class="p">)}))</span>
 
-<span class="p">(</span><span class="nf">validate-cpf-input</span><span class="w"> </span><span class="s">&quot;123.456.789-09&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :valid :cpf &quot;123.456.789-09&quot;} ou</span>
-<span class="c1">; =&gt; {:status :invalid :errors [&quot;Invalid check digit&quot;]}</span>
+<span class="p">(</span><span class="nf">validate-cpf-input</span><span class="w"> </span><span class="s">"123.456.789-09"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :valid :cpf "123.456.789-09"} ou</span>
+<span class="c1">; =&gt; {:status :invalid :errors ["Invalid check digit"]}</span>
 </code></pre></div>
 <h3 id="gerar-dados-de-teste">Gerar dados de teste</h3>
 <div class="highlight"><pre><span></span><code><span class="c1">; Gerar 10 CPFs válidos para testes</span>
@@ -1511,10 +1511,10 @@
 <span class="w">          </span><span class="p">{}</span>
 <span class="w">          </span><span class="nv">cpf-strings</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">validate-cpf-batch</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;123.456.789-09&quot;</span><span class="w"> </span><span class="s">&quot;111.111.111-11&quot;</span><span class="w"> </span><span class="s">&quot;12345678909&quot;</span><span class="p">])</span>
-<span class="c1">; =&gt; {&quot;123.456.789-09&quot; true </span>
-<span class="c1">;     &quot;111.111.111-11&quot; false </span>
-<span class="c1">;     &quot;12345678909&quot; true/false}</span>
+<span class="p">(</span><span class="nf">validate-cpf-batch</span><span class="w"> </span><span class="p">[</span><span class="s">"123.456.789-09"</span><span class="w"> </span><span class="s">"111.111.111-11"</span><span class="w"> </span><span class="s">"12345678909"</span><span class="p">])</span>
+<span class="c1">; =&gt; {"123.456.789-09" true </span>
+<span class="c1">;     "111.111.111-11" false </span>
+<span class="c1">;     "12345678909" true/false}</span>
 </code></pre></div>
 <h2 id="ver-tambem">Ver Também</h2>
 <ul>
@@ -1576,10 +1576,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

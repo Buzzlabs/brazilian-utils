@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1578,7 +1578,7 @@
 <h3 id="formato">Formato</h3>
 <p>Uma cidade é representada como:
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:state</span><span class="w"> </span><span class="ss">:SP</span><span class="w">          </span><span class="c1">; Código UF</span>
-<span class="w"> </span><span class="ss">:city</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="p">}</span><span class="w">  </span><span class="c1">; Nome da cidade</span>
+<span class="w"> </span><span class="ss">:city</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="p">}</span><span class="w">  </span><span class="c1">; Nome da cidade</span>
 </code></pre></div></p>
 <h3 id="base-de-dados">Base de Dados</h3>
 <p>A biblioteca contém a base completa de:
@@ -1597,13 +1597,13 @@
 - Vector vazio <code>[]</code> se estado inválido</p>
 <p><strong>Exemplos:</strong>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Adamantina&quot; &quot;Adolfo&quot; &quot;Aguaí&quot; &quot;Águas de Lindóia&quot; ...]</span>
+<span class="c1">; =&gt; ["Adamantina" "Adolfo" "Aguaí" "Águas de Lindóia" ...]</span>
 
 <span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="ss">:RJ</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Acarí&quot; &quot;Acompanhamento&quot; &quot;Araruama&quot; ...]</span>
+<span class="c1">; =&gt; ["Acarí" "Acompanhamento" "Araruama" ...]</span>
 
-<span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="s">&quot;MG&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Abaeté&quot; &quot;Abaíba&quot; &quot;Abaeté&quot; ...]</span>
+<span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="s">"MG"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Abaeté" "Abaíba" "Abaeté" ...]</span>
 
 <span class="p">(</span><span class="nb">count </span><span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="ss">:SP</span><span class="p">))</span><span class="w">  </span><span class="c1">; =&gt; 645 (número de cidades em SP)</span>
 </code></pre></div></p>
@@ -1622,8 +1622,8 @@
 <p><strong>Lança:</strong>
 - <code>ExceptionInfo</code> se estado inválido</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/cities-of!</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; [&quot;Adamantina&quot; &quot;Adolfo&quot; ...]</span>
-<span class="p">(</span><span class="nf">cities/cities-of!</span><span class="w"> </span><span class="ss">:XX</span><span class="p">)</span><span class="w">  </span><span class="c1">; Lança exception: &quot;Invalid state: XX&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/cities-of!</span><span class="w"> </span><span class="ss">:SP</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; ["Adamantina" "Adolfo" ...]</span>
+<span class="p">(</span><span class="nf">cities/cities-of!</span><span class="w"> </span><span class="ss">:XX</span><span class="p">)</span><span class="w">  </span><span class="c1">; Lança exception: "Invalid state: XX"</span>
 </code></pre></div></p>
 <h3 id="find-city-by-name">find-city-by-name</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="nv">city-name</span><span class="p">)</span>
@@ -1635,16 +1635,16 @@
 - Vector com mapas <code>{:state :XX :city "Nome"}</code> para cada match
 - Vector vazio <code>[]</code> se não encontrado</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [{:state :SP :city &quot;São Paulo&quot;}]</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="p">)</span>
+<span class="c1">; =&gt; [{:state :SP :city "São Paulo"}]</span>
 
-<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">&quot;Brasília&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [{:state :DF :city &quot;Brasília&quot;}]</span>
+<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">"Brasília"</span><span class="p">)</span>
+<span class="c1">; =&gt; [{:state :DF :city "Brasília"}]</span>
 
-<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">&quot;Santos&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [{:state :SP :city &quot;Santos&quot;}]</span>
+<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">"Santos"</span><span class="p">)</span>
+<span class="c1">; =&gt; [{:state :SP :city "Santos"}]</span>
 
-<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">&quot;Não Existe&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">"Não Existe"</span><span class="p">)</span>
 <span class="c1">; =&gt; []</span>
 </code></pre></div></p>
 <p><strong>Notas:</strong>
@@ -1661,11 +1661,11 @@
 <p><strong>Retorna:</strong>
 - <code>true</code> se existir, <code>false</code> caso contrário</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">&quot;Campinas&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">&quot;Rio de Janeiro&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; false</span>
-<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:RJ</span><span class="w"> </span><span class="s">&quot;Rio de Janeiro&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; true</span>
-<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:XX</span><span class="w"> </span><span class="s">&quot;Qualquer&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; false</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">"Campinas"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">"Rio de Janeiro"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:RJ</span><span class="w"> </span><span class="s">"Rio de Janeiro"</span><span class="p">)</span><span class="w"> </span><span class="c1">; =&gt; true</span>
+<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:XX</span><span class="w"> </span><span class="s">"Qualquer"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; false</span>
 </code></pre></div></p>
 <h3 id="all-cities">all-cities</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/all-cities</span><span class="p">)</span>
@@ -1678,9 +1678,9 @@
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">count </span><span class="p">(</span><span class="nf">cities/all-cities</span><span class="p">))</span><span class="w">  </span><span class="c1">; =&gt; 5565+</span>
 
 <span class="p">(</span><span class="nb">take </span><span class="mi">3</span><span class="w"> </span><span class="p">(</span><span class="nf">cities/all-cities</span><span class="p">))</span>
-<span class="c1">; =&gt; [{:state :AC :city &quot;Acrelândia&quot;}</span>
-<span class="c1">;     {:state :AC :city &quot;Assis Brasil&quot;}</span>
-<span class="c1">;     {:state :AC :city &quot;Brasileia&quot;}]</span>
+<span class="c1">; =&gt; [{:state :AC :city "Acrelândia"}</span>
+<span class="c1">;     {:state :AC :city "Assis Brasil"}</span>
+<span class="c1">;     {:state :AC :city "Brasileia"}]</span>
 </code></pre></div></p>
 <h3 id="all-city-names">all-city-names</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cities/all-city-names</span><span class="p">)</span>
@@ -1693,7 +1693,7 @@
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">count </span><span class="p">(</span><span class="nf">cities/all-city-names</span><span class="p">))</span><span class="w">  </span><span class="c1">; =&gt; 5565+</span>
 
 <span class="p">(</span><span class="nb">take </span><span class="mi">5</span><span class="w"> </span><span class="p">(</span><span class="nf">cities/all-city-names</span><span class="p">))</span>
-<span class="c1">; =&gt; [&quot;Acrelândia&quot; &quot;Assis Brasil&quot; &quot;Brasileia&quot; &quot;Capixaba&quot; ...]</span>
+<span class="c1">; =&gt; ["Acrelândia" "Assis Brasil" "Brasileia" "Capixaba" ...]</span>
 </code></pre></div></p>
 <h2 id="recursos">Recursos</h2>
 <ul>
@@ -1709,32 +1709,32 @@
 <h2 id="tratamento-de-erros">Tratamento de Erros</h2>
 <div class="highlight"><pre><span></span><code><span class="c1">; Retorna vector vazio para estado inválido</span>
 <span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="ss">:XX</span><span class="p">)</span><span class="w">       </span><span class="c1">; =&gt; []</span>
-<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:XX</span><span class="w"> </span><span class="s">&quot;Qualquer&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false</span>
+<span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="ss">:XX</span><span class="w"> </span><span class="s">"Qualquer"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; false</span>
 
 <span class="c1">; Lança exceção (versão com !)</span>
 <span class="p">(</span><span class="nf">cities/cities-of!</span><span class="w"> </span><span class="ss">:XX</span><span class="p">)</span><span class="w">      </span><span class="c1">; Lança exception</span>
 
 <span class="c1">; Retorna vector vazio se não encontrado</span>
-<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">&quot;Não Existe&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; []</span>
+<span class="p">(</span><span class="nf">cities/find-city-by-name</span><span class="w"> </span><span class="s">"Não Existe"</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; []</span>
 </code></pre></div>
 <h2 id="casos-de-uso">Casos de Uso</h2>
 <h3 id="validar-cidade-do-formulario">Validar cidade do formulário</h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">brazilian-utils.cities</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cities</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">brazilian-utils.cities</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">cities</span><span class="p">])</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">validar-cidade</span><span class="w"> </span><span class="p">[</span><span class="nv">estado</span><span class="w"> </span><span class="nv">cidade</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">cities/city-exists?</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="nv">cidade</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:válido</span><span class="w"> </span><span class="ss">:estado</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="ss">:cidade</span><span class="w"> </span><span class="nv">cidade</span><span class="p">}</span>
 <span class="w">    </span><span class="p">{</span><span class="ss">:status</span><span class="w"> </span><span class="ss">:inválido</span>
-<span class="w">     </span><span class="ss">:mensagem</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="s">&quot;Cidade não encontrada em &quot;</span><span class="w"> </span><span class="nv">estado</span><span class="p">)</span>
+<span class="w">     </span><span class="ss">:mensagem</span><span class="w"> </span><span class="p">(</span><span class="nb">str </span><span class="s">"Cidade não encontrada em "</span><span class="w"> </span><span class="nv">estado</span><span class="p">)</span>
 <span class="w">     </span><span class="ss">:sugestoes</span><span class="w"> </span><span class="p">(</span><span class="nf">cities/cities-of</span><span class="w"> </span><span class="nv">estado</span><span class="p">)}))</span>
 
-<span class="p">(</span><span class="nf">validar-cidade</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; {:status :válido :estado :SP :cidade &quot;São Paulo&quot;}</span>
+<span class="p">(</span><span class="nf">validar-cidade</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="p">)</span>
+<span class="c1">; =&gt; {:status :válido :estado :SP :cidade "São Paulo"}</span>
 
-<span class="p">(</span><span class="nf">validar-cidade</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">&quot;Curitiba&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">validar-cidade</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">"Curitiba"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:status :inválido</span>
-<span class="c1">;     :mensagem &quot;Cidade não encontrada em SP&quot;</span>
-<span class="c1">;     :sugestoes [&quot;Adamantina&quot; &quot;Adolfo&quot; ...]}</span>
+<span class="c1">;     :mensagem "Cidade não encontrada em SP"</span>
+<span class="c1">;     :sugestoes ["Adamantina" "Adolfo" ...]}</span>
 </code></pre></div>
 <h3 id="autocomplete-de-cidades-por-estado">Autocomplete de cidades por estado</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">cidades-com-prefixo</span><span class="w"> </span><span class="p">[</span><span class="nv">estado</span><span class="w"> </span><span class="nv">prefixo</span><span class="p">]</span>
@@ -1742,11 +1742,11 @@
 <span class="w">       </span><span class="p">(</span><span class="nb">filter </span><span class="o">#</span><span class="p">(</span><span class="nf">.startsWith</span><span class="w"> </span><span class="nv">%</span><span class="w"> </span><span class="nv">prefixo</span><span class="p">))</span>
 <span class="w">       </span><span class="p">(</span><span class="nb">take </span><span class="mi">10</span><span class="p">)))</span>
 
-<span class="p">(</span><span class="nf">cidades-com-prefixo</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">&quot;São&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;São Bento do Sapucaí&quot; &quot;São Caetano do Sul&quot; &quot;São Carlos&quot; ...]</span>
+<span class="p">(</span><span class="nf">cidades-com-prefixo</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="s">"São"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["São Bento do Sapucaí" "São Caetano do Sul" "São Carlos" ...]</span>
 
-<span class="p">(</span><span class="nf">cidades-com-prefixo</span><span class="w"> </span><span class="ss">:RJ</span><span class="w"> </span><span class="s">&quot;Rio&quot;</span><span class="p">)</span>
-<span class="c1">; =&gt; [&quot;Rio Bonito&quot; &quot;Rio Claro&quot; &quot;Rio das Flores&quot; &quot;Rio das Ostras&quot; &quot;Rio de Janeiro&quot;]</span>
+<span class="p">(</span><span class="nf">cidades-com-prefixo</span><span class="w"> </span><span class="ss">:RJ</span><span class="w"> </span><span class="s">"Rio"</span><span class="p">)</span>
+<span class="c1">; =&gt; ["Rio Bonito" "Rio Claro" "Rio das Flores" "Rio das Ostras" "Rio de Janeiro"]</span>
 </code></pre></div>
 <h3 id="buscar-estado-de-uma-cidade">Buscar estado de uma cidade</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">encontrar-estado</span><span class="w"> </span><span class="p">[</span><span class="nv">cidade</span><span class="p">]</span>
@@ -1754,9 +1754,9 @@
 <span class="w">       </span><span class="nv">first</span>
 <span class="w">       </span><span class="ss">:state</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">encontrar-estado</span><span class="w"> </span><span class="s">&quot;Brasília&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; :DF</span>
-<span class="p">(</span><span class="nf">encontrar-estado</span><span class="w"> </span><span class="s">&quot;São Paulo&quot;</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; :SP</span>
-<span class="p">(</span><span class="nf">encontrar-estado</span><span class="w"> </span><span class="s">&quot;Não Existe&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; nil</span>
+<span class="p">(</span><span class="nf">encontrar-estado</span><span class="w"> </span><span class="s">"Brasília"</span><span class="p">)</span><span class="w">      </span><span class="c1">; =&gt; :DF</span>
+<span class="p">(</span><span class="nf">encontrar-estado</span><span class="w"> </span><span class="s">"São Paulo"</span><span class="p">)</span><span class="w">     </span><span class="c1">; =&gt; :SP</span>
+<span class="p">(</span><span class="nf">encontrar-estado</span><span class="w"> </span><span class="s">"Não Existe"</span><span class="p">)</span><span class="w">    </span><span class="c1">; =&gt; nil</span>
 </code></pre></div>
 <h3 id="listar-cidades-com-contagem">Listar cidades com contagem</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">cidades-por-estado</span><span class="w"> </span><span class="p">[]</span>
@@ -1781,8 +1781,8 @@
 <span class="w">          </span><span class="p">{}</span>
 <span class="w">          </span><span class="nv">cidade-list</span><span class="p">))</span>
 
-<span class="p">(</span><span class="nf">validar-cidades-lote</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;São Paulo&quot;</span><span class="w"> </span><span class="s">&quot;Campinas&quot;</span><span class="w"> </span><span class="s">&quot;Curitiba&quot;</span><span class="p">])</span>
-<span class="c1">; =&gt; {&quot;São Paulo&quot; true &quot;Campinas&quot; true &quot;Curitiba&quot; false}</span>
+<span class="p">(</span><span class="nf">validar-cidades-lote</span><span class="w"> </span><span class="ss">:SP</span><span class="w"> </span><span class="p">[</span><span class="s">"São Paulo"</span><span class="w"> </span><span class="s">"Campinas"</span><span class="w"> </span><span class="s">"Curitiba"</span><span class="p">])</span>
+<span class="c1">; =&gt; {"São Paulo" true "Campinas" true "Curitiba" false}</span>
 </code></pre></div>
 <h2 id="estatisticas-de-cidades">Estatísticas de Cidades</h2>
 <table>
@@ -1922,10 +1922,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
