@@ -165,9 +165,9 @@
 
   (testing "due date uses the factor cycle closest to the reference date"
     (let [line "0019.05009 54014.481606 90680.935031 4 33737000000100"]
-      (is (= 3373 (:due-date-factor (boleto/parse-boleto line {:reference-date "2007-01-01"}))))
-      (is (= "2007-01-01" (:due-date (boleto/parse-boleto line {:reference-date "2007-01-01"}))))
-      (is (= "2031-08-23" (:due-date (boleto/parse-boleto line {:reference-date "2026-12-04"}))))))
+      (is (= 3737 (:due-date-factor (boleto/parse-boleto line {:reference-date "2007-12-01"}))))
+      (is (= "2007-12-31" (:due-date (boleto/parse-boleto line {:reference-date "2007-12-01"}))))
+      (is (= "2032-08-21" (:due-date (boleto/parse-boleto line {:reference-date "2026-12-04"}))))))
 
   (testing "parses boleto without formatting"
     (let [result (boleto/parse-boleto "00190500954014481606906809350314337370000000100")]

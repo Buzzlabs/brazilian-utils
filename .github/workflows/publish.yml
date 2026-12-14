@@ -30,7 +30,9 @@ jobs:
         run: clojure -M:test
 
       - name: Run tests (ClojureScript)
-        run: clojure -M:cljs compile test
+        run: |
+          clojure -M:cljs compile test --config-merge '{:autorun false}'
+          node out/node-tests.js
 
       - name: Build the project
         # tag v0.2.0 -> version 0.2.0

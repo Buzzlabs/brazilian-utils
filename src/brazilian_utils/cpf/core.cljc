@@ -104,4 +104,4 @@
          (let [cleaned (remove-symbols cpf)]
            (boolean
             (and (not (helpers/repeated-digits? cleaned))
-                 (i/valid-checksum* cleaned)))))))
+                 (i/valid-checksum* cleaned)))))))
