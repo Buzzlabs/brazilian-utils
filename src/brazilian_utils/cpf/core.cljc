@@ -103,6 +103,5 @@
     (and (validation/is-valid-format? cpf)
          (let [cleaned (remove-symbols cpf)]
            (boolean
-            (and (helpers/only-numbers cleaned)
-                 (not (helpers/repeated-digits? cleaned))
-                 (i/valid-checksum* cleaned)))))))
+            (and (not (helpers/repeated-digits? cleaned))
+                 (i/valid-checksum* cleaned)))))))

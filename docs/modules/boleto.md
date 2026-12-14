@@ -97,12 +97,14 @@ Formata um boleto para o padrão de linha digitável.
 
 ```clojure
 (boleto/parse-boleto boleto-string)
+(boleto/parse-boleto boleto-string {:reference-date "2026-12-04"})
 ```
 
 Extraia e analise detalhes de um boleto válido.
 
 **Argumentos:**
 - `boleto-string` (string): Boleto a analisar (com ou sem formatação)
+- `opts` (map, opcional): `:reference-date` (string `YYYY-MM-DD`) usada para resolver o ciclo do fator de vencimento. Padrão: hoje. Veja [Fator de Vencimento](#fator-de-vencimento).
 
 **Retorna:**
 - Map com detalhes analisados ou nil se inválido:
@@ -111,7 +113,7 @@ Extraia e analise detalhes de um boleto válido.
    :bank-name "Banco Itaú"
    :currency "9"
    :due-date-factor 1031
-   :due-date "2000-08-03"
+   :due-date "2025-03-25"
    :value 8000002603
    :barcode "34195103180000026035175123456787123412345600"}
   ```
@@ -121,13 +123,13 @@ Extraia e analise detalhes de um boleto válido.
 (boleto/parse-boleto "34195.17515 23456.787128 34123.456005 5 10318000002603")
 ; => {:bank-code "341"
 ;     :bank-name "Banco Itaú"
-;     :due-date "2000-08-03"
+;     :due-date "2025-03-25"
 ;     :value 8000002603}
 
 (boleto/parse-boleto "00190500954014481606906809350314337370000000100")
 ; => {:bank-code "001"
 ;     :bank-name "Banco do Brasil"
-;     :due-date "1998-02-21"
+;     :due-date "2032-08-21"
 ;     :value 314337370}
 ```
 
@@ -212,7 +214,7 @@ Remove caracteres de formatação de um boleto.
 ; => {:status :válido
 ;     :banco "Banco Itaú"
 ;     :valor 80000.26
-;     :vencimento "2000-08-03"
+;     :vencimento "2025-03-25"
 ;     :linha-digitavel "34195.17515 23456.787128 34123.456005 5 10318000002603"}
 ```
 
@@ -229,7 +231,7 @@ Remove caracteres de formatação de um boleto.
 (exibir-detalhes "00190500954014481606906809350314337370000000100")
 ; Saída:
 ; Banco: Banco do Brasil
-; Vencimento: 1998-02-21
+; Vencimento: 2032-08-21
 ; Valor: R$ 3143373.70
 ; Linha Digitável: 00190.00009 01149.718601 68524.522114 6 75860000102656
 ```
@@ -299,13 +301,23 @@ A biblioteca suporta validação de mais de 250 bancos brasileiros, incluindo:
 
 ### Fator de Vencimento
 
-O fator de vencimento é calculado como número de dias desde 07/10/1997:
+O fator de vencimento (4 dígitos) é o número de dias desde 07/10/1997. Como o campo só vai até 9999, a FEBRABAN reiniciou a contagem em **22/02/2025**, que voltou a ser o fator 1000:
 
 ```
-fator 0001 = 08/10/1997
-fator 1000 = 10/03/2000
-fator 1031 = 03/08/2000
+fator 1000 = 03/07/2000   (1º ciclo)
+fator 9999 = 21/02/2025   (último dia do 1º ciclo)
+fator 1000 = 22/02/2025   (2º ciclo)
+fator 1001 = 23/02/2025
+fator 1031 = 25/03/2025
 ```
+
+Cada ciclo tem 9000 dias, então o mesmo fator corresponde a mais de uma data. A biblioteca escolhe o ciclo em que o vencimento fica entre 3000 dias antes e 5500 dias depois da data de referência (por padrão, hoje). Para resultados reproduzíveis (testes, reprocessamento de boletos antigos), passe `:reference-date`:
+
+```clojure
+(boleto/parse-boleto linha {:reference-date "2007-01-01"})
+```
+
+O fator `0000` indica boleto sem vencimento (`:due-date` é `nil`).
 
 ### Valor do Boleto
 
@@ -365,7 +377,7 @@ Valor 8000002603 = R$ 80.000,26
   (println (format "Valor: R$ %.2f" (/ (:value detalhes) 100))))
 ; Saída:
 ; Banco: Banco Itaú
-; Vencimento: 2000-08-03
+; Vencimento: 2025-03-25
 ; Valor: R$ 80000.26
 ```
 

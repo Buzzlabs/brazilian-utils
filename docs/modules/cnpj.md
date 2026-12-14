@@ -26,11 +26,10 @@ O CNPJ é um número de 14 dígitos que identifica uma pessoa jurídica (empresa
 
 ### CNPJ Alfanumérico (Novo Padrão)
 
-- 14 caracteres (letras e dígitos)
-- Formato: LLNNNNNNNNNNNN
-- Exemplo: AB1234567000195
-- Estrutura: 2 letras + 12 dígitos
-- Suporta A-Z (26 letras) e 0-9 (10 dígitos) = 36 possibilidades
+- 14 caracteres: as 12 primeiras posições podem ser letras (A-Z) ou dígitos (0-9); as 2 últimas são sempre dígitos verificadores numéricos
+- Formato: XX.XXX.XXX/XXXX-DV
+- Exemplo oficial da Receita Federal: `12.ABC.345/01DE-35`
+- Emitido pela Receita Federal desde 31/07/2026 para novas inscrições (IN RFB nº 2.229/2024). CNPJs numéricos continuam válidos.
 
 ## Algoritmo
 
@@ -47,6 +46,8 @@ O CNPJ numérico utiliza um algoritmo de validação com 2 dígitos verificadore
    - Soma todos os produtos
    - Calcula o resto da divisão por 11
    - Se resto < 2, dígito = 0; senão dígito = 11 - resto
+
+No CNPJ alfanumérico o cálculo é o mesmo, mas cada caractere é convertido para o seu código ASCII menos 48 antes de multiplicar pelos pesos. Assim os dígitos continuam valendo 0 a 9 e as letras passam a valer A=17, B=18, ..., Z=42. Por isso a mesma rotina valida tanto CNPJs numéricos quanto alfanuméricos.
 
 ## Funções Principais
 
@@ -116,12 +117,12 @@ Gera um CNPJ numérico válido aleatoriamente.
 Gera um CNPJ alfanumérico válido aleatoriamente (novo padrão).
 
 **Retorna:**
-- String com CNPJ alfanumérico válido: 2 letras + 12 dígitos
+- String com CNPJ alfanumérico válido (14 caracteres, sem formatação): 12 posições alfanuméricas + 2 dígitos verificadores
 
 **Exemplos:**
 ```clojure
-(cnpj/generate-alfanumeric)  ; => "AB1234567000195" (aleatório válido)
-(cnpj/generate-alfanumeric)  ; => "XY9876543210654"
+(cnpj/generate-alfanumeric)  ; => "12ABC34501DE35" (aleatório válido)
+(cnpj/generate-alfanumeric)  ; => "AB12C3D4EFG076"
 ```
 
 ### is-valid-alfanumeric?

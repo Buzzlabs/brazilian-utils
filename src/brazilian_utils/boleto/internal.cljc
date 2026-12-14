@@ -183,21 +183,91 @@
   [digits]
   (parse-long (subs digits 37 47)))
 
+(def ^:private factor-cycle-days
+  "Due date factors run from 1000 to 9999 and then restart at 1000,
+  so each cycle covers 9000 days."
+  9000)
+
+(def ^:private first-cycle-start
+  "Epoch day of 2000-07-03, the date of factor 1000 in the first cycle
+  (counting from the original base date 1997-10-07). The second cycle starts
+  on 2025-02-22 (factor 1000 again), as defined by FEBRABAN."
+  11141)
+
+(def ^:private legacy-base
+  "Epoch day of 1997-10-07, the original base date (factor 0)."
+  10141)
+
+(def ^:private days-before-reference
+  "How far in the past (in days) a due date may be when resolving the cycle."
+  3000)
+
+(def ^:private days-after-reference
+  "How far in the future (in days) a due date may be when resolving the cycle."
+  5500)
+
+(defn- today-epoch-day []
+  #?(:clj  (.toEpochDay (java.time.LocalDate/now))
+     :cljs (js/Math.floor (/ (js/Date.now) 86400000))))
+
+(defn- iso->epoch-day [iso-date]
+  #?(:clj  (.toEpochDay (java.time.LocalDate/parse iso-date))
+     :cljs (let [ms (js/Date.parse iso-date)]
+             (when (js/isNaN ms)
+               (throw (ex-info "Invalid reference date" {:reference-date iso-date})))
+             (js/Math.floor (/ ms 86400000)))))
+
+(defn- epoch-day->iso [epoch-day]
+  #?(:clj  (str (java.time.LocalDate/ofEpochDay epoch-day))
+     :cljs (.slice (.toISOString (js/Date. (* epoch-day 86400000))) 0 10)))
+
+(defn- resolve-cycle
+  "Picks the date for `factor` (>= 1000) whose cycle places it closest to the
+  window [reference - 3000 days, reference + 5500 days]."
+  [factor reference]
+  (let [first-date (+ first-cycle-start (- factor 1000))
+        window-start (- reference days-before-reference)
+        cycles (max 0 #?(:clj  (long (Math/ceil (/ (- window-start first-date) (double factor-cycle-days))))
+                         :cljs (js/Math.ceil (/ (- window-start first-date) factor-cycle-days))))
+        candidate (+ first-date (* cycles factor-cycle-days))]
+    (if (and (> candidate (+ reference days-after-reference))
+             (pos? cycles))
+      ;; no cycle falls inside the window: use the closest one
+      (let [previous (- candidate factor-cycle-days)]
+        (if (< (- reference previous) (- candidate reference)) previous candidate))
+      candidate)))
+
 (defn calculate-due-date
-  "Calculates due date from factor (days since 1997-10-07).
-   
+  "Calculates the due date from the 4-digit due date factor.
+
+   The factor counts days since 1997-10-07, but since it only has 4 digits
+   FEBRABAN restarts it at 1000 on 2025-02-22 (factor 9999 = 2025-02-21,
+   factor 1000 = 2025-02-22, 1001 = 2025-02-23, ...). The same factor
+   therefore maps to more than one date, one per 9000-day cycle. The cycle is
+   chosen so the due date falls between 3000 days before and 5500 days after
+   `reference-date` (defaults to today).
+
    Args:
-     due-date-factor - Integer days since base date
-   
+     due-date-factor - Integer factor from the boleto
+     reference-date  - Optional ISO date string (YYYY-MM-DD) used to resolve
+                       the cycle (defaults to today)
+
    Returns:
-     ISO date string (YYYY-MM-DD) or nil if factor is 0 or negative"
-  [due-date-factor]
-  (when (> due-date-factor 0)
-    #?(:clj
-       (let [base-date (java.time.LocalDate/of 1997 10 7)]
-         (.format (.plusDays base-date due-date-factor)
-                  java.time.format.DateTimeFormatter/ISO_LOCAL_DATE))
-       :cljs
-       (let [base-date (js/Date. 1997 9 7)] ; months are 0-indexed in JS
-         (.setDate base-date (+ (.getDate base-date) due-date-factor))
-         (.toISOString base-date)))))
+     ISO date string (YYYY-MM-DD) or nil if factor is 0 or negative
+     (factor 0 means the boleto has no due date)
+
+   Examples:
+     (calculate-due-date 1000 \"2026-01-01\") ;; => \"2025-02-22\"
+     (calculate-due-date 9999 \"2026-01-01\") ;; => \"2025-02-21\"
+     (calculate-due-date 1000 \"2001-01-01\") ;; => \"2000-07-03\""
+  ([due-date-factor]
+   (calculate-due-date due-date-factor nil))
+  ([due-date-factor reference-date]
+   (when (and due-date-factor (pos? due-date-factor))
+     (let [reference (if reference-date
+                       (iso->epoch-day reference-date)
+                       (today-epoch-day))]
+       (epoch-day->iso
+        (if (< due-date-factor 1000)
+          (+ legacy-base due-date-factor)
+          (resolve-cycle due-date-factor reference)))))))
