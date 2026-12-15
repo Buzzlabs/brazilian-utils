@@ -24,15 +24,17 @@
         (string/replace #"[^0-9]" ""))))
 
 (defn char->cnpj-value
-  "Maps a character to CNPJ value: 0-9 -> 0..9, A-Z -> 10..35. Throws for invalid chars."
+  "Maps a character to its CNPJ check-digit value: the ASCII code minus 48.
+  0-9 -> 0..9 and A-Z -> 17..42 (A=17, B=18, ..., Z=42), as defined by
+  Receita Federal for the alphanumeric CNPJ (IN RFB 2.229/2024).
+  Throws for invalid chars."
   [c]
   (let [c (first (str c))
         code #?(:clj (int c)
                 :cljs (.charCodeAt c 0))]
-    (cond
-      (<= 48 code 57) (helpers/char->digit c)
-      (<= 65 code 90) (+ 10 (- code 65))
-      :else (throw (ex-info "Invalid CNPJ character" {:char c})))))
+    (if (or (<= 48 code 57) (<= 65 code 90))
+      (- code 48)
+      (throw (ex-info "Invalid CNPJ character" {:char c})))))
 
 (defn calc-check-digit*
   "Computes mod-11 check digit for a CNPJ base (numeric or alphanumeric) using given weights."
@@ -40,27 +42,35 @@
   (helpers/check-digit base weights {:char->val char->cnpj-value
                                      :stringify? true}))
 
+(def ^:private cnpj-segments
+  "CNPJ mask segments: XX.XXX.XXX/XXXX-XX"
+  [{:from 0 :to 2 :sep ""}
+   {:from 2 :to 5 :sep "."}
+   {:from 5 :to 8 :sep "."}
+   {:from 8 :to 12 :sep "/"}
+   {:from 12 :to 14 :sep "-"}])
+
+(defn- apply-mask
+  "Truncates `cleaned` to 14 characters, optionally left-pads it with zeros and
+  applies the CNPJ mask. Supports partial inputs."
+  [cleaned pad]
+  (let [truncated   (subs cleaned 0 (min (count cleaned) cnpj-length))
+        padding-len (max 0 (- cnpj-length (count truncated)))
+        padded      (if pad
+                      (str (string/join (repeat padding-len "0")) truncated)
+                      truncated)
+        n           (count padded)]
+    (string/join ""
+                 (map (fn [{:keys [from to sep]}]
+                        (when (< from n)
+                          (str sep (subs padded from (min to n)))))
+                      cnpj-segments))))
+
 (defn format-numeric
   "Formats numeric CNPJ as XX.XXX.XXX/XXXX-XX. Supports partials and optional :pad."
   ([cnpj] (format-numeric cnpj {}))
   ([cnpj {:keys [pad]}]
-   (let [cleaned (clean-numeric cnpj)
-         digits  (subs cleaned 0 (min (count cleaned) cnpj-length))
-         padding-len (max 0 (- cnpj-length (count digits)))
-         padded  (if pad
-                   (str (string/join (repeat padding-len "0")) digits)
-                   digits)
-         n (count padded)
-         segments [{:from 0 :to 2 :sep ""}
-                   {:from 2 :to 5 :sep "."}
-                   {:from 5 :to 8 :sep "."}
-                   {:from 8 :to 12 :sep "/"}
-                   {:from 12 :to 14 :sep "-"}]]
-     (string/join ""
-                  (map (fn [{:keys [from to sep]}]
-                         (when (< from n)
-                           (str sep (subs padded from (min to n)))))
-                       segments)))))
+   (apply-mask (clean-numeric cnpj) pad)))
 
 (defn format-alfanumeric
   "Formats input as XX.XXX.XXX/XXXX-XX. Works for numeric and alphanumeric, supports partials.
@@ -71,23 +81,7 @@
          already (re-matches #"^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}[/][0-9A-Z]{4}-\d{2}$" s)]
      (if (and (not pad) already)
        s
-       (let [cleaned (clean-alfanumeric s)
-             truncated (subs cleaned 0 (min (count cleaned) cnpj-length))
-             padding-len (max 0 (- cnpj-length (count truncated)))
-             padded (if pad
-                      (str (string/join (repeat padding-len "0")) truncated)
-                      truncated)
-             n (count padded)
-             segments [{:from 0 :to 2 :sep ""}
-                       {:from 2 :to 5 :sep "."}
-                       {:from 5 :to 8 :sep "."}
-                       {:from 8 :to 12 :sep "/"}
-                       {:from 12 :to 14 :sep "-"}]]
-         (string/join ""
-                      (map (fn [{:keys [from to sep]}]
-                             (when (< from n)
-                               (str sep (subs padded from (min to n)))))
-                           segments)))))))
+       (apply-mask (clean-alfanumeric s) pad)))))
 
 (defn valid-checksum*
   "Validates both CNPJ check digits for 14-character cleaned input."

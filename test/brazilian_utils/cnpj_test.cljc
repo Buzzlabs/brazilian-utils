@@ -323,8 +323,22 @@
     (is (false? (validation/is-alfanumeric? (cnpj/remove-symbols "12.345.678/0001-95"))))))
 
 (deftest test-char-to-cnpj-value
-  (testing "internal char mapping (documentar diferença vs suite JS)"
-    (is (= 10 (i/char->cnpj-value "A")))
-    (is (= 11 (i/char->cnpj-value "B")))
+  (testing "ASCII code minus 48, as defined by Receita Federal"
+    (is (= 17 (i/char->cnpj-value "A")))
+    (is (= 18 (i/char->cnpj-value "B")))
+    (is (= 42 (i/char->cnpj-value "Z")))
     (is (= 0 (i/char->cnpj-value "0")))
     (is (= 9 (i/char->cnpj-value "9")))))
+
+(deftest test-alfanumeric-cnpj-official-examples
+  (testing "official Receita Federal example 12.ABC.345/01DE-35 is valid"
+    (is (true? (cnpj/is-valid? "12ABC34501DE35")))
+    (is (true? (cnpj/is-valid? "12.ABC.345/01DE-35")))
+    (is (true? (cnpj/is-valid? "12.abc.345/01de-35"))))
+  (testing "check digits computed with A=10 (old behavior) are rejected"
+    (is (false? (cnpj/is-valid? "12ABC34501DE45"))))
+  (testing "other alphanumeric CNPJs with correct check digits"
+    (is (true? (cnpj/is-valid? "AB12C3D4EFG076")))
+    (is (true? (cnpj/is-valid? "AB.1C2.D3E/4F5G-13"))))
+  (testing "numeric CNPJs are not affected"
+    (is (true? (cnpj/is-valid? "12345678000195")))))

@@ -63,8 +63,11 @@ jobs:
           restore-keys: ${{ runner.os }}-cljs-
 
       - name: Run tests (ClojureScript / Node.js)
-        # :autorun true runs the node tests after compiling and fails the step on test failures
-        run: clojure -M:cljs compile test
+        # :autorun is disabled here because it doesn't fail the build on test failures;
+        # running node directly exits non-zero when a test fails
+        run: |
+          clojure -M:cljs compile test --config-merge '{:autorun false}'
+          node out/node-tests.js
 
   build:
     runs-on: ubuntu-latest

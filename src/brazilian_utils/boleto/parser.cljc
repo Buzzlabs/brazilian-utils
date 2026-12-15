@@ -71,13 +71,17 @@
 
   Args:
     digitable-line - String containing digitable line (may include formatting)
+    opts           - Optional map:
+                     :reference-date - ISO date (YYYY-MM-DD) used to resolve the
+                       due date factor cycle (defaults to today). See
+                       `brazilian-utils.boleto.internal/calculate-due-date`.
 
   Returns:
     Map with keys:
     - :bank-code - 3-digit bank code
     - :bank-name - Bank name (if known)
     - :currency - Currency code (1 digit)
-    - :due-date-factor - Days since 1997-10-07
+    - :due-date-factor - 4-digit due date factor (restarted at 1000 on 2025-02-22)
     - :due-date - ISO date string (YYYY-MM-DD) or nil
     - :value - Value in cents
     - :barcode - 44-digit barcode
@@ -87,18 +91,20 @@
   Examples:
     (parse-boleto \"23790.00000 00000.000000 00000.000000 0 12345678901234\")
     ;; => {:bank-code \"237\" :bank-name \"Banco Bradesco\" ...}"
-  [digitable-line]
-  (when-let [{:keys [digits kind]} (schemas/parse-digitable-line digitable-line)]
-    (when (= kind :bancario)
-      (let [{:keys [bank-code currency]} (i/extract-bank-info digits)
-            due-date-factor (i/extract-due-date-factor digits)
-            value           (i/extract-value digits)
-            barcode         (i/linha->barcode digits)
-            due-date        (i/calculate-due-date due-date-factor)]
-        {:bank-code       bank-code
-         :bank-name       (get bank-code->name bank-code)
-         :currency        currency
-         :due-date-factor due-date-factor
-         :due-date        due-date
-         :value           value
-         :barcode         barcode}))))
+  ([digitable-line]
+   (parse-boleto digitable-line {}))
+  ([digitable-line {:keys [reference-date]}]
+   (when-let [{:keys [digits kind]} (schemas/parse-digitable-line digitable-line)]
+     (when (= kind :bancario)
+       (let [{:keys [bank-code currency]} (i/extract-bank-info digits)
+             due-date-factor (i/extract-due-date-factor digits)
+             value           (i/extract-value digits)
+             barcode         (i/linha->barcode digits)
+             due-date        (i/calculate-due-date due-date-factor reference-date)]
+         {:bank-code       bank-code
+          :bank-name       (get bank-code->name bank-code)
+          :currency        currency
+          :due-date-factor due-date-factor
+          :due-date        due-date
+          :value           value
+          :barcode         barcode})))))

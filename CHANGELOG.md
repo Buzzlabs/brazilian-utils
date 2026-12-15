@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Alphanumeric CNPJ check digits now follow the Receita Federal rule (each character is its ASCII code minus 48, so A=17 ... Z=42). Previously letters were mapped as A=10 ... Z=35, so real alphanumeric CNPJs (issued since July 2026) were rejected and generated ones were not valid for the Receita. The official example `12.ABC.345/01DE-35` is now covered by tests.
+- Boleto due dates now handle the FEBRABAN due date factor restart on 2025-02-22 (factor 1000 again). The factor cycle is resolved relative to a reference date (today by default); `parse-boleto` accepts an optional `{:reference-date "YYYY-MM-DD"}`.
+- In ClojureScript, `:due-date` is now a plain `YYYY-MM-DD` string (it used to be a full ISO timestamp that could shift one day depending on the timezone), matching Clojure.
+
 ### Changed
 - `org.clojure/clojurescript` is no longer a runtime dependency; it now lives only in the `:cljs` and `:dev` aliases. Consumers compiling to ClojureScript already provide their own compiler, and JVM consumers no longer get it in their uberjars ([#1](https://github.com/Buzzlabs/brazilian-utils/issues/1)).
 - Removed the stale `cljs-http` dependency from `pom.xml` (it was never used; CLJS HTTP calls use `js/fetch`).

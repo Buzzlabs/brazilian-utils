@@ -2,7 +2,8 @@
   "Tests for the boleto module (Brazilian bank slip)."
   (:require
    [clojure.test :refer [deftest is testing]]
-   [brazilian-utils.boleto :as boleto]))
+   [brazilian-utils.boleto :as boleto]
+   [brazilian-utils.boleto.internal :as i]))
 
 ;; ============================================================================
 ;; Tests: valid-boleto?
@@ -126,11 +127,47 @@
   (testing "format-linha-digitavel handles nil by returning empty string"
     (is (= "" (boleto/format-linha-digitavel nil)))))
 
+(deftest calculate-due-date-test
+  (testing "factor 0 means no due date"
+    (is (nil? (i/calculate-due-date 0 "2026-01-01")))
+    (is (nil? (i/calculate-due-date nil "2026-01-01"))))
+
+  (testing "first cycle (base date 1997-10-07)"
+    (is (= "2000-07-03" (i/calculate-due-date 1000 "2001-01-01")))
+    (is (= "2007-01-01" (i/calculate-due-date 3373 "2007-01-01")))
+    (is (= "2025-02-21" (i/calculate-due-date 9999 "2025-01-01"))))
+
+  (testing "FEBRABAN restart: factor 1000 again on 2025-02-22"
+    (is (= "2025-02-22" (i/calculate-due-date 1000 "2025-02-01")))
+    (is (= "2025-02-23" (i/calculate-due-date 1001 "2025-02-01")))
+    (is (= "2025-02-24" (i/calculate-due-date 1002 "2025-02-01")))
+    (is (= "2025-03-25" (i/calculate-due-date 1031 "2026-12-04"))))
+
+  (testing "boletos from the end of the first cycle are still read as overdue, not 25 years ahead"
+    (is (= "2025-02-21" (i/calculate-due-date 9999 "2026-12-04")))
+    (is (= "2024-01-05" (i/calculate-due-date 9586 "2026-12-04"))))
+
+  (testing "same factor resolves to different cycles depending on the reference date"
+    (is (= "2007-01-01" (i/calculate-due-date 3373 "2010-01-01")))
+    (is (= "2031-08-23" (i/calculate-due-date 3373 "2026-12-04"))))
+
+  (testing "factors below 1000 (dates before 2000-07-03)"
+    (is (= "1997-10-08" (i/calculate-due-date 1 "1998-01-01"))))
+
+  (testing "returns a plain date (no time or timezone) on both CLJ and CLJS"
+    (is (re-matches #"\d{4}-\d{2}-\d{2}" (i/calculate-due-date 1000)))))
+
 (deftest parse-boleto-test
   (testing "parses boleto with formatting correctly"
     (let [result (boleto/parse-boleto "0019.05009 54014.481606 90680.935031 4 33737000000100")]
       (is (= "001" (:bank-code result)))
       (is (= "Banco do Brasil" (:bank-name result)))))
+
+  (testing "due date uses the factor cycle closest to the reference date"
+    (let [line "0019.05009 54014.481606 90680.935031 4 33737000000100"]
+      (is (= 3737 (:due-date-factor (boleto/parse-boleto line {:reference-date "2007-12-01"}))))
+      (is (= "2007-12-31" (:due-date (boleto/parse-boleto line {:reference-date "2007-12-01"}))))
+      (is (= "2032-08-21" (:due-date (boleto/parse-boleto line {:reference-date "2026-12-04"}))))))
 
   (testing "parses boleto without formatting"
     (let [result (boleto/parse-boleto "00190500954014481606906809350314337370000000100")]
