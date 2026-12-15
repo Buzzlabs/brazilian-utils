@@ -1521,11 +1521,10 @@
 </ul>
 <h3 id="cnpj-alfanumerico-novo-padrao">CNPJ Alfanumérico (Novo Padrão)</h3>
 <ul>
-<li>14 caracteres (letras e dígitos)</li>
-<li>Formato: LLNNNNNNNNNNNN</li>
-<li>Exemplo: AB1234567000195</li>
-<li>Estrutura: 2 letras + 12 dígitos</li>
-<li>Suporta A-Z (26 letras) e 0-9 (10 dígitos) = 36 possibilidades</li>
+<li>14 caracteres: as 12 primeiras posições podem ser letras (A-Z) ou dígitos (0-9); as 2 últimas são sempre dígitos verificadores numéricos</li>
+<li>Formato: XX.XXX.XXX/XXXX-DV</li>
+<li>Exemplo oficial da Receita Federal: <code>12.ABC.345/01DE-35</code></li>
+<li>Emitido pela Receita Federal desde 31/07/2026 para novas inscrições (IN RFB nº 2.229/2024). CNPJs numéricos continuam válidos.</li>
 </ul>
 <h2 id="algoritmo">Algoritmo</h2>
 <p>O CNPJ numérico utiliza um algoritmo de validação com 2 dígitos verificadores calculados através do <strong>módulo 11</strong>:</p>
@@ -1545,6 +1544,7 @@
 <li>Calcula o resto da divisão por 11</li>
 <li>Se resto &lt; 2, dígito = 0; senão dígito = 11 - resto</li>
 </ol>
+<p>No CNPJ alfanumérico o cálculo é o mesmo, mas cada caractere é convertido para o seu código ASCII menos 48 antes de multiplicar pelos pesos. Assim os dígitos continuam valendo 0 a 9 e as letras passam a valer A=17, B=18, ..., Z=42. Por isso a mesma rotina valida tanto CNPJs numéricos quanto alfanuméricos.</p>
 <h2 id="funcoes-principais">Funções Principais</h2>
 <h3 id="is-valid">is-valid?</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/is-valid?</span><span class="w"> </span><span class="nv">cnpj-string</span><span class="p">)</span>
@@ -1585,10 +1585,10 @@
 </code></pre></div>
 <p>Gera um CNPJ alfanumérico válido aleatoriamente (novo padrão).</p>
 <p><strong>Retorna:</strong>
-- String com CNPJ alfanumérico válido: 2 letras + 12 dígitos</p>
+- String com CNPJ alfanumérico válido (14 caracteres, sem formatação): 12 posições alfanuméricas + 2 dígitos verificadores</p>
 <p><strong>Exemplos:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "AB1234567000195" (aleatório válido)</span>
-<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "XY9876543210654"</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "12ABC34501DE35" (aleatório válido)</span>
+<span class="p">(</span><span class="nf">cnpj/generate-alfanumeric</span><span class="p">)</span><span class="w">  </span><span class="c1">; =&gt; "AB12C3D4EFG076"</span>
 </code></pre></div></p>
 <h3 id="is-valid-alfanumeric">is-valid-alfanumeric?</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">cnpj/is-valid-alfanumeric?</span><span class="w"> </span><span class="nv">cnpj-string</span><span class="p">)</span>

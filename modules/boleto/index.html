@@ -1800,17 +1800,19 @@
 </code></pre></div></p>
 <h3 id="parse-boleto">parse-boleto</h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="nv">boleto-string</span><span class="p">)</span>
+<span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="nv">boleto-string</span><span class="w"> </span><span class="p">{</span><span class="ss">:reference-date</span><span class="w"> </span><span class="s">"2026-12-04"</span><span class="p">})</span>
 </code></pre></div>
 <p>Extraia e analise detalhes de um boleto válido.</p>
 <p><strong>Argumentos:</strong>
-- <code>boleto-string</code> (string): Boleto a analisar (com ou sem formatação)</p>
+- <code>boleto-string</code> (string): Boleto a analisar (com ou sem formatação)
+- <code>opts</code> (map, opcional): <code>:reference-date</code> (string <code>YYYY-MM-DD</code>) usada para resolver o ciclo do fator de vencimento. Padrão: hoje. Veja <a href="#fator-de-vencimento">Fator de Vencimento</a>.</p>
 <p><strong>Retorna:</strong>
 - Map com detalhes analisados ou nil se inválido:
   <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="ss">:bank-code</span><span class="w"> </span><span class="s">"341"</span>
 <span class="w"> </span><span class="ss">:bank-name</span><span class="w"> </span><span class="s">"Banco Itaú"</span>
 <span class="w"> </span><span class="ss">:currency</span><span class="w"> </span><span class="s">"9"</span>
 <span class="w"> </span><span class="ss">:due-date-factor</span><span class="w"> </span><span class="mi">1031</span>
-<span class="w"> </span><span class="ss">:due-date</span><span class="w"> </span><span class="s">"2000-08-03"</span>
+<span class="w"> </span><span class="ss">:due-date</span><span class="w"> </span><span class="s">"2025-03-25"</span>
 <span class="w"> </span><span class="ss">:value</span><span class="w"> </span><span class="mi">8000002603</span>
 <span class="w"> </span><span class="ss">:barcode</span><span class="w"> </span><span class="s">"34195103180000026035175123456787123412345600"</span><span class="p">}</span>
 </code></pre></div></p>
@@ -1818,13 +1820,13 @@
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">"34195.17515 23456.787128 34123.456005 5 10318000002603"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:bank-code "341"</span>
 <span class="c1">;     :bank-name "Banco Itaú"</span>
-<span class="c1">;     :due-date "2000-08-03"</span>
+<span class="c1">;     :due-date "2025-03-25"</span>
 <span class="c1">;     :value 8000002603}</span>
 
 <span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="s">"00190500954014481606906809350314337370000000100"</span><span class="p">)</span>
 <span class="c1">; =&gt; {:bank-code "001"</span>
 <span class="c1">;     :bank-name "Banco do Brasil"</span>
-<span class="c1">;     :due-date "1998-02-21"</span>
+<span class="c1">;     :due-date "2032-08-21"</span>
 <span class="c1">;     :value 314337370}</span>
 </code></pre></div></p>
 <h3 id="barcode-linha-digitavel"><code>barcode-&gt;linha-digitavel</code></h3>
@@ -1887,7 +1889,7 @@
 <span class="c1">; =&gt; {:status :válido</span>
 <span class="c1">;     :banco "Banco Itaú"</span>
 <span class="c1">;     :valor 80000.26</span>
-<span class="c1">;     :vencimento "2000-08-03"</span>
+<span class="c1">;     :vencimento "2025-03-25"</span>
 <span class="c1">;     :linha-digitavel "34195.17515 23456.787128 34123.456005 5 10318000002603"}</span>
 </code></pre></div>
 <h3 id="extrair-informacoes-de-boleto">Extrair informações de boleto</h3>
@@ -1901,7 +1903,7 @@
 <span class="p">(</span><span class="nf">exibir-detalhes</span><span class="w"> </span><span class="s">"00190500954014481606906809350314337370000000100"</span><span class="p">)</span>
 <span class="c1">; Saída:</span>
 <span class="c1">; Banco: Banco do Brasil</span>
-<span class="c1">; Vencimento: 1998-02-21</span>
+<span class="c1">; Vencimento: 2032-08-21</span>
 <span class="c1">; Valor: R$ 3143373.70</span>
 <span class="c1">; Linha Digitável: 00190.00009 01149.718601 68524.522114 6 75860000102656</span>
 </code></pre></div>
@@ -1960,11 +1962,17 @@
 </ul>
 <h2 id="notas-tecnicas">Notas Técnicas</h2>
 <h3 id="fator-de-vencimento">Fator de Vencimento</h3>
-<p>O fator de vencimento é calculado como número de dias desde 07/10/1997:</p>
-<div class="highlight"><pre><span></span><code>fator 0001 = 08/10/1997
-fator 1000 = 10/03/2000
-fator 1031 = 03/08/2000
+<p>O fator de vencimento (4 dígitos) é o número de dias desde 07/10/1997. Como o campo só vai até 9999, a FEBRABAN reiniciou a contagem em <strong>22/02/2025</strong>, que voltou a ser o fator 1000:</p>
+<div class="highlight"><pre><span></span><code>fator 1000 = 03/07/2000   (1º ciclo)
+fator 9999 = 21/02/2025   (último dia do 1º ciclo)
+fator 1000 = 22/02/2025   (2º ciclo)
+fator 1001 = 23/02/2025
+fator 1031 = 25/03/2025
 </code></pre></div>
+<p>Cada ciclo tem 9000 dias, então o mesmo fator corresponde a mais de uma data. A biblioteca escolhe o ciclo em que o vencimento fica entre 3000 dias antes e 5500 dias depois da data de referência (por padrão, hoje). Para resultados reproduzíveis (testes, reprocessamento de boletos antigos), passe <code>:reference-date</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">boleto/parse-boleto</span><span class="w"> </span><span class="nv">linha</span><span class="w"> </span><span class="p">{</span><span class="ss">:reference-date</span><span class="w"> </span><span class="s">"2007-01-01"</span><span class="p">})</span>
+</code></pre></div>
+<p>O fator <code>0000</code> indica boleto sem vencimento (<code>:due-date</code> é <code>nil</code>).</p>
 <h3 id="valor-do-boleto">Valor do Boleto</h3>
 <p>O valor é armazenado em centavos (últimos 8 dígitos):</p>
 <div class="highlight"><pre><span></span><code>Valor 0000000100 = R$ 1,00
@@ -2014,7 +2022,7 @@ Valor 8000002603 = R$ 80.000,26
 <span class="w">  </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"Valor: R$ %.2f"</span><span class="w"> </span><span class="p">(</span><span class="nb">/ </span><span class="p">(</span><span class="ss">:value</span><span class="w"> </span><span class="nv">detalhes</span><span class="p">)</span><span class="w"> </span><span class="mi">100</span><span class="p">))))</span>
 <span class="c1">; Saída:</span>
 <span class="c1">; Banco: Banco Itaú</span>
-<span class="c1">; Vencimento: 2000-08-03</span>
+<span class="c1">; Vencimento: 2025-03-25</span>
 <span class="c1">; Valor: R$ 80000.26</span>
 </code></pre></div>
 <h2 id="bancos-suportados_1">Bancos Suportados</h2>
